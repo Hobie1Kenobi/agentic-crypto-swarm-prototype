@@ -1,7 +1,7 @@
 {
   "schema": "asm.proof.v1",
   "name": "Agentic Swarm Marketplace",
-  "updated_at": "2026-12-09T03:34:41Z",
+  "updated_at": "2026-12-09T20:21:24Z",
   "site": "https://www.agentic-swarm-marketplace.com",
   "api": "https://api.agentic-swarm-marketplace.com",
   "page": "https://www.agentic-swarm-marketplace.com/proof/",
@@ -91,7 +91,7 @@
     "automated_probe": {
       "payments": 29,
       "last_7d": 1,
-      "last_30d": 13,
+      "last_30d": 12,
       "last_call_at": "2026-12-03T10:25:31Z",
       "by_rail": {
         "xrpl": 29
@@ -4202,48 +4202,49 @@
     }
   ],
   "health": {
-    "probed_at": "2026-12-09T03:36:35Z",
+    "probed_at": "2026-12-09T20:23:27Z",
     "endpoints": [
       {
         "url": "https://api.agentic-swarm-marketplace.com/health",
-        "http_status": 200,
-        "ok": true,
-        "latency_ms": 245,
+        "http_status": null,
+        "ok": false,
+        "error": "TimeoutError",
+        "latency_ms": 15082,
         "id": "base_seller"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/.well-known/x402.json",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 234,
+        "latency_ms": 6830,
         "id": "base_well_known"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/t54/health",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 66,
+        "latency_ms": 134,
         "id": "t54_seller"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/t54/.well-known/x402.json",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 234,
+        "latency_ms": 207,
         "id": "t54_well_known"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/celo/health",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 337,
+        "latency_ms": 6223,
         "id": "celo_seller"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/mcp",
         "http_status": 406,
         "ok": true,
-        "latency_ms": 143,
+        "latency_ms": 211,
         "id": "mcp_origin"
       }
     ]
@@ -4251,7 +4252,7 @@
   "preflight_sample": {
     "source": "engine_snapshot",
     "note": "Produced by the preflight engine in this snapshot job. Not a paid buyer call.",
-    "checked_at": "2026-12-09T03:36:35Z",
+    "checked_at": "2026-12-09T20:23:27Z",
     "request": {
       "contractAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "network": "eip155:8453"
@@ -4290,7 +4291,7 @@
       },
       {
         "source": "base_rpc_getLogs",
-        "error": "Recent Base USDC transfers near chain head were scanned. Historical backfill last completed block 50086999 of 67984963; some mid-history Base payments may be missing until a later refresh."
+        "error": "Recent Base USDC transfers near chain head were scanned. Historical backfill last completed block 50086999 of 68286911; some mid-history Base payments may be missing until a later refresh."
       }
     ],
     "notes": [
