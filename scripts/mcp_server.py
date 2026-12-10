@@ -33,17 +33,51 @@ OpenAPI catalog:
 from __future__ import annotations
 
 import argparse
+import asyncio
 import json
+import logging
 import os
 import re
 import sys
 from pathlib import Path
 from typing import Annotated, Any, Literal
 
-from mcp.server.fastmcp import Context
-from mcp.types import ToolAnnotations
-from pydantic import Field
-from mcp.server.transport_security import TransportSecuritySettings
+logger = logging.getLogger("mcp.server")
+
+# Imported on first server build, not at process start. Cloud Run's startup
+# probe must be able to connect before FastMCP, pydantic, and payment clients load.
+Context: Any = None
+ToolAnnotations: Any = None
+Field: Any = None
+TransportSecuritySettings: Any = None
+
+_HEAVY_STARTUP_MODULES = (
+    "web3",
+    "xrpl",
+    "x402",
+    "stripe",
+    "eth_account",
+    "x402_broker_client",
+    "x402_broker_client.client",
+    "marketplace",
+    "marketplace.skus.preflight_check",
+)
+
+
+def _ensure_mcp_imports() -> None:
+    """Load the MCP SDK. Payment, chain, and x402 clients stay out of this path."""
+    global Context, ToolAnnotations, Field, TransportSecuritySettings
+    if Context is not None and Field is not None and TransportSecuritySettings is not None:
+        return
+    from mcp.server.fastmcp import Context as _Context
+    from mcp.server.transport_security import TransportSecuritySettings as _TSS
+    from mcp.types import ToolAnnotations as _ToolAnnotations
+    from pydantic import Field as _Field
+
+    Context = _Context
+    ToolAnnotations = _ToolAnnotations
+    Field = _Field
+    TransportSecuritySettings = _TSS
 
 
 def _repo_root() -> Path:
@@ -416,8 +450,9 @@ def check_mcp_stack() -> int:
         return 1
 
 
-def _mcp_transport_security() -> TransportSecuritySettings | None:
+def _mcp_transport_security() -> Any:
     """Behind Cloudflare+Caddy, Host is the public API hostname, not 127.0.0.1."""
+    _ensure_mcp_imports()
     raw = (os.getenv("MCP_HTTP_DNS_REBINDING") or "").strip().lower()
     if raw in {"0", "false", "off", "no"}:
         return TransportSecuritySettings(enable_dns_rebinding_protection=False)
@@ -437,7 +472,29 @@ def _mcp_transport_security() -> TransportSecuritySettings | None:
     )
 
 
+def _warn_if_heavy_modules_loaded() -> None:
+    loaded = [name for name in _HEAVY_STARTUP_MODULES if name in sys.modules]
+    if loaded:
+        logger.warning("heavy clients imported during startup: %s", ", ".join(loaded))
+
+
+def _install_health_routes(mcp: Any) -> None:
+    if not hasattr(mcp, "custom_route"):
+        return
+    from starlette.requests import Request
+    from starlette.responses import JSONResponse
+
+    @mcp.custom_route("/health", methods=["GET"], include_in_schema=False)
+    async def health_check(_request: Request) -> JSONResponse:
+        return JSONResponse({"status": "healthy"})
+
+    @mcp.custom_route("/healthz", methods=["GET"], include_in_schema=False)
+    async def healthz(_request: Request) -> JSONResponse:
+        return JSONResponse({"status": "healthy"})
+
+
 def _build_fastmcp(**settings: Any):
+    _ensure_mcp_imports()
     from mcp.server.fastmcp import FastMCP
 
     spec = _load_openapi()
@@ -818,6 +875,8 @@ def _build_fastmcp(**settings: Any):
             "for parameter names and paths."
         )
 
+    _install_health_routes(mcp)
+    _warn_if_heavy_modules_loaded()
     return mcp
 
 
@@ -831,16 +890,120 @@ def run_sse_server(host: str, port: int) -> None:
     mcp.run(transport="sse")
 
 
-def run_streamable_http_server(host: str, port: int) -> None:
-    mcp = _build_fastmcp(
-        host=host,
-        port=port,
-        streamable_http_path="/mcp",
-        stateless_http=True,
-        json_response=True,
-        transport_security=_mcp_transport_security(),
+_HEALTH_BODY = b'{"status":"healthy"}'
+_UNHEALTHY_BODY = b'{"status":"unhealthy"}'
+
+
+class _EarlyStreamableHttpApp:
+    """ASGI app that listens before the MCP SDK and payment clients are imported.
+
+    GET /health is answered as soon as uvicorn accepts. MCP requests wait until
+    the tool registry is built, then they are handled by the FastMCP app.
+    The session manager is entered and exited on the same task.
+    """
+
+    def __init__(self, build_kwargs: dict[str, Any]) -> None:
+        self._build_kwargs = build_kwargs
+        self._inner: Any = None
+        self._ready: asyncio.Event | None = None
+        self._stop = asyncio.Event()
+        self._error: BaseException | None = None
+
+    async def __call__(self, scope: dict[str, Any], receive: Any, send: Any) -> None:
+        if scope["type"] == "lifespan":
+            await self._handle_lifespan(receive, send)
+            return
+        if scope["type"] == "http" and scope.get("method") == "GET" and scope.get("path") in {"/health", "/healthz"}:
+            await _send_json(send, 200, _HEALTH_BODY)
+            return
+        await self._forward(scope, receive, send)
+
+    async def _handle_lifespan(self, receive: Any, send: Any) -> None:
+        self._ready = asyncio.Event()
+        task = asyncio.create_task(self._build())
+        try:
+            while True:
+                message = await receive()
+                if message["type"] == "lifespan.startup":
+                    await send({"type": "lifespan.startup.complete"})
+                elif message["type"] == "lifespan.shutdown":
+                    self._stop.set()
+                    await task
+                    await send({"type": "lifespan.shutdown.complete"})
+                    return
+        except asyncio.CancelledError:
+            self._stop.set()
+            self._ready.set()
+            raise
+
+    async def _build(self) -> None:
+        assert self._ready is not None
+        try:
+            def build() -> Any:
+                kwargs = dict(self._build_kwargs)
+                kwargs["transport_security"] = _mcp_transport_security()
+                return _build_fastmcp(**kwargs)
+
+            mcp = await asyncio.to_thread(build)
+            inner = mcp.streamable_http_app()
+            async with inner.router.lifespan_context(inner):
+                self._inner = inner
+                logger.info("mcp tool registry ready")
+                self._ready.set()
+                await self._stop.wait()
+        except Exception as exc:
+            self._error = exc
+            self._ready.set()
+            if self._stop.is_set():
+                logger.exception("mcp session manager shutdown failed")
+                return
+            logger.exception("mcp tool registry failed to load")
+            # /health may already be 200. Exit so Cloud Run does not keep a revision
+            # that cannot complete MCP initialize.
+            os._exit(1)
+
+    async def _forward(self, scope: dict[str, Any], receive: Any, send: Any) -> None:
+        if self._ready is None:
+            await _send_json(send, 503, _UNHEALTHY_BODY)
+            return
+        await self._ready.wait()
+        if self._error is not None or self._inner is None:
+            await _send_json(send, 503, _UNHEALTHY_BODY)
+            return
+        forwarded = dict(scope)
+        forwarded["app"] = self._inner
+        await self._inner(forwarded, receive, send)
+
+
+async def _send_json(send: Any, status: int, body: bytes) -> None:
+    await send(
+        {
+            "type": "http.response.start",
+            "status": status,
+            "headers": [
+                (b"content-type", b"application/json"),
+                (b"content-length", str(len(body)).encode("ascii")),
+                (b"cache-control", b"no-store"),
+            ],
+        }
     )
-    mcp.run(transport="streamable-http")
+    await send({"type": "http.response.body", "body": body})
+
+
+def run_streamable_http_server(host: str, port: int) -> None:
+    import uvicorn
+
+    app = _EarlyStreamableHttpApp(
+        {
+            "host": host,
+            "port": port,
+            "streamable_http_path": "/mcp",
+            "stateless_http": True,
+            "json_response": True,
+        }
+    )
+    config = uvicorn.Config(app, host=host, port=port, log_level="info")
+    uvicorn.Server(config).run()
 
 
 def main() -> None:
