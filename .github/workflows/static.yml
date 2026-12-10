@@ -35,6 +35,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Overlay proof.json from proof-data
+        run: bash scripts/proof_data_branch.sh overlay
       - name: Refresh proof.json
         continue-on-error: true
         env:
