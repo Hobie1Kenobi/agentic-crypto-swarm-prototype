@@ -83,8 +83,8 @@
     <section class="card">
       <h2>Quick start</h2>
       <ol class="steps">
-        <li>Read <a href="/mcp-integration.md">MCP integration</a> (Cursor / Claude Desktop / Smithery).</li>
-        <li>Point MCP at <code>https://api.agentic-swarm-marketplace.com/mcp</code> (Streamable HTTP).</li>
+        <li>Read <a href="/mcp-integration.md">MCP integration</a> (Cursor / Claude Desktop / Glama).</li>
+        <li>Point MCP at <code>https://api.agentic-swarm-marketplace.com/mcp</code> (Streamable HTTP). SSE secondary: <code>https://api.agentic-swarm-marketplace.com/mcp/sse</code>.</li>
         <li>Configure x402 buyer credentials per repo <code>.env.example</code> (CDP keys for Base USDC).</li>
         <li>Expect <strong>HTTP 402</strong> on unpaid GET — pay, then retry for JSON results.</li>
         <li>Load live routes from <a href="/endpoints.json">endpoints.json</a> and <code>/.well-known/x402.json</code> on the API host.</li>

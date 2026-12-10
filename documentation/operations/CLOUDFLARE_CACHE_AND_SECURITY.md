@@ -22,9 +22,9 @@ You can add a second rule for **`www`** if you only want to cache static assets 
 
 - Default **Managed rules** are fine to start. If legitimate x402 clients get blocked, use **Security Events** to tune or add an exception for your buyer IPs (short-lived).
 
-### Smithery / MCP Streamable HTTP (`/mcp`)
+### MCP Streamable HTTP (`/mcp`) and SSE (`/mcp/sse`)
 
-**Smithery** scans **`https://api.<domain>/mcp`** with **`User-Agent: SmitheryBot/1.0`**. If **Connect** fails with **403** or **Initialization failed**, add a **WAF custom rule** (Pro+) or **IP Access Rule** (free): allow requests where **User Agent** contains `SmitheryBot`, or follow [Smithery’s Cloudflare troubleshooting](https://smithery.ai/docs/build/publish#cloudflare-free-plan--bot-fight-mode).
+Smithery’s hosted proxy shut down on **2026-10-31**. Clients connect to **`https://api.<domain>/mcp`** (Streamable HTTP) and **`https://api.<domain>/mcp/sse`** (SSE secondary). A leftover **SmitheryBot** WAF allowlist is no longer required for Connect.
 
 Your origin must run **both** MCP processes: **SSE** on **9051** and **Streamable HTTP** on **9052** (`npm run mcp:t54:unified` or the unified stack scripts below), with **Caddy** mapping exact **`/mcp`** → 9052.
 

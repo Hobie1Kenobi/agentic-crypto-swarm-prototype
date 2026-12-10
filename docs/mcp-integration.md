@@ -128,7 +128,12 @@ Or: `python scripts/mcp_server.py --transport sse --host 127.0.0.1 --port 9051`
 
 **Port already in use (Windows `WinError 10048`):** Another process is bound to the same port (often a leftover Python from an earlier MCP run). Either stop it — `netstat -ano | findstr :9051` then `taskkill /PID <pid> /F` — or set **`X402_MCP_SSE_PORT`** (and the **Caddy** `reverse_proxy` port) to a free port.
 
-## 6. Streamable HTTP (Smithery, Glama URL connector)
+## 6. Streamable HTTP (direct URL; Glama)
+
+Smithery’s hosted proxy shut down on **2026-10-31**. Do not use `*.run.tools`, `server.smithery.ai`, or `@smithery/cli`. Connect to the API host directly.
+
+**Primary (Streamable HTTP):** `https://api.agentic-swarm-marketplace.com/mcp`  
+**Secondary (SSE):** `https://api.agentic-swarm-marketplace.com/mcp/sse` (clients POST `/mcp/messages/`)
 
 Directories that expect **Streamable HTTP** (not SSE) use **`POST https://<host>/mcp`** with JSON-RPC (`initialize`, etc.). This requires **`mcp` Python package ≥ 1.23** and a **second** local process on port **9052**:
 

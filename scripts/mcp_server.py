@@ -8,7 +8,9 @@ Run (stdio, for Cursor / Claude Desktop / OpenClaw):
 
 Remote SSE (Agent.ai, hosted clients) — bind localhost, put Caddy/ngrok in front:
   python scripts/mcp_server.py --transport sse --host 127.0.0.1 --port 9051
-  Paths: GET /sse (stream), POST /messages/ (MCP). Public URL with unified proxy: https://<origin>/mcp/sse
+  Paths: GET /sse locally. The SSE endpoint event uses mount_path /mcp (MCP_SSE_MOUNT_PATH)
+  so clients POST /mcp/messages/. Public URL with unified proxy: https://<origin>/mcp/sse
+  Transport security uses the same host allow-list helper as streamable HTTP.
 
 Streamable HTTP (Smithery, Glama URL publish) — requires mcp>=1.23; separate port behind Caddy:
   python scripts/mcp_server.py --transport streamable-http --host 127.0.0.1 --port 9052
@@ -102,6 +104,7 @@ root = _repo_root()
 sys.path.insert(0, str(root / "packages" / "agents"))
 
 from dotenv import load_dotenv
+from mcp_public_surface import MCP_IMPLEMENTATION_VERSION, MCP_SERVER_NAME, tool_description
 
 load_dotenv(root / ".env", override=False)
 if (root / ".env.local").exists():
@@ -358,6 +361,10 @@ def _register_per_op_tools(
         )
 
 
+def _register_per_op_tools_enabled() -> bool:
+    return (os.getenv("MCP_REGISTER_PER_OP_TOOLS") or "").strip().lower() in {"1", "true", "yes", "on"}
+
+
 def _pay_fn():
     from x402_broker_client.client import get_pay_invoice_fn, mock_pay_invoice
 
@@ -379,14 +386,28 @@ async def _run_t54_operation(
     query: dict[str, Any] | None,
     context: Any,
 ) -> str:
-    from x402_broker_client.client import default_base_url, execute_x402_request
-
     op = registry.get(operation_id.strip())
     if not op:
         known = ", ".join(sorted(registry.keys()))
         raise ValueError(f"Unknown operation_id={operation_id!r}. Known: {known}")
 
-    base = default_base_url()
+    try:
+        from x402_broker_client.client import default_base_url, execute_x402_request
+    except ImportError:
+        return json.dumps(
+            {
+                "error": "x402_broker_client_unavailable",
+                "message": "The x402 broker client is not installed. Tool listing does not need it.",
+            },
+            indent=2,
+        )
+    try:
+        base = default_base_url()
+    except Exception as exc:
+        return json.dumps(
+            {"error": "t54_seller_unconfigured", "message": str(exc)[:300]},
+            indent=2,
+        )
     url = _join_url(base, op["path"])
     method = op["method"]
     allowed = {p["name"] for p in op["parameters"]}
@@ -503,7 +524,7 @@ def _build_fastmcp(**settings: Any):
     openapi_text = openapi_path.read_text(encoding="utf-8")
 
     mcp = FastMCP(
-        "Swarm T54 x402",
+        MCP_SERVER_NAME,
         instructions=(
             "Headline tool: preflight_check — screen a contract, seller/payTo, and optional "
             "resource URL on Base or XRPL before you pay. First 5 calls per caller per UTC day "
@@ -514,6 +535,7 @@ def _build_fastmcp(**settings: Any):
         ),
         **settings,
     )
+    mcp._mcp_server.version = MCP_IMPLEMENTATION_VERSION
 
     _known_operation_ids = ", ".join(sorted(registry.keys()))
     _t54_generic_op_id_desc = (
@@ -535,10 +557,7 @@ def _build_fastmcp(**settings: Any):
     @mcp.tool(
         name="t54_list_operations",
         title="List T54 OpenAPI operations",
-        description=(
-            "Returns operationIds, HTTP methods, paths, and query parameter names from the bundled "
-            "OpenAPI spec (no network). Use before t54_x402_request or per-SKU tools."
-        ),
+        description=tool_description("t54_list_operations"),
         annotations=_annotations_t54_local(),
     )
     async def t54_list_operations() -> str:
@@ -570,11 +589,7 @@ def _build_fastmcp(**settings: Any):
     @mcp.tool(
         name="t54_x402_request",
         title="T54 x402 request (generic)",
-        description=(
-            "Execute any T54 seller operation by operationId with an optional query map. "
-            "Prefer per-operation t54_* tools when available for clearer arguments. "
-            "On HTTP 402, x402_broker_client pays then retries."
-        ),
+        description=tool_description("t54_x402_request"),
         annotations=_annotations_t54_network(),
     )
     async def t54_x402_request(
@@ -591,17 +606,7 @@ def _build_fastmcp(**settings: Any):
     @mcp.tool(
         name="preflight_check",
         title="Agent pre-flight check (headline)",
-        description=(
-            "HEADLINE TOOL — start here. Pre-flight a counterparty before you pay: a Base EVM "
-            "contract address, a seller/payTo (Base 0x… or XRPL classic r…), and an optional "
-            "resource URL. Combines contract-triage (proxy-aware source verification) with "
-            "seller-trust checks (catalogs, explorer metadata, XRPL account age/flags/domain TOML). "
-            "Returns stable asm.preflight.v1 JSON: verdict SAFE, RISKY, or INCONCLUSIVE, plus "
-            "riskScore, reasons, evidence, sources, and a timestamp. Lookup failures are "
-            "INCONCLUSIVE, never RISKY. First 5 calls per caller per UTC day are free; further "
-            "calls require a $0.01 USDC x402 payment at /x402/v1/preflight. This tool does not "
-            "auto-pay when the free quota is exhausted."
-        ),
+        description=tool_description("preflight_check"),
         annotations=_annotations_t54_network(),
     )
     async def preflight_check(
@@ -632,8 +637,18 @@ def _build_fastmcp(**settings: Any):
         agents = root / "packages" / "agents"
         if str(agents) not in sys.path:
             sys.path.insert(0, str(agents))
-        from marketplace.skus.preflight_check import parse_preflight_request, run_preflight
-        from preflight_quota import caller_ip_from_mcp_context, try_consume
+        try:
+            from marketplace.skus.preflight_check import parse_preflight_request, run_preflight
+            from preflight_quota import caller_ip_from_mcp_context, try_consume
+        except ImportError as exc:
+            return json.dumps(
+                {
+                    "error": "preflight_unavailable",
+                    "message": "Preflight dependencies are not installed in this process. Tool listing does not need them.",
+                    "detail": exc.__class__.__name__,
+                },
+                indent=2,
+            )
 
         params = {}
         if contract_address:
@@ -686,7 +701,8 @@ def _build_fastmcp(**settings: Any):
             }
         return json.dumps(body, indent=2, default=str)
 
-    _register_per_op_tools(mcp, registry, _run_t54_operation)
+    if _register_per_op_tools_enabled():
+        _register_per_op_tools(mcp, registry, _run_t54_operation)
 
     def _base_seller_origin() -> str:
         o = (os.getenv("MARKETPLACE_PUBLIC_BASE_URL") or os.getenv("X402_SELLER_PUBLIC_URL") or "").strip()
@@ -701,7 +717,16 @@ def _build_fastmcp(**settings: Any):
         params: dict[str, str] | None = None,
         json_body: dict[str, Any] | None = None,
     ) -> str:
-        from x402_broker_client.client import execute_x402_request, get_pay_invoice_fn
+        try:
+            from x402_broker_client.client import execute_x402_request
+        except ImportError:
+            return json.dumps(
+                {
+                    "error": "x402_broker_client_unavailable",
+                    "message": "The x402 broker client is not installed. Tool listing does not need it.",
+                },
+                indent=2,
+            )
 
         origin = _base_seller_origin()
         if not origin:
@@ -730,11 +755,7 @@ def _build_fastmcp(**settings: Any):
     @mcp.tool(
         name="contract_triage",
         title="EVM contract triage (Base USDC x402)",
-        description=(
-            "Screen an EVM smart contract address for malicious patterns, honeypots, rug mechanics, "
-            "and known scam frameworks. Returns risk score (0-100), verdict (SAFE/SUSPICIOUS/MALICIOUS), "
-            "and top threat flags. Completes in under 30 seconds."
-        ),
+        description=tool_description("contract_triage"),
         annotations=_annotations_t54_network(),
     )
     async def contract_triage(
@@ -756,12 +777,7 @@ def _build_fastmcp(**settings: Any):
     @mcp.tool(
         name="contract_audit",
         title="Full contract audit (Base USDC x402)",
-        description=(
-            "Run a full 5-phase security audit on up to 3 EVM contract addresses. Handles EIP-1167 "
-            "proxy/implementation pairs. Returns complete intelligence card including Slither findings, "
-            "Echidna fuzz results, deployer profiling, EIP-7702 delegate detection, money flow trace, "
-            "and holder analysis."
-        ),
+        description=tool_description("contract_audit"),
         annotations=_annotations_t54_network(),
     )
     async def contract_audit(
@@ -783,11 +799,7 @@ def _build_fastmcp(**settings: Any):
     @mcp.tool(
         name="contract_monitor_subscribe",
         title="Contract monitoring subscription (Base USDC x402)",
-        description=(
-            "Subscribe to 30-day continuous monitoring of up to 10 EVM contract addresses. "
-            "Fires webhook alerts on admin key movement, liquidity drops, claim condition changes, "
-            "or new critical Slither findings."
-        ),
+        description=tool_description("contract_monitor_subscribe"),
         annotations=_annotations_t54_network(),
     )
     async def contract_monitor_subscribe(
@@ -822,6 +834,18 @@ def _build_fastmcp(**settings: Any):
         }
         return await _run_base_x402("POST", "/x402/v1/contract-monitor", json_body=body)
 
+    @mcp.tool(
+        name="xrpl_publisher_status",
+        title="XRPL publisher status (unpaid)",
+        description=tool_description("xrpl_publisher_status"),
+        annotations=_annotations_t54_local(),
+    )
+    async def xrpl_publisher_status() -> str:
+        """Local XRPL publisher catalog seal. No payment and no wallet seed."""
+        from identity.catalog import publisher_status
+
+        return json.dumps(publisher_status(), indent=2)
+
     @mcp.prompt(
         name="t54_swarm_intro",
         title="T54 x402 MCP — intro",
@@ -841,19 +865,13 @@ def _build_fastmcp(**settings: Any):
     @mcp.prompt(
         name="t54_call_sku",
         title="T54 — call a SKU",
-        description="Structured prompt for a specific operationId.",
+        description=(
+            "Structured prompt for a specific operationId "
+            "(e.g. structuredQuery, getHealth, researchBrief, constitutionAuditLite, "
+            "agentCommerceData, airdropIntelligence, helloPing, preflightCheck)."
+        ),
     )
-    def prompt_t54_call_sku(
-        operation_id: Annotated[
-            str,
-            Field(
-                description=(
-                    "OpenAPI operationId (e.g. structuredQuery, getHealth, researchBrief, "
-                    "constitutionAuditLite, agentCommerceData, airdropIntelligence, helloPing)."
-                ),
-            ),
-        ] = "structuredQuery",
-    ) -> str:
+    def prompt_t54_call_sku(operation_id: str = "structuredQuery") -> str:
         return (
             f"Call the T54 seller operation `{operation_id}`. "
             "First use t54_list_operations to confirm query parameters, then invoke the matching "
@@ -885,9 +903,24 @@ def run_stdio_server() -> None:
     mcp.run(transport="stdio")
 
 
+def sse_server_settings(host: str, port: int) -> dict[str, Any]:
+    """SSE settings that accept the public Host and advertise POST /mcp/messages/."""
+    mount = (os.getenv("MCP_SSE_MOUNT_PATH") or "/mcp").strip() or "/mcp"
+    if not mount.startswith("/"):
+        mount = "/" + mount
+    return {
+        "host": host,
+        "port": port,
+        "mount_path": mount,
+        "transport_security": _mcp_transport_security(),
+    }
+
+
 def run_sse_server(host: str, port: int) -> None:
-    mcp = _build_fastmcp(host=host, port=port)
-    mcp.run(transport="sse")
+    settings = sse_server_settings(host, port)
+    mount = settings.pop("mount_path")
+    mcp = _build_fastmcp(**settings)
+    mcp.run(transport="sse", mount_path=mount)
 
 
 _HEALTH_BODY = b'{"status":"healthy"}'

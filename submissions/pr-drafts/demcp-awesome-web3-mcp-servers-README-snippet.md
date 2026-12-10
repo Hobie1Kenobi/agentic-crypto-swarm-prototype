@@ -39,5 +39,5 @@ Security/audit MCPs are distinct from generic “Tool” or “Market Data” li
 
 ## Links
 - Repo: https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype
-- Smithery: `@hobiecunningham/agentic-swarm-marketplace` (see repo `smithery.yaml`)
+- Connect: Streamable HTTP `https://api.agentic-swarm-marketplace.com/mcp` (SSE secondary `https://api.agentic-swarm-marketplace.com/mcp/sse`). Glama: https://glama.ai/mcp/servers/Hobie1Kenobi/agentic-crypto-swarm-prototype. Smithery hosting ended 2026-10-31.
 ```

@@ -2,11 +2,13 @@ openapi: 3.0.3
 info:
   title: Agentic Swarm Marketplace — T54 XRPL x402 SKUs
   description: |
-    Machine-readable catalog for LLM tool selection. All paid routes return **HTTP 402 Payment Required**
-    until the T54 facilitator accepts an XRPL payment proof (see `components.responses.PaymentRequiredT54`).
-    Base URL is your public origin: set **`T54_SELLER_PUBLIC_BASE_URL`** to match **`servers`** below
-    (unified Caddy + Cloudflare Tunnel, ngrok, or direct host). See `scripts/cloudflare-tunnel/README.md`.
-  version: "1.0.0"
+    Machine-readable catalog for LLM tool selection. Generated from
+    packages/agents/identity/published_skus.json by scripts/generate_t54_sku_openapi.py.
+    All paid routes return **HTTP 402 Payment Required** until the T54 facilitator
+    accepts an XRPL payment proof (see `components.responses.PaymentRequiredT54`).
+    Prices are enforced by the seller, not by this document.
+    Base URL is your public origin: set **`T54_SELLER_PUBLIC_BASE_URL`** (no trailing slash).
+  version: "1.1.0"
   contact:
     name: Agentic Swarm Marketplace
     url: https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype
@@ -14,10 +16,8 @@ info:
 servers:
   - url: "{origin}"
     description: |
-      Set to your real public base (must match env `T54_SELLER_PUBLIC_BASE_URL`, no trailing slash).
-      Unified stack (Caddy :9080 + path `/t54`): e.g. `https://agent.yourdomain.com/t54`.
-      Cloudflare Tunnel: see `scripts/cloudflare-tunnel/README.md`. Legacy: `https://xxxx.ngrok-free.app/t54`.
-      For local-only testing: `http://127.0.0.1:8765` if the seller listens there without a `/t54` prefix.
+      Public seller origin, no trailing slash. Must match env `T54_SELLER_PUBLIC_BASE_URL`.
+      Unified stack example: `https://api.agentic-swarm-marketplace.com/t54`.
 
 tags:
   - name: health
@@ -29,141 +29,438 @@ paths:
   /health:
     get:
       tags: [health]
-      summary: Seller health and LLM probe
-      description: Returns JSON including `llm` probe; does not require payment.
+      summary: "Seller health and LLM probe"
+      description: "Returns JSON including `llm` probe; does not require payment."
       operationId: getHealth
       responses:
         "200":
-          description: OK
-          content:
-            application/json:
-              schema:
-                type: object
-
+          description: "OK"
+  /x402/v1/agent-commerce-data:
+    get:
+      tags: [sku-paid]
+      summary: "Verifiable swarm proof + x402 commerce bundle (premium)"
+      description: "Verifiable swarm proof and x402 commerce bundle."
+      operationId: agentCommerceData
+      parameters:
+        - name: depth
+          in: query
+          required: false
+          description: "Payload size — standard (smaller bundle) or full (more evidence rows)."
+          schema:
+            type: "string"
+            enum: ["standard", "full"]
+            default: "standard"
+      responses:
+        "200":
+          description: "Paid response"
+        "402":
+          $ref: "#/components/responses/PaymentRequiredT54"
+  /x402/v1/preflight:
+    get:
+      tags: [sku-paid]
+      summary: "Agent pre-flight check"
+      description: "Screen a Base contract, a seller/payTo (Base 0x… or XRPL classic r…), and an optional resource URL. Returns SAFE, RISKY, or INCONCLUSIVE (lookup failures are never RISKY)."
+      operationId: preflightCheck
+      parameters:
+        - name: contractAddress
+          in: query
+          required: false
+          description: "Base EVM contract to screen (0x + 40 hex)."
+          schema:
+            type: "string"
+        - name: payTo
+          in: query
+          required: false
+          description: "Seller settlement address: Base 0x… or XRPL classic r…."
+          schema:
+            type: "string"
+        - name: resource
+          in: query
+          required: false
+          description: "Optional x402 resource URL claimed by the seller."
+          schema:
+            type: "string"
+        - name: network
+          in: query
+          required: false
+          description: "Optional CAIP-2 network."
+          schema:
+            type: "string"
+            enum: ["eip155:8453", "xrpl:mainnet", "xrpl:0"]
+      responses:
+        "200":
+          description: "Paid response"
+        "402":
+          $ref: "#/components/responses/PaymentRequiredT54"
+  /x402/v1/airdrop-intelligence:
+    get:
+      tags: [sku-paid]
+      summary: "Airdrop / incentive screening (Farm Score, risk flags)"
+      description: "Constitution-first airdrop and incentive screening. Farm Score 0–100. No on-chain execution."
+      operationId: airdropIntelligence
+      parameters:
+        - name: topic
+          in: query
+          required: false
+          description: "Airdrop or incentive topic to score (Farm Score, narrative screening)."
+          schema:
+            type: "string"
+            maxLength: 256
+        - name: context
+          in: query
+          required: false
+          description: "Optional free-text context or links for the screening report (max 4000 chars)."
+          schema:
+            type: "string"
+            maxLength: 4000
+        - name: contractAddress
+          in: query
+          required: false
+          description: "Optional EVM contract on Base for Tier-1 triage merge."
+          schema:
+            type: "string"
+            pattern: "^0x[a-fA-F0-9]{40}$"
+      responses:
+        "200":
+          description: "Paid response"
+        "402":
+          $ref: "#/components/responses/PaymentRequiredT54"
+  /x402/v1/bid-fit-score:
+    post:
+      tags: [sku-paid]
+      summary: "LCG bid fit score"
+      description: "Pursue or no-go style fit for VARs, MSPs, and government contractors."
+      operationId: bidFitScore
+      parameters:
+        - name: payload
+          in: query
+          required: false
+          description: "Optional JSON object encoded as a query string. The POST JSON body is the primary input."
+          schema:
+            type: "string"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+              description: "Pursue or no-go style fit for VARs, MSPs, and government contractors."
+      responses:
+        "200":
+          description: "Paid response"
+        "402":
+          $ref: "#/components/responses/PaymentRequiredT54"
+  /x402/v1/bom-risk-audit:
+    post:
+      tags: [sku-paid]
+      summary: "LCG technology BOM risk audit"
+      description: "Incomplete configs, missing licenses or optics, duplicates, and EOL risks."
+      operationId: bomRiskAudit
+      parameters:
+        - name: payload
+          in: query
+          required: false
+          description: "Optional JSON object encoded as a query string. The POST JSON body is the primary input."
+          schema:
+            type: "string"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+              description: "Incomplete configs, missing licenses or optics, duplicates, and EOL risks."
+      responses:
+        "200":
+          description: "Paid response"
+        "402":
+          $ref: "#/components/responses/PaymentRequiredT54"
+  /x402/v1/constitution-audit:
+    get:
+      tags: [sku-paid]
+      summary: "Heuristic constitution / ethics review"
+      description: "Heuristic constitution / ethics review of a prompt excerpt."
+      operationId: constitutionAuditLite
+      parameters:
+        - name: prompt_snippet
+          in: query
+          required: false
+          description: "Text or agent instruction excerpt to screen for constitution / ethics heuristics (max 4000 chars)."
+          schema:
+            type: "string"
+            maxLength: 4000
+      responses:
+        "200":
+          description: "Paid response"
+        "402":
+          $ref: "#/components/responses/PaymentRequiredT54"
+  /x402/v1/ecosystem-pulse:
+    get:
+      tags: [sku-paid]
+      summary: "PoCon ecosystem pulse"
+      description: "Operational marketplace snapshot for XRPL agents."
+      operationId: ecosystemPulse
+      parameters:
+        - name: fresh
+          in: query
+          required: false
+          description: "0 returns the cached pulse. 1 rebuilds it."
+          schema:
+            type: "string"
+            enum: ["0", "1"]
+            default: "0"
+      responses:
+        "200":
+          description: "Paid response"
+        "402":
+          $ref: "#/components/responses/PaymentRequiredT54"
   /hello:
     get:
       tags: [sku-paid]
-      summary: Micropayment ping (cheapest SKU)
-      description: Confirms HTTP 402 + T54 facilitator path; minimal JSON body.
+      summary: "Micropayment ping (cheapest SKU)"
+      description: "Confirms HTTP 402 + T54 facilitator path; minimal JSON body."
       operationId: helloPing
       responses:
         "200":
-          description: Paid response
+          description: "Paid response"
         "402":
           $ref: "#/components/responses/PaymentRequiredT54"
-
+  /x402/v1/intake-resale:
+    get:
+      tags: [sku-paid]
+      summary: "Replay a minted intake resale pack"
+      description: "Replay a minted intake resale pack by pack_id. Dual-rail with the Base USDC listing."
+      operationId: intakeResalePack
+      parameters:
+        - name: pack_id
+          in: query
+          required: true
+          description: "Intake resale pack id. Public demo: demo."
+          schema:
+            type: "string"
+            maxLength: 128
+      responses:
+        "200":
+          description: "Paid response"
+        "402":
+          $ref: "#/components/responses/PaymentRequiredT54"
+  /x402/v1/peer-origin-verify:
+    get:
+      tags: [sku-paid]
+      summary: "Audit another XRPL x402 origin"
+      description: "Read-only HTTP + XRPL RPC audit of a third-party origin (Domain, DID, Credential, catalog hash). Settlement is Hub/peer inbound to ASM payTo — not operator ignition. GET `url` must be https on a public host."
+      operationId: peerOriginVerify
+      parameters:
+        - name: url
+          in: query
+          required: true
+          description: "Other merchant origin or well-known URL (https only)."
+          schema:
+            type: "string"
+            maxLength: 512
+        - name: identity
+          in: query
+          required: false
+          description: "Optional identity r-address to pin (otherwise discovered)."
+          schema:
+            type: "string"
+            maxLength: 48
+        - name: payTo
+          in: query
+          required: false
+          description: "Optional T54 payTo r-address to pin."
+          schema:
+            type: "string"
+            maxLength: 48
+        - name: credentialType
+          in: query
+          required: false
+          description: "Credential type hex label to check."
+          schema:
+            type: "string"
+            default: "ASM-T54-PayTo"
+            maxLength: 64
+      responses:
+        "200":
+          description: "Paid response"
+        "402":
+          $ref: "#/components/responses/PaymentRequiredT54"
+  /x402/v1/procurement-readiness:
+    post:
+      tags: [sku-paid]
+      summary: "LCG procurement readiness scan"
+      description: "Analyzes a technology purchase request, RFQ, or BOM. Returns readiness score, missing specs, risks, and next actions. No live distributor pricing."
+      operationId: procurementReadiness
+      parameters:
+        - name: payload
+          in: query
+          required: false
+          description: "Optional JSON object encoded as a query string. The POST JSON body is the primary input."
+          schema:
+            type: "string"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+              description: "Analyzes a technology purchase request, RFQ, or BOM. Returns readiness score, missing specs, risks, and next actions. No live distributor pricing."
+      responses:
+        "200":
+          description: "Paid response"
+        "402":
+          $ref: "#/components/responses/PaymentRequiredT54"
+  /x402/v1/purchase-readiness-package:
+    post:
+      tags: [sku-paid]
+      summary: "LCG purchase readiness package"
+      description: "Normalized requirements, compliance matrix, supplier questions, and a draft inquiry. Distributor lookups are credentials_required."
+      operationId: purchaseReadinessPackage
+      parameters:
+        - name: payload
+          in: query
+          required: false
+          description: "Optional JSON object encoded as a query string. The POST JSON body is the primary input."
+          schema:
+            type: "string"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+              description: "Normalized requirements, compliance matrix, supplier questions, and a draft inquiry. Distributor lookups are credentials_required."
+      responses:
+        "200":
+          description: "Paid response"
+        "402":
+          $ref: "#/components/responses/PaymentRequiredT54"
+  /x402/v1/quote-completeness-audit:
+    post:
+      tags: [sku-paid]
+      summary: "LCG quote completeness audit"
+      description: "Line totals, MPNs, and freight, tax, expiry, or warranty gaps."
+      operationId: quoteCompletenessAudit
+      parameters:
+        - name: payload
+          in: query
+          required: false
+          description: "Optional JSON object encoded as a query string. The POST JSON body is the primary input."
+          schema:
+            type: "string"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+              description: "Line totals, MPNs, and freight, tax, expiry, or warranty gaps."
+      responses:
+        "200":
+          description: "Paid response"
+        "402":
+          $ref: "#/components/responses/PaymentRequiredT54"
+  /x402/v1/research-brief:
+    get:
+      tags: [sku-paid]
+      summary: "Multi-section research brief"
+      description: "GET topic and optional context. Optional URLs may appear in context."
+      operationId: researchBrief
+      parameters:
+        - name: topic
+          in: query
+          required: false
+          description: "Subject line for the multi-section research brief (max 256 chars)."
+          schema:
+            type: "string"
+            maxLength: 256
+        - name: context
+          in: query
+          required: false
+          description: "Optional extra context, URLs, or constraints for the brief (max 2000 chars)."
+          schema:
+            type: "string"
+            maxLength: 2000
+      responses:
+        "200":
+          description: "Paid response"
+        "402":
+          $ref: "#/components/responses/PaymentRequiredT54"
+  /x402/v1/rfp-requirement-extractor:
+    post:
+      tags: [sku-paid]
+      summary: "LCG RFP technology requirement extractor"
+      description: "Mandatory requirements, deadlines, certifications, and clarification questions. Not legal advice."
+      operationId: rfpRequirementExtractor
+      parameters:
+        - name: payload
+          in: query
+          required: false
+          description: "Optional JSON object encoded as a query string. The POST JSON body is the primary input."
+          schema:
+            type: "string"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+              description: "Mandatory requirements, deadlines, certifications, and clarification questions. Not legal advice."
+      responses:
+        "200":
+          description: "Paid response"
+        "402":
+          $ref: "#/components/responses/PaymentRequiredT54"
+  /x402/v1/specification-normalizer:
+    post:
+      tags: [sku-paid]
+      summary: "LCG product specification normalizer"
+      description: "Structured fields from inconsistent product language."
+      operationId: specificationNormalizer
+      parameters:
+        - name: payload
+          in: query
+          required: false
+          description: "Optional JSON object encoded as a query string. The POST JSON body is the primary input."
+          schema:
+            type: "string"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+              description: "Structured fields from inconsistent product language."
+      responses:
+        "200":
+          description: "Paid response"
+        "402":
+          $ref: "#/components/responses/PaymentRequiredT54"
   /x402/v1/query:
     get:
       tags: [sku-paid]
-      summary: Constitution-safe short LLM answer
-      description: Listing-friendly GET with `q` query parameter.
+      summary: "Constitution-safe short LLM answer"
+      description: "Listing-friendly GET with `q` query parameter."
       operationId: structuredQuery
       parameters:
         - name: q
           in: query
           required: false
-          description: Natural-language question for a short constitution-safe answer (max 512 chars).
+          description: "Natural-language question for a short constitution-safe answer (max 512 chars)."
           schema:
-            type: string
+            type: "string"
             maxLength: 512
             default: "What is ethical agent commerce?"
       responses:
         "200":
-          description: Structured JSON answer
-        "402":
-          $ref: "#/components/responses/PaymentRequiredT54"
-
-  /x402/v1/research-brief:
-    get:
-      tags: [sku-paid]
-      summary: Multi-section research brief
-      operationId: researchBrief
-      parameters:
-        - name: topic
-          in: query
-          description: Subject line for the multi-section research brief (max 256 chars).
-          schema:
-            type: string
-            maxLength: 256
-        - name: context
-          in: query
-          required: false
-          description: Optional extra context, URLs, or constraints for the brief (max 2000 chars).
-          schema:
-            type: string
-            maxLength: 2000
-      responses:
-        "200":
-          description: Research brief JSON
-        "402":
-          $ref: "#/components/responses/PaymentRequiredT54"
-
-  /x402/v1/constitution-audit:
-    get:
-      tags: [sku-paid]
-      summary: Heuristic constitution / ethics review
-      operationId: constitutionAuditLite
-      parameters:
-        - name: prompt_snippet
-          in: query
-          description: Text or agent instruction excerpt to screen for constitution / ethics heuristics (max 4000 chars).
-          schema:
-            type: string
-            maxLength: 4000
-      responses:
-        "200":
-          description: Audit JSON
-        "402":
-          $ref: "#/components/responses/PaymentRequiredT54"
-
-  /x402/v1/agent-commerce-data:
-    get:
-      tags: [sku-paid]
-      summary: Verifiable swarm proof + x402 commerce bundle (premium)
-      operationId: agentCommerceData
-      parameters:
-        - name: depth
-          in: query
-          description: Payload size — standard (smaller bundle) or full (more evidence rows).
-          schema:
-            type: string
-            enum: [standard, full]
-            default: standard
-      responses:
-        "200":
-          description: Large JSON bundle
-        "402":
-          $ref: "#/components/responses/PaymentRequiredT54"
-
-  /x402/v1/airdrop-intelligence:
-    get:
-      tags: [sku-paid]
-      summary: Airdrop / incentive screening (Farm Score, risk flags)
-      operationId: airdropIntelligence
-      parameters:
-        - name: topic
-          in: query
-          description: Airdrop or incentive topic to score (Farm Score, narrative screening).
-          schema:
-            type: string
-            maxLength: 256
-        - name: context
-          in: query
-          required: false
-          description: Optional free-text context or links for the screening report (max 4000 chars).
-          schema:
-            type: string
-            maxLength: 4000
-        - name: contractAddress
-          in: query
-          required: false
-          description: Optional EVM contract on Base for Tier-1 triage merge
-          schema:
-            type: string
-            pattern: "^0x[a-fA-F0-9]{40}$"
-      responses:
-        "200":
-          description: Intelligence report JSON
+          description: "Paid response"
         "402":
           $ref: "#/components/responses/PaymentRequiredT54"
 

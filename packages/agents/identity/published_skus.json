@@ -1,0 +1,106 @@
+{
+  "skus": [
+    {
+      "sku_id": "agent-commerce-data",
+      "path": "/x402/v1/agent-commerce-data",
+      "method": "GET",
+      "price_drops": 28000
+    },
+    {
+      "sku_id": "agent-preflight-check",
+      "path": "/x402/v1/preflight",
+      "method": "GET",
+      "price_drops": 4000
+    },
+    {
+      "sku_id": "airdrop-intelligence-report",
+      "path": "/x402/v1/airdrop-intelligence",
+      "method": "GET",
+      "price_drops": 36000
+    },
+    {
+      "sku_id": "bid-fit-score",
+      "path": "/x402/v1/bid-fit-score",
+      "method": "POST",
+      "price_drops": 400000
+    },
+    {
+      "sku_id": "bom-risk-audit",
+      "path": "/x402/v1/bom-risk-audit",
+      "method": "POST",
+      "price_drops": 1000000
+    },
+    {
+      "sku_id": "constitution-audit-lite",
+      "path": "/x402/v1/constitution-audit",
+      "method": "GET",
+      "price_drops": 12000
+    },
+    {
+      "sku_id": "ecosystem-pulse",
+      "path": "/x402/v1/ecosystem-pulse",
+      "method": "GET",
+      "price_drops": 16000
+    },
+    {
+      "sku_id": "hello",
+      "path": "/hello",
+      "method": "GET",
+      "price_drops": 1000
+    },
+    {
+      "sku_id": "intake-resale-pack",
+      "path": "/x402/v1/intake-resale",
+      "method": "GET",
+      "price_drops": 20000
+    },
+    {
+      "sku_id": "peer-origin-verify",
+      "path": "/x402/v1/peer-origin-verify",
+      "method": "GET",
+      "price_drops": 20000
+    },
+    {
+      "sku_id": "procurement-readiness",
+      "path": "/x402/v1/procurement-readiness",
+      "method": "POST",
+      "price_drops": 40000
+    },
+    {
+      "sku_id": "purchase-readiness-package",
+      "path": "/x402/v1/purchase-readiness-package",
+      "method": "POST",
+      "price_drops": 4000000
+    },
+    {
+      "sku_id": "quote-completeness-audit",
+      "path": "/x402/v1/quote-completeness-audit",
+      "method": "POST",
+      "price_drops": 100000
+    },
+    {
+      "sku_id": "research-brief",
+      "path": "/x402/v1/research-brief",
+      "method": "GET",
+      "price_drops": 24000
+    },
+    {
+      "sku_id": "rfp-requirement-extractor",
+      "path": "/x402/v1/rfp-requirement-extractor",
+      "method": "POST",
+      "price_drops": 200000
+    },
+    {
+      "sku_id": "specification-normalizer",
+      "path": "/x402/v1/specification-normalizer",
+      "method": "POST",
+      "price_drops": 60000
+    },
+    {
+      "sku_id": "structured-query",
+      "path": "/x402/v1/query",
+      "method": "GET",
+      "price_drops": 4800
+    }
+  ]
+}
