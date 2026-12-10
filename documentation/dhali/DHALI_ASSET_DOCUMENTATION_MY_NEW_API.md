@@ -1,47 +1,44 @@
 # my-new-api
 
-Monetized HTTP API on **Dhali** using **x402** and the **Dhali** payment scheme on **XRPL Mainnet**. Callers pay **per request** in XRP (drops) via Dhali’s payment channel and [pay.dhali.io](https://pay.dhali.io/).
+Dhali asset `d1e8bc5b-5fbb-4073-8f26-b0bc637e4990` (`agentic-swarm-marketplace`). Buyers pay **0.01 XRP per request** on **XRPL mainnet** (`xrpl:0`). Dhali settles with x402 scheme **`batch-settlement`**. **payTo** is the asset UUID, not an XRPL classic address.
 
-These paths match **`packages/agents/config/t54_seller_skus.json`** and your current **`T54_SELLER_PUBLIC_BASE_URL`** in `.env`. When ngrok rotates, replace the host everywhere below.
+Buyer pay link: [https://pay.dhali.io?uuids=d1e8bc5b-5fbb-4073-8f26-b0bc637e4990](https://pay.dhali.io?uuids=d1e8bc5b-5fbb-4073-8f26-b0bc637e4990)
 
----
-
-## Upstream (Dhali Portal reverse proxy)
-
-Set **origin / upstream** to your public T54 seller base (no trailing slash):
-
-**`https://api.agentic-swarm-marketplace.com/t54`**
-
-Same value as **`DHALI_REVERSE_PROXY_UPSTREAM_URL`** / **`T54_SELLER_PUBLIC_BASE_URL`** in this repo.
+Paste-ready listing: [`DHALI_LISTING_README.md`](DHALI_LISTING_README.md).
 
 ---
 
-## Public paths — direct to T54 (no Dhali)
+## Upstream (Dhali Portal base URL)
 
-Base: **`https://api.agentic-swarm-marketplace.com/t54`**
+`https://api.agentic-swarm-marketplace.com/t54/dhali`
 
-| SKU / route | Method | Full URL |
-|-------------|--------|----------|
-| Hello / ping | GET | `https://api.agentic-swarm-marketplace.com/t54/hello` |
-| Structured query | GET | `https://api.agentic-swarm-marketplace.com/t54/x402/v1/query?q=…` |
-| Research brief | GET | `https://api.agentic-swarm-marketplace.com/t54/x402/v1/research-brief?topic=…&context=…` |
-| Constitution audit | GET | `https://api.agentic-swarm-marketplace.com/t54/x402/v1/constitution-audit?prompt_snippet=…` |
-| Agent commerce data | GET | `https://api.agentic-swarm-marketplace.com/t54/x402/v1/agent-commerce-data?depth=standard` or `depth=full` |
-| Airdrop intelligence | GET | `https://api.agentic-swarm-marketplace.com/t54/x402/v1/airdrop-intelligence?topic=…&context=…` |
-| Intake resale pack | GET | `https://api.agentic-swarm-marketplace.com/t54/x402/v1/intake-resale?pack_id=<uuid>` |
+No trailing slash. Dhali appends the route (`/hello`, `/x402/v1/query`, …).
+
+This path is the only one that can skip the seller's own x402 check. The public base `https://api.agentic-swarm-marketplace.com/t54` still returns **402** with `PAYMENT-SIGNATURE` until the caller pays that rail. Pointing Dhali at `/t54` charges the buyer twice.
+
+## Header secret
+
+Dhali stores a header **name** and **value** on the asset and sends that header on every proxied request.
+
+| Portal field | Value |
+| --- | --- |
+| Header secret / API header name | `x-partner-secret` |
+| Header secret value | Same string as `DHALI_UPSTREAM_SECRET` on the API host |
+
+The seller compares the header to `DHALI_UPSTREAM_SECRET` in constant time. If that variable is unset or blank, the bypass is off and `/t54/dhali/...` returns the same **402** as the public route. The process never logs the secret.
+
+Set the variable in the `.env` of the host that runs `scripts/t54_seller_server.py` (Cloudflare Tunnel → Caddy `:9080` → `127.0.0.1:8765`), then restart that process. Generate the value on that host (`openssl rand -hex 32`). Do not commit it.
+
+Optional: `DHALI_UPSTREAM_SECRET_HEADER` if the portal name is not `x-partner-secret`.
 
 ---
 
-## Public paths — via Dhali proxy
+## Gateway
 
-Gateway base (this asset):
+`https://run.api.dhali.io/d1e8bc5b-5fbb-4073-8f26-b0bc637e4990`
 
-**`https://run.api.dhali.io/d1e8bc5b-5fbb-4073-8f26-b0bc637e4990`**
-
-When the Portal upstream is **`…/t54`**, Dhali usually maps **the same path after `/t54`** onto the proxy (no extra `/t54` in the proxy URL):
-
-| Route | Example (GET) |
-|-------|-----------------|
+| Route | Gateway example |
+| --- | --- |
 | Hello | `https://run.api.dhali.io/d1e8bc5b-5fbb-4073-8f26-b0bc637e4990/hello` |
 | Query | `https://run.api.dhali.io/d1e8bc5b-5fbb-4073-8f26-b0bc637e4990/x402/v1/query?q=…` |
 | Research brief | `https://run.api.dhali.io/d1e8bc5b-5fbb-4073-8f26-b0bc637e4990/x402/v1/research-brief?topic=…&context=…` |
@@ -50,77 +47,40 @@ When the Portal upstream is **`…/t54`**, Dhali usually maps **the same path af
 | Airdrop intelligence | `https://run.api.dhali.io/d1e8bc5b-5fbb-4073-8f26-b0bc637e4990/x402/v1/airdrop-intelligence?topic=…&context=…` |
 | Intake resale | `https://run.api.dhali.io/d1e8bc5b-5fbb-4073-8f26-b0bc637e4990/x402/v1/intake-resale?pack_id=<uuid>` |
 
-If your Portal is configured so the proxy must include `/t54`, use **`…/4990/t54/hello`** (etc.) instead—match whatever successfully hits your upstream in Dhali’s test tool.
+Upstream equivalents are the same paths under `https://api.agentic-swarm-marketplace.com/t54/dhali`.
+
+The seller mirrors **every paid SKU** in `packages/agents/config/t54_seller_skus.json` under `/dhali`. `intake-resale` is on the live host's catalog; this git catalog skips x402 for it only when that SKU row exists.
 
 ---
 
-## Not this Dhali asset: Base USDC x402 (separate host path)
-
-Your **Base mainnet** USDC seller (facilitator / `exact` EVM) is exposed separately, e.g.:
-
-**`https://api.agentic-swarm-marketplace.com/x402/v1/query`** (see **`X402_SELLER_PUBLIC_URL`** in `.env`)
-
-That rail is **EVM USDC**, not the **XRPL / Dhali** `accepts` shown on this asset. Only document it here if you intentionally front the same Base route through Dhali with a different asset.
-
----
-
-## Pricing
+## Pricing (Dhali, not the public T54 drops)
 
 | Field | Value |
-|--------|--------|
-| **Base cost** | ~0.00001000 XRP per request (10 drops; confirm in Portal if Dhali rounds display) |
-| **Payout network** | XRPL Mainnet (`xrpl:0`) |
-| **Runtime** | Shown in Portal (~latency after proxy) |
+| --- | --- |
+| Base cost | 0.01 XRP per request (10,000 drops; `asset_earning_rate` 10000, `scale` 6) |
+| Network | XRPL mainnet (`xrpl:0`) |
+| Scheme | `batch-settlement` |
+| payTo | `d1e8bc5b-5fbb-4073-8f26-b0bc637e4990` |
+| Facilitator | `https://x402.api.dhali.io/v2/` |
+| Metadata | `https://get.api.dhali.io/d1e8bc5b-5fbb-4073-8f26-b0bc637e4990` |
 
 ---
 
-## x402 payment (Dhali scheme)
+## Example
 
-**Facilitator (charge API):**  
-`https://x402.api.dhali.io/v2/d1e8bc5b-5fbb-4073-8f26-b0bc637e4990/`
-
-**`accepts` (from asset dashboard):**
-
-```json
-{
-  "scheme": "dhali",
-  "network": "xrpl:0",
-  "payTo": "rLggTEwmTe3eJgyQbCSk4wQazow2TeKrtR",
-  "price": {
-    "amount": "10",
-    "asset": "xrpl:0/native:xrp"
-  },
-  "maxTimeoutSeconds": 1209600,
-  "extra": {
-    "paymentTerminal": "https://pay.dhali.io?uuids=d1e8bc5b-5fbb-4073-8f26-b0bc637e4990",
-    "instruction": "Create a payment via pay.dhali.io"
-  }
-}
+```bash
+curl -sS -D - \
+  -H "Payment-Claim: <payment-claim>" \
+  "https://run.api.dhali.io/d1e8bc5b-5fbb-4073-8f26-b0bc637e4990/hello"
 ```
 
-1. **Unpaid request** → `402 Payment Required` with x402 terms.  
-2. **Buyer** completes payment via [pay.dhali.io](https://pay.dhali.io?uuids=d1e8bc5b-5fbb-4073-8f26-b0bc637e4990) or a **Dhali payment channel** / SDK (`dhali-py`, etc.).  
-3. **Retry** the same request with the required **x402 / Dhali** payment headers your client stack supports.
-
----
-
-## Example probe (Dhali)
-
-```http
-GET https://run.api.dhali.io/d1e8bc5b-5fbb-4073-8f26-b0bc637e4990/hello HTTP/1.1
-Host: run.api.dhali.io
-```
-
-Expect **402** until a valid x402/Dhali payment is attached; then **200** with your API response body.
+Without `Payment-Claim`, the gateway returns **402** and links to the pay URL above.
 
 ---
 
 ## References
 
-- [Dhali docs](https://dhali.io/docs/)  
-- [x402 on Dhali](https://dhali.io/docs/x402-support/)  
-- Swarm repo: `documentation/dhali/DHALI_INTEGRATION.md`
-
----
-
-*Hosts from `.env` (`T54_SELLER_PUBLIC_BASE_URL`, `X402_SELLER_PUBLIC_URL`); ngrok URLs change when the tunnel changes.*
+- [Monetising APIs](https://dhali.io/docs/creating-apis/)
+- [x402 on Dhali](https://dhali.io/docs/x402-support/)
+- [Premium sections — API header](https://dhali.io/docs/premium-sections/)
+- [dhali-py](https://github.com/Dhali-org/Dhali-py) · [dhali-js](https://github.com/Dhali-org/Dhali-js)

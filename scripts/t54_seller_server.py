@@ -41,6 +41,15 @@ def main() -> int:
 
     app = create_t54_seller_app()
     print(f"T54 XRPL x402 seller — http://{host}:{port}/health  (paid routes: GET /health lists SKUs)")
+    from t54_dhali_upstream import bypass_enabled, upstream_header_name
+
+    if bypass_enabled():
+        print(
+            f"  Dhali upstream bypass enabled for /dhali/* "
+            f"(header {upstream_header_name()})"
+        )
+    else:
+        print("  Dhali upstream bypass disabled (DHALI_UPSTREAM_SECRET unset)")
     if os.getenv("T54_SELLER_PUBLIC_URL"):
         print(f"  Public URL (for buyers / env): {os.getenv('T54_SELLER_PUBLIC_URL')}")
     uvicorn.run(app, host=host, port=port)
