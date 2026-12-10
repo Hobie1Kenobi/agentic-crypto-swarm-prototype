@@ -11,7 +11,7 @@ Use this when you want **one HTTPS hostname** (one ngrok URL) for:
 | `/x402/*` | Base x402 seller (`api_seller_x402`) | 8043 |
 
 **Do not** point MCP clients (Agent.ai, etc.) at the **x402 seller** (8043) or **T54** (8765) tunnel — those return **404** with `wrong_service` for `/mcp/*`. Use the **unified** tunnel (→ **9080**).
-| `/t54/*` | T54 XRPL seller (`t54_seller_app`); **full path forwarded** (e.g. `/t54/hello`) | 8765 |
+| `/t54/*` | T54 XRPL seller (`t54_seller_app`); **full path forwarded** (e.g. `/t54/hello`, `/t54/dhali/hello`) | 8765 |
 | `/webhooks/*`, `/v1/*`, `/marketplace/*`, `/docs*`, `/openapi.json`, `/redoc*` | Marketplace (`marketplace_api`) | 8055 |
 | everything else (e.g. `/health`) | Defaults to Base x402 (8043) | 8043 |
 

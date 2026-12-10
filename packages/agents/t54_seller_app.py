@@ -59,6 +59,7 @@ def create_t54_seller_app() -> Any:
     network = _env("T54_SELLER_NETWORK", "xrpl:0")
 
     skus = load_t54_seller_skus()
+    sku_paths = {s["path"] for s in skus}
 
     model_for_handler: dict[str, type] = {
         "hello": HelloResponse,
@@ -100,6 +101,25 @@ def create_t54_seller_app() -> Any:
             _target, err = parse_preflight_request(request.query_params)
             if err:
                 return JSONResponse(status_code=400, content=err)
+        return await call_next(request)
+
+    from t54_dhali_upstream import credential_matches, dhali_route_path, dhali_sku_path
+
+    @app.middleware("http")
+    async def dhali_upstream_gate(request, call_next):
+        # Runs outside require_payment. A matching Dhali header is rewritten onto
+        # /dhali<sku>, which is not a priced path. Anything else is rewritten onto
+        # the public SKU path so the existing middleware returns the same 402.
+        sku_path = dhali_sku_path(request.url.path, sku_paths)
+        if sku_path is None:
+            return await call_next(request)
+        if credential_matches(request.headers):
+            target = dhali_route_path(sku_path)
+        else:
+            target = sku_path
+        if request.scope.get("path") != target:
+            request.scope["path"] = target
+            request.scope["raw_path"] = target.encode("utf-8")
         return await call_next(request)
 
     def _dump(model: Any) -> dict[str, Any]:
@@ -216,21 +236,30 @@ def create_t54_seller_app() -> Any:
         sid = sku["sku_id"]
 
         if hid == "hello":
-            app.add_api_route(p, _mk_hello(p), methods=["GET"])
+            endpoint = _mk_hello(p)
         elif hid == "structured_query":
-            app.add_api_route(p, _mk_structured(sid), methods=["GET"])
+            endpoint = _mk_structured(sid)
         elif hid == "research_brief":
-            app.add_api_route(p, _mk_research(sid), methods=["GET"])
+            endpoint = _mk_research(sid)
         elif hid == "constitution_audit_lite":
-            app.add_api_route(p, _mk_constitution(sid), methods=["GET"])
+            endpoint = _mk_constitution(sid)
         elif hid == "agent_commerce_data":
-            app.add_api_route(p, _mk_agent_data(sid), methods=["GET"])
+            endpoint = _mk_agent_data(sid)
         elif hid == "airdrop_intelligence_report":
-            app.add_api_route(p, _mk_airdrop(sid), methods=["GET"])
+            endpoint = _mk_airdrop(sid)
         elif hid == "preflight_check":
-            app.add_api_route(p, _mk_preflight(sid), methods=["GET"])
+            endpoint = _mk_preflight(sid)
         else:
             raise RuntimeError(f"Unhandled handler {hid}")
+
+        app.add_api_route(p, endpoint, methods=["GET"])
+        app.add_api_route(
+            "/dhali" + p,
+            endpoint,
+            methods=["GET"],
+            name=f"dhali_{sid}",
+            operation_id=f"dhali_{sid}",
+        )
 
     @app.get("/health")
     async def health() -> dict[str, Any]:

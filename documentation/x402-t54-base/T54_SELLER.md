@@ -44,6 +44,8 @@ Default SKUs (see `t54_seller_skus.json` — prices in **drops**, `version` bump
 | `T54_SELLER_PORT` | Default `8765` |
 | `T54_SELLER_PUBLIC_BASE_URL` | Optional — `https://your-host` (no path). Discovery builds full URLs for every T54 SKU row in `x402_providers.json` |
 | `T54_SELLER_PUBLIC_URL` | Optional — full URL to one endpoint, or used with path stripping to derive `T54_SELLER_PUBLIC_BASE_URL` for multi-SKU discovery |
+| `DHALI_UPSTREAM_SECRET` | If set, Dhali's reverse proxy can call `GET /dhali` + the SKU path (or `/t54/dhali` + the SKU path) and skip x402 when the header matches. Unset or blank disables that bypass. Do not commit the value. |
+| `DHALI_UPSTREAM_SECRET_HEADER` | Header name Dhali adds. Default `x-partner-secret`. |
 
 ## Run the seller
 

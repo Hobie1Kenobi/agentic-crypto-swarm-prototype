@@ -50,7 +50,8 @@
 		}
 	}
 
-	# T54 XRPL seller — full /t54/* path forwarded (x402 resource URLs must include prefix)
+	# T54 XRPL seller — full /t54/* path forwarded (x402 resource URLs must include prefix).
+	# The app also accepts /dhali/* when a front proxy strips /t54 first.
 	handle /t54/* {
 		reverse_proxy 127.0.0.1:8765 {
 			header_up X-Forwarded-Proto {scheme}
