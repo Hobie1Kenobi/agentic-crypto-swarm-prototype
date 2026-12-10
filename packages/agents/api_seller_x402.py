@@ -81,7 +81,11 @@ def create_app():
 
     from facilitator_health import FacilitatorMonitor
     from intake_resale_sell_guard import create_intake_resale_probe_middleware
-    from x402_prepay_validate import evm_address_from_params, prepay_validate_x402
+    from x402_prepay_validate import (
+        evm_address_from_params,
+        is_bare_unpaid_probe,
+        prepay_validate_x402,
+    )
     from mcp_routing_hint import is_mcp_path, mcp_wrong_port_response
     from t54_seller_handlers import (
         run_agent_commerce_data,
@@ -418,7 +422,7 @@ def create_app():
         pre = prepay_validate_x402(request)
         if pre is not None:
             return pre
-        if request.url.path == "/x402/v1/preflight":
+        if request.url.path == "/x402/v1/preflight" and not is_bare_unpaid_probe(request):
             from preflight_quota import caller_ip_from_request, current_quota, try_consume
 
             quota = try_consume(caller_ip_from_request(request))

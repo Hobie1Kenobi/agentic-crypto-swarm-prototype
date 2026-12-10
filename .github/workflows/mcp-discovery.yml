@@ -11,6 +11,8 @@ on:
       - "packages/agents/tests/test_mcp_discovery.py"
       - "packages/agents/tests/test_catalog_seal.py"
       - "packages/agents/tests/test_t54_openapi_catalog.py"
+      - "packages/agents/tests/test_x402scan_discovery.py"
+      - "packages/agents/x402_prepay_validate.py"
       - "documentation/x402-t54-base/openapi/agentic-swarm-t54-skus.openapi.yaml"
       - ".github/workflows/mcp-discovery.yml"
   pull_request:
@@ -24,6 +26,6 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install MCP test dependencies
-        run: pip install "mcp[cli]>=1.23,<2" pyyaml python-dotenv pytest
+        run: pip install "mcp[cli]>=1.23,<2" pyyaml python-dotenv pytest fastapi
       - name: Catalog seal, discovery, and stdio tools/list
-        run: cd packages/agents && python -m pytest tests/test_catalog_seal.py tests/test_mcp_discovery.py tests/test_t54_openapi_catalog.py -q
+        run: cd packages/agents && python -m pytest tests/test_catalog_seal.py tests/test_mcp_discovery.py tests/test_t54_openapi_catalog.py tests/test_x402scan_discovery.py -q

@@ -31,6 +31,26 @@ def evm_address_from_params(params: Any) -> str:
     return ""
 
 
+_PAYMENT_HEADERS = ("payment-signature", "x-payment", "payment")
+
+
+def is_bare_unpaid_probe(request) -> bool:
+    """True for an unpaid request with no query string (an indexer/crawler probe).
+
+    Such probes must reach the x402 paywall and get a v2 402 challenge (Base USDC)
+    instead of a free 400 or a free-quota 200. Requests that carry parameters or a
+    payment header keep the normal pre-payment validation, so buyers are still never
+    charged for invalid input.
+    """
+    try:
+        if request.url.query:
+            return False
+        headers = request.headers
+        return not any(headers.get(h) for h in _PAYMENT_HEADERS)
+    except Exception:
+        return False
+
+
 def pack_file(pack_id: str) -> Path:
     return intake_resale_dir() / f"{pack_id}.json"
 
@@ -39,6 +59,8 @@ def prepay_validate_x402(request) -> JSONResponse | None:
     """Return a free 400/503 JSONResponse, or None to continue to payment middleware."""
     path = request.url.path
     q = request.query_params
+    if is_bare_unpaid_probe(request):
+        return None
 
     if path == "/x402/v1/intake-resale":
         pid = (q.get("pack_id") or "").strip()
