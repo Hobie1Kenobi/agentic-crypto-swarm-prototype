@@ -29,23 +29,17 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Seed prior snapshot from proof-data
+        run: bash scripts/proof_data_branch.sh overlay
+
       - name: Generate proof.json
         env:
           ETHERSCAN_API_KEY: ${{ secrets.ETHERSCAN_API_KEY }}
           BASESCAN_API_KEY: ${{ secrets.BASESCAN_API_KEY }}
         run: python scripts/generate_proof_json.py --output docs/proof/proof.json
 
-      - name: Commit snapshot if it changed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/proof/proof.json
-          if git diff --cached --quiet; then
-            echo "No proof.json changes"
-          else
-            git commit -m "chore: refresh proof.json snapshot"
-            git push
-          fi
+      - name: Publish snapshot to proof-data
+        run: bash scripts/proof_data_branch.sh publish
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

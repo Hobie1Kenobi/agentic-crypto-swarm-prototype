@@ -1343,9 +1343,15 @@ def build_snapshot(
         "api": API,
         "page": PAGE,
         "refresh": {
-            "schedule": "Regenerate with python scripts/generate_proof_json.py and deploy the docs/ snapshot on GitHub Pages.",
-            "workflow_pending": "scripts/github-workflows/proof-refresh.yml",
-            "note": "The page loads this snapshot file. If a later refresh fails or HOJO is down, the last committed snapshot remains on GitHub Pages. A 6-hour GitHub Action is staged at scripts/github-workflows/proof-refresh.yml pending a token with the workflow scope.",
+            "schedule": "Regenerate with python scripts/generate_proof_json.py every 6 hours.",
+            "branch": "proof-data",
+            "pages": "https://www.agentic-swarm-marketplace.com/proof/proof.json",
+            "note": (
+                "The public page loads this snapshot from GitHub Pages. "
+                "Scheduled refreshes commit proof.json on the proof-data branch and deploy Pages. "
+                "They are not pushed to master, so MCP hosting is not redeployed. "
+                "If a refresh fails, the last proof-data snapshot stays on GitHub Pages."
+            ),
         },
         "honesty": {
             "house_note": "House payments are self-funded test and catalog-refresh payments by the operator. They are not third-party customers.",
