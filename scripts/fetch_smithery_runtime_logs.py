@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Fetch Smithery runtime logs (per-invocation) for the published MCP server.
+"""Historical Smithery runtime-log fetcher.
 
-Requires SMITHERY_API_KEY in .env.local (gitignored). See:
-  documentation/operations/SMITHERY_OBSERVABILITY.md
+Smithery's proxy, accounts, and API shut down on 2026-10-31. This script
+cannot list logs anymore. Clients connect to
+https://api.agentic-swarm-marketplace.com/mcp (SSE: /mcp/sse).
+See documentation/operations/SMITHERY_OBSERVABILITY.md.
 """
 from __future__ import annotations
 

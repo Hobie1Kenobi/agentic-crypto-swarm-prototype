@@ -37,6 +37,6 @@
       "http-402"
     ],
     "categories": ["developer-tools", "web3", "finance"],
-    "notes": "Smithery: see smithery.yaml (uv + stdio). Windows: scripts/run-mcp-t54.ps1 (see .cursor/mcp.json). Preflight: python scripts/mcp_server.py --check"
+    "notes": "Connect directly: Streamable HTTP https://api.agentic-swarm-marketplace.com/mcp (SSE secondary https://api.agentic-swarm-marketplace.com/mcp/sse). Smithery hosting ended 2026-10-31; smithery.yaml is historical stdio only. Windows: scripts/run-mcp-t54.ps1 (see .cursor/mcp.json). Preflight: python scripts/mcp_server.py --check"
   }
 }

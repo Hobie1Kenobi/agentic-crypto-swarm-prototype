@@ -1,6 +1,11 @@
-# Smithery — https://smithery.ai/docs/config#smitheryyaml
-# Stdio MCP: T54 x402 tools from OpenAPI + Base USDC tools (contract_*, airdrop); optional env.
-# configSchema drives Smithery "Configuration UX" score — every property needs title + description.
+# Smithery hosting (proxy, accounts, and CLI) ended on 2026-10-31.
+# https://smithery.ai/future
+# Clients should connect directly:
+#   Streamable HTTP: https://api.agentic-swarm-marketplace.com/mcp
+#   SSE (secondary): https://api.agentic-swarm-marketplace.com/mcp/sse
+# This file remains only as the historical stdio command shape.
+# Stdio MCP: T54 x402 tools from OpenAPI + Base USDC tools (contract_triage, contract_audit, contract_monitor_subscribe); optional env.
+# configSchema drives the old Smithery "Configuration UX" score — every property needs title + description.
 
 startCommand:
   type: stdio
@@ -25,7 +30,7 @@ startCommand:
         title: Public API origin (Base x402 + MCP parity)
         description: |
           HTTPS origin of the unified stack or API host (no trailing slash), e.g. https://api.example.com.
-          Used for contract_triage, contract_audit, contract_monitor_subscribe, airdrop_intelligence on Base.
+          Used for contract_triage, contract_audit, and contract_monitor_subscribe on Base.
           Maps to MARKETPLACE_PUBLIC_BASE_URL.
         default: ""
       x402SellerPublicUrl:

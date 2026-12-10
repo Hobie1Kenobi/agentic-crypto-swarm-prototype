@@ -320,54 +320,65 @@ MCP_SERVER_CARD_SCHEMA_URL = (
 )
 
 
+def _mcp_surface():
+    from mcp_public_surface import (
+        MCP_CARD_DESCRIPTION,
+        MCP_CARD_SERVER_NAME,
+        MCP_CARD_TITLE,
+        MCP_IMPLEMENTATION_VERSION,
+        MCP_PROTOCOL_VERSION,
+        public_tools,
+    )
+
+    return {
+        "description": MCP_CARD_DESCRIPTION,
+        "name": MCP_CARD_SERVER_NAME,
+        "title": MCP_CARD_TITLE,
+        "version": (os.getenv("MCP_SERVER_IMPLEMENTATION_VERSION") or MCP_IMPLEMENTATION_VERSION).strip(),
+        "protocol": (os.getenv("MCP_PROTOCOL_VERSION") or MCP_PROTOCOL_VERSION).strip(),
+        "tools": public_tools(),
+    }
+
+
 def build_mcp_manifest() -> dict:
     base = get_public_api_base_url()
+    surface = _mcp_surface()
     return {
         "mcp_endpoint": f"{base}/mcp",
         "mcp_sse": f"{base}/mcp/sse",
-        "version": "1.23",
-        "tools": [
-            "contract_triage",
-            "contract_audit",
-            "contract_monitor_subscribe",
-            "airdrop_intelligence",
-            "structured_query",
-            "research_brief",
-            "agent_commerce_data",
-        ],
+        "transport": "streamable-http",
+        "protocolVersion": surface["protocol"],
+        "version": surface["version"],
+        "tools": [row["name"] for row in surface["tools"]],
     }
 
 
 def build_mcp_server_card() -> dict:
     """SEP-1649 MCP Server Card for /.well-known/mcp/server-card.json (draft SEP-2127 shape)."""
     base = get_public_api_base_url()
-    proto = (os.getenv("MCP_PROTOCOL_VERSION") or "2025-06-18").strip()
-    impl_ver = (os.getenv("MCP_SERVER_IMPLEMENTATION_VERSION") or "1.23.0").strip()
+    surface = _mcp_surface()
     return {
         "$schema": MCP_SERVER_CARD_SCHEMA_URL,
         "version": "1.0",
-        "protocolVersion": proto,
+        "protocolVersion": surface["protocol"],
         "serverInfo": {
-            "name": "agentic-swarm-marketplace",
-            "title": "Agentic Swarm Marketplace",
-            "version": impl_ver,
+            "name": surface["name"],
+            "title": surface["title"],
+            "version": surface["version"],
         },
-        "description": (
-            "MCP HTTP tools for contract triage and audit, airdrop intelligence, research briefs, and x402 commerce data. "
-            "Primary transport: Streamable HTTP at /mcp; SSE at /mcp/sse. Paid REST SKUs: /.well-known/x402.json."
-        ),
+        "description": surface["description"],
         "documentationUrl": f"{base}/docs",
         "transport": {
             "type": "streamable-http",
             "endpoint": "/mcp",
         },
         "capabilities": {
-            "tools": {"listChanged": True},
-            "resources": {"listChanged": True, "subscribe": False},
+            "tools": {"listChanged": False},
+            "resources": {"listChanged": False, "subscribe": False},
             "prompts": {"listChanged": False},
         },
-        "tools": ["dynamic"],
-        "resources": ["dynamic"],
+        "tools": [{"name": row["name"], "description": row["description"]} for row in surface["tools"]],
+        "resources": [],
         "instructions": (
             f"Connect with Streamable HTTP to {base}/mcp (or SSE at {base}/mcp/sse). "
             "Use /.well-known/mcp.json for legacy hint JSON; x402-paid HTTP APIs are listed in /.well-known/x402.json."

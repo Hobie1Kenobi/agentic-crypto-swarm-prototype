@@ -1,25 +1,16 @@
 # MCP publish checklist (terminal-first)
 
-Use this when you want **distribution** beyond your own host: official MCP Registry, Smithery (already primary for this repo), optional MCPize, and manual Glama. **A2A** discovery for agents is already covered by `https://api.agentic-swarm-marketplace.com/.well-known/agent-card.json` and related `/.well-known/*` routes; there is no single global `a2a register` CLI.
+Use this when you want **distribution** beyond your own host: official MCP Registry and Glama. **Smithery’s proxy, accounts, and CLI shut down on 2026-10-31** — do not install `@smithery/cli` or publish to `server.smithery.ai` / `*.run.tools`. **A2A** discovery for agents is already covered by `https://api.agentic-swarm-marketplace.com/.well-known/agent-card.json` and related `/.well-known/*` routes; there is no single global `a2a register` CLI.
 
 **Production MCP URL (Streamable HTTP):** `https://api.agentic-swarm-marketplace.com/mcp`  
-**Smithery qualified name** (replace if your namespace differs): `hobiecunningham/agentic-swarm-marketplace` — see [SMITHERY_OBSERVABILITY.md](./SMITHERY_OBSERVABILITY.md).
+**SSE (secondary):** `https://api.agentic-swarm-marketplace.com/mcp/sse`  
+**Glama listing:** [Hobie1Kenobi/agentic-crypto-swarm-prototype](https://glama.ai/mcp/servers/Hobie1Kenobi/agentic-crypto-swarm-prototype)
 
 ---
 
-## 1. Smithery (republish after changes)
+## 1. Smithery — retired (2026-10-31)
 
-Requires Node.js 20+ and a Smithery account.
-
-```bash
-npm install -g @smithery/cli@latest
-smithery auth login
-smithery mcp publish "https://api.agentic-swarm-marketplace.com/mcp" -n YOUR_NAMESPACE/YOUR_SERVER
-```
-
-Use the qualified name shown in the Smithery dashboard. For local debugging: `smithery --help`, `smithery mcp search …`.
-
-Docs: [https://smithery.ai/docs/concepts/cli](https://smithery.ai/docs/concepts/cli)
+Smithery hosting ended. Clients connect directly to `https://api.agentic-swarm-marketplace.com/mcp` (SSE at `/mcp/sse`). The old `@smithery/cli` publish flow (`smithery auth login`, `smithery mcp publish`) no longer works. Historical notes: [SMITHERY_OBSERVABILITY.md](./SMITHERY_OBSERVABILITY.md).
 
 ---
 
@@ -104,7 +95,13 @@ Spot-check MCP discovery:
 curl -sS -H "Accept: application/json" "https://api.agentic-swarm-marketplace.com/.well-known/mcp/server-card.json" | head -c 400
 ```
 
-Smithery calls should use the gateway URL you configured; ad-hoc `curl` to `/mcp` may need the **SmitheryBot** `User-Agent` if your edge blocks other bots (see [SMITHERY_OBSERVABILITY.md](./SMITHERY_OBSERVABILITY.md)).
+Spot-check the live MCP URL (Streamable HTTP). Ad-hoc `curl` to `/mcp` does not need a Smithery user-agent; Smithery’s gateway shut down on 2026-10-31.
+
+```bash
+curl -sS -H "Accept: application/json" -H "Content-Type: application/json" \
+  -X POST "https://api.agentic-swarm-marketplace.com/mcp" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"checklist","version":"1"}}}'
+```
 
 ---
 
@@ -113,4 +110,4 @@ Smithery calls should use the gateway URL you configured; ad-hoc `curl` to `/mcp
 - **Visa / Yellow.ai / enterprise CPaaS:** partner or “connect your MCP URL inside their product” flows, not a public `register` CLI.
 - **Stellar / x402 / MPP:** payment and agentic HTTP layers ([https://developers.stellar.org/docs/build/agentic-payments](https://developers.stellar.org/docs/build/agentic-payments)); list your **API** in x402/MPP catalogs separately if you join those programs.
 
-Keep `smithery.yaml`, `PUBLIC_API_ORIGIN` / tunnel routing, and WAF allowlists aligned with [SMITHERY_OBSERVABILITY.md](./SMITHERY_OBSERVABILITY.md) whenever you change the live MCP endpoint.
+Keep `PUBLIC_API_ORIGIN` / tunnel routing aligned with `https://api.agentic-swarm-marketplace.com/mcp` (SSE `/mcp/sse`) whenever you change the live MCP endpoint. Smithery hosting ended 2026-10-31; see [SMITHERY_OBSERVABILITY.md](./SMITHERY_OBSERVABILITY.md).

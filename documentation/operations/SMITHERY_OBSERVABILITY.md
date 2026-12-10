@@ -1,6 +1,21 @@
-# Smithery observability — health checks and tracing tool calls
+# Smithery observability — retired (2026-10-31)
 
-Your Smithery **Observability** tab shows RPC methods (`tools/list`, `tools/call`), error rates, and latency. This doc ties those metrics to your stack and shows how to see **how far a call got**.
+**Smithery’s proxy, accounts, and CLI shut down on 2026-10-31** ([smithery.ai/future](https://smithery.ai/future)). The Observability tab, Connect API, and `https://api.smithery.ai` logs are not a live path. Do not install `@smithery/cli` or point clients at `*.run.tools` or `server.smithery.ai`.
+
+Connect directly:
+
+- **Streamable HTTP (primary):** `https://api.agentic-swarm-marketplace.com/mcp`
+- **SSE (secondary):** `https://api.agentic-swarm-marketplace.com/mcp/sse`
+
+Directory listing: [Glama — Hobie1Kenobi/agentic-crypto-swarm-prototype](https://glama.ai/mcp/servers/Hobie1Kenobi/agentic-crypto-swarm-prototype).
+
+The rest of this file is a historical note about the old dashboard. It is not current operating procedure.
+
+---
+
+# Historical: health checks and tracing tool calls
+
+The old Smithery **Observability** tab showed RPC methods (`tools/list`, `tools/call`), error rates, and latency. This note tied those metrics to the stack.
 
 ## Where things live in the Smithery dashboard (vs **API** tab)
 

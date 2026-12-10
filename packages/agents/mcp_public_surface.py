@@ -1,0 +1,99 @@
+"""Public MCP surface shared by the server registry and /.well-known discovery.
+
+Discovery JSON is built from this list so the well-known documents cannot
+advertise tools the server does not register. scripts/mcp_server.py registers
+these same names and descriptions.
+"""
+
+from __future__ import annotations
+
+MCP_SERVER_NAME = "Swarm T54 x402"
+MCP_IMPLEMENTATION_VERSION = "1.27.0"
+MCP_PROTOCOL_VERSION = "2025-11-25"
+MCP_CARD_SERVER_NAME = "agentic-swarm-marketplace"
+MCP_CARD_TITLE = "Agentic Swarm Marketplace"
+MCP_CARD_DESCRIPTION = (
+    "MCP tools for pre-payment counterparty checks (preflight_check), EVM contract triage, "
+    "audit and monitoring, XRPL publisher status, and x402/T54 seller operations. "
+    "Primary transport: Streamable HTTP at /mcp; SSE at /mcp/sse. "
+    "Paid REST SKUs: /.well-known/x402.json."
+)
+
+PUBLIC_TOOLS: list[dict[str, str]] = [
+    {
+        "name": "contract_audit",
+        "description": (
+            "Run a full 5-phase security audit on up to 3 EVM contract addresses. Handles EIP-1167 "
+            "proxy/implementation pairs. Returns complete intelligence card including Slither findings, "
+            "Echidna fuzz results, deployer profiling, EIP-7702 delegate detection, money flow trace, "
+            "and holder analysis."
+        ),
+    },
+    {
+        "name": "contract_monitor_subscribe",
+        "description": (
+            "Subscribe to 30-day continuous monitoring of up to 10 EVM contract addresses. "
+            "Fires webhook alerts on admin key movement, liquidity drops, claim condition changes, "
+            "or new critical Slither findings."
+        ),
+    },
+    {
+        "name": "contract_triage",
+        "description": (
+            "Screen an EVM smart contract address for malicious patterns, honeypots, rug mechanics, "
+            "and known scam frameworks. Returns risk score (0-100), verdict (SAFE/SUSPICIOUS/MALICIOUS), "
+            "and top threat flags. Completes in under 30 seconds."
+        ),
+    },
+    {
+        "name": "preflight_check",
+        "description": (
+            "HEADLINE TOOL — start here. Pre-flight a counterparty before you pay: a Base EVM "
+            "contract address, a seller/payTo (Base 0x… or XRPL classic r…), and an optional "
+            "resource URL. Combines contract-triage (proxy-aware source verification) with "
+            "seller-trust checks (catalogs, explorer metadata, XRPL account age/flags/domain TOML). "
+            "Returns stable asm.preflight.v1 JSON: verdict SAFE, RISKY, or INCONCLUSIVE, plus "
+            "riskScore, reasons, evidence, sources, and a timestamp. Lookup failures are "
+            "INCONCLUSIVE, never RISKY. First 5 calls per caller per UTC day are free; further "
+            "calls require a $0.01 USDC x402 payment at /x402/v1/preflight. This tool does not "
+            "auto-pay when the free quota is exhausted."
+        ),
+    },
+    {
+        "name": "t54_list_operations",
+        "description": (
+            "Returns operationIds, HTTP methods, paths, and query parameter names from the bundled "
+            "OpenAPI spec (no network). Use before t54_x402_request or per-SKU tools."
+        ),
+    },
+    {
+        "name": "t54_x402_request",
+        "description": (
+            "Execute any T54 seller operation by operationId with an optional query map. "
+            "Prefer per-operation t54_* tools when available for clearer arguments. "
+            "On HTTP 402, x402_broker_client pays then retries."
+        ),
+    },
+    {
+        "name": "xrpl_publisher_status",
+        "description": (
+            "Bound Agentic Swarm Marketplace XRPL record: identity vs payTo, Domain, catalog SHA3-512, "
+            "toml/merchant/verify URLs. No payment. Does not submit txs."
+        ),
+    },
+]
+
+
+def public_tools() -> list[dict[str, str]]:
+    return sorted(PUBLIC_TOOLS, key=lambda row: row["name"])
+
+
+def public_tool_names() -> list[str]:
+    return [row["name"] for row in public_tools()]
+
+
+def tool_description(name: str) -> str:
+    for row in PUBLIC_TOOLS:
+        if row["name"] == name:
+            return row["description"]
+    raise KeyError(name)

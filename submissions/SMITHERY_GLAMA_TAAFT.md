@@ -19,9 +19,20 @@ The [Awesome MCP Servers PR](awesome-mcp-servers-PR.md) badge URL only works aft
 
 ---
 
-## 2. Smithery
+## 2. Smithery — retired (2026-10-31)
 
-Smithery supports multiple publish paths; this repo has both **stdio** (`smithery.yaml`) and a **public HTTP MCP** endpoint.
+Smithery shut down its proxy, accounts, and CLI on **2026-10-31** ([smithery.ai/future](https://smithery.ai/future)). Do not publish or connect through Smithery. The old hosted proxy `https://agentic-swarm-marketplace--hobiecunningham.run.tools` is dead.
+
+Connect directly:
+
+- **Streamable HTTP (primary):** `https://api.agentic-swarm-marketplace.com/mcp`
+- **SSE (secondary):** `https://api.agentic-swarm-marketplace.com/mcp/sse`
+
+Directory listing that replaces Smithery: **[Glama](https://glama.ai/mcp/servers/Hobie1Kenobi/agentic-crypto-swarm-prototype)**.
+
+Historical notes below are not a current setup path.
+
+Smithery used to support **stdio** (`smithery.yaml`) and a **public HTTP MCP** endpoint.
 
 ### Option A — GitHub / stdio (matches `smithery.yaml`)
 
@@ -61,7 +72,7 @@ CLI (optional): `smithery mcp publish "https://api.agentic-swarm-marketplace.com
 ## 4. After all three
 
 - [ ] Glama server page returns **200** (badge OK for Awesome MCP PR).
-- [ ] Smithery shows your server (stdio and/or URL release green).
+- [ ] ~~Smithery shows your server~~ — retired 2026-10-31. Clients use `https://api.agentic-swarm-marketplace.com/mcp` (SSE: `/mcp/sse`). Glama listing is the directory page.
 - [ ] TAAFT listing live with correct **www** URL.
 - [ ] Open **[awesome-mcp-servers-PR.md](awesome-mcp-servers-PR.md)** PR to **punkpeye/awesome-mcp-servers** when Glama badge works.
 
@@ -72,5 +83,5 @@ CLI (optional): `smithery mcp publish "https://api.agentic-swarm-marketplace.com
 | Registry | Action URL |
 |----------|------------|
 | **Glama** | [Add Server](https://glama.ai/mcp/servers) |
-| **Smithery** | [smithery.ai](https://smithery.ai/) · [URL publish](https://smithery.ai/new) |
+| **Smithery** | Retired 2026-10-31. Connect to `https://api.agentic-swarm-marketplace.com/mcp` (SSE `/mcp/sse`). |
 | **TAAFT** | [Submit](https://theresanaiforthat.com/s/submit/) |

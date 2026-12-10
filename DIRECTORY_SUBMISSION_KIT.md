@@ -94,13 +94,18 @@ See [`mcp-integration.md`](https://www.agentic-swarm-marketplace.com/mcp-integra
 
 - **Started:** Step-by-step fork/PR + exact README line → **[submissions/awesome-mcp-servers-PR.md](submissions/awesome-mcp-servers-PR.md)**. Upstream: [punkpeye/awesome-mcp-servers](https://github.com/punkpeye/awesome-mcp-servers). **Claim or add the server on Glama first** so the badge URL in the PR resolves (maintainers often require it).
 
-### Smithery.ai / Glama.ai
+### Smithery.ai — retired (2026-10-31) / Glama.ai
 
-**Step-by-step:** **[submissions/SMITHERY_GLAMA_TAAFT.md](submissions/SMITHERY_GLAMA_TAAFT.md)** — Glama first (Awesome MCP badge), then Smithery (GitHub **`smithery.yaml`** and/or URL **`https://api.agentic-swarm-marketplace.com/mcp`**), Cloudflare **`SmitheryBot`** note.
+Smithery’s proxy, accounts, and CLI ended on **2026-10-31** ([smithery.ai/future](https://smithery.ai/future)). Do not submit or connect through Smithery, `@smithery/cli`, `server.smithery.ai`, or `*.run.tools`.
 
-- **Smithery:** Repo root **`smithery.yaml`** — `startCommand.type: stdio` with **`commandFunction`** running **`uv`** from `packages/agents` with `--with mcp[cli]` and `--with pyyaml`, then `python -u ../../scripts/mcp_server.py`. Config fields are **optional** (empty defaults + `mock`). URL publish: **[smithery.ai/new](https://smithery.ai/new)** for hosted Streamable HTTP MCP.
-- Submit the **GitHub repo URL** where the wizard asks; **`mcp-manifest.json`** for package-style metadata.
-- **Glama:** **[glama.ai/mcp/servers](https://glama.ai/mcp/servers)** → **Add Server** with the same repo link.
+Connect directly:
+
+- **Streamable HTTP (primary):** `https://api.agentic-swarm-marketplace.com/mcp`
+- **SSE (secondary):** `https://api.agentic-swarm-marketplace.com/mcp/sse`
+
+**Glama (current directory):** [glama.ai/mcp/servers/Hobie1Kenobi/agentic-crypto-swarm-prototype](https://glama.ai/mcp/servers/Hobie1Kenobi/agentic-crypto-swarm-prototype). Submit via **[glama.ai/mcp/servers](https://glama.ai/mcp/servers)** → **Add Server** with the GitHub repo URL. Root **`glama.json`**, **`LICENSE`**, and **`Dockerfile`** are what that listing inspects. `smithery.yaml` is historical stdio shape only.
+
+**Step-by-step:** **[submissions/SMITHERY_GLAMA_TAAFT.md](submissions/SMITHERY_GLAMA_TAAFT.md)** — Glama first; the Smithery section is marked retired.
 - **Local dev without `uv`:** `python -u scripts/mcp_server.py` from repo root (see **mcp-integration.md**) or **PowerShell** + `scripts/run-mcp-t54.ps1` on Windows.
 
 ### ThereIsAnAIForThat.com / Agent.ai
