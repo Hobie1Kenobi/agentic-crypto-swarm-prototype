@@ -1,7 +1,7 @@
 {
   "schema": "asm.proof.v1",
   "name": "Agentic Swarm Marketplace",
-  "updated_at": "2026-12-09T20:21:24Z",
+  "updated_at": "2026-12-10T13:55:59Z",
   "site": "https://www.agentic-swarm-marketplace.com",
   "api": "https://api.agentic-swarm-marketplace.com",
   "page": "https://www.agentic-swarm-marketplace.com/proof/",
@@ -89,12 +89,12 @@
       }
     },
     "automated_probe": {
-      "payments": 29,
+      "payments": 30,
       "last_7d": 1,
       "last_30d": 12,
-      "last_call_at": "2026-12-03T10:25:31Z",
+      "last_call_at": "2026-12-10T10:33:11Z",
       "by_rail": {
-        "xrpl": 29
+        "xrpl": 30
       },
       "unique_payers": 1,
       "unique_payers_by_rail": {
@@ -151,7 +151,7 @@
       "last_call_at": null,
       "by_rail": {}
     },
-    "total_payments": 226
+    "total_payments": 227
   },
   "per_sku": [
     {
@@ -160,11 +160,11 @@
       "external_calls": 0,
       "house_calls": 2,
       "operator_identity_calls": 6,
-      "automated_probe_calls": 29,
+      "automated_probe_calls": 30,
       "dust_calls": 0,
       "unique_external_payers": 0,
       "last_external_at": null,
-      "last_any_at": "2026-12-03T10:25:31Z"
+      "last_any_at": "2026-12-10T10:33:11Z"
     },
     {
       "sku_id": "unmapped",
@@ -540,6 +540,23 @@
     }
   ],
   "payments": [
+    {
+      "rail": "xrpl",
+      "tx": "F2FA2F5732EA22318A78F849CB81EB7D4249184995DFD2A52D9A9BCD75F36CFA",
+      "explorer": "https://xrpscan.com/tx/F2FA2F5732EA22318A78F849CB81EB7D4249184995DFD2A52D9A9BCD75F36CFA",
+      "payer": "rM8kmmnz5qPMg7V3r7SHYXgDGvm8PhzLvM",
+      "payer_class": "automated_probe",
+      "receiver": "rHyLmYewCQABAx6MMRBBuYYUUYWve2E1Lf",
+      "asset": "XRP",
+      "amount_atomic": "1000",
+      "block": 108891143,
+      "time": "2026-12-10T10:33:11Z",
+      "source": "xrpl_account_tx",
+      "sku_id": "hello",
+      "sku_id_source": "unique_amount",
+      "probe_name": "Lumi",
+      "probe_note": "Automated directory/probe calls, including a daily 1000-drop payment for /t54/hello (0.001 XRP)."
+    },
     {
       "rail": "base",
       "tx": "0xa291cfbe3fe6cea10ffba113882b2738483527b35870fc5ff71a683047829b14",
@@ -4202,49 +4219,48 @@
     }
   ],
   "health": {
-    "probed_at": "2026-12-09T20:23:27Z",
+    "probed_at": "2026-12-10T13:57:27Z",
     "endpoints": [
       {
         "url": "https://api.agentic-swarm-marketplace.com/health",
-        "http_status": null,
-        "ok": false,
-        "error": "TimeoutError",
-        "latency_ms": 15082,
+        "http_status": 200,
+        "ok": true,
+        "latency_ms": 196,
         "id": "base_seller"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/.well-known/x402.json",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 6830,
+        "latency_ms": 187,
         "id": "base_well_known"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/t54/health",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 134,
+        "latency_ms": 38,
         "id": "t54_seller"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/t54/.well-known/x402.json",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 207,
+        "latency_ms": 201,
         "id": "t54_well_known"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/celo/health",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 6223,
+        "latency_ms": 196,
         "id": "celo_seller"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/mcp",
         "http_status": 406,
         "ok": true,
-        "latency_ms": 211,
+        "latency_ms": 162,
         "id": "mcp_origin"
       }
     ]
@@ -4252,7 +4268,7 @@
   "preflight_sample": {
     "source": "engine_snapshot",
     "note": "Produced by the preflight engine in this snapshot job. Not a paid buyer call.",
-    "checked_at": "2026-12-09T20:23:27Z",
+    "checked_at": "2026-12-10T13:57:27Z",
     "request": {
       "contractAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "network": "eip155:8453"
@@ -4291,7 +4307,7 @@
       },
       {
         "source": "base_rpc_getLogs",
-        "error": "Recent Base USDC transfers near chain head were scanned. Historical backfill last completed block 50086999 of 68286911; some mid-history Base payments may be missing until a later refresh."
+        "error": "Recent Base USDC transfers near chain head were scanned. Historical backfill last completed block 50086999 of 68603286; some mid-history Base payments may be missing until a later refresh."
       }
     ],
     "notes": [
