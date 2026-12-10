@@ -538,6 +538,77 @@ def create_app():
                     },
                 )
 
+    def _apply_base_x402_paths(schema: dict) -> None:
+        """Add paid Base (eip155:8453 USDC) x402 SKUs to the OpenAPI doc (x402scan discovery)."""
+        try:
+            from config.base_x402_skus import load_base_x402_skus
+
+            skus = load_base_x402_skus()
+        except Exception:
+            return
+        info = schema.setdefault("info", {})
+        info["title"] = "Agentic Swarm Marketplace"
+        info["description"] = (
+            "Machine-paid agent services. Paid x402 v2 routes settle in USDC on Base (eip155:8453) "
+            "via the Coinbase CDP facilitator; unpaid requests return HTTP 402. "
+            "Stripe MPP checkout is available at /v1/orders."
+        )
+        paths = schema.setdefault("paths", {})
+        for sku in skus:
+            if getattr(sku, "status", "active") == "deprecated":
+                continue
+            method = sku.method.lower()
+            in_schema = sku.input_schema if isinstance(sku.input_schema, dict) else {}
+            op: dict = {
+                "operationId": "x402_" + sku.id.replace("-", "_"),
+                "summary": sku.name,
+                "description": sku.description,
+                "tags": ["x402-base"],
+                "x-payment-info": {
+                    "price": {
+                        "mode": "fixed",
+                        "currency": "USD",
+                        "amount": f"{sku.price_usd:.6f}",
+                    },
+                    "protocols": [{"x402": {}}],
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful response (after x402 payment)",
+                        "content": {
+                            "application/json": {
+                                "schema": sku.output_schema
+                                if isinstance(sku.output_schema, dict) and sku.output_schema
+                                else {"type": "object"}
+                            }
+                        },
+                    },
+                    "402": {"description": "Payment Required (x402 v2, USDC on Base eip155:8453)"},
+                },
+            }
+            if method == "get":
+                required = set(in_schema.get("required") or [])
+                params = []
+                for name, prop in (in_schema.get("properties") or {}).items():
+                    p_schema = dict(prop) if isinstance(prop, dict) else {"type": "string"}
+                    param = {
+                        "name": name,
+                        "in": "query",
+                        "required": name in required,
+                        "schema": p_schema,
+                    }
+                    if p_schema.get("description"):
+                        param["description"] = p_schema["description"]
+                    params.append(param)
+                if params:
+                    op["parameters"] = params
+            else:
+                op["requestBody"] = {
+                    "required": True,
+                    "content": {"application/json": {"schema": in_schema or {"type": "object"}}},
+                }
+            paths.setdefault(sku.path, {})[method] = op
+
     def custom_openapi():
         if app.openapi_schema:
             return app.openapi_schema
@@ -549,6 +620,7 @@ def create_app():
             routes=app.routes,
         )
         _apply_mpp_discovery_extensions(openapi_schema)
+        _apply_base_x402_paths(openapi_schema)
         app.openapi_schema = openapi_schema
         return app.openapi_schema
 
