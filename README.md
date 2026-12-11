@@ -34,18 +34,18 @@ A hierarchical multi-agent system for **machine-paid** on-chain value creation �
 
 ## Completed: T54 x402 seller on XRPL
 
-**Machine-paid APIs — HTTP 402 — XRP settlement via [T54 facilitator](https://xrpl-facilitator-mainnet.t54.ai) (`xrpl:0`)**
+**Machine-paid APIs — HTTP 402 — XRP settlement via [T54 facilitator](https://t54.ai) (`xrpl:0`)**
 
 [![x402](https://img.shields.io/badge/protocol-x402-6366f1?style=for-the-badge)](https://www.x402.org/)
 [![XRPL](https://img.shields.io/badge/settlement-XRP-23292F?style=for-the-badge)](https://xrpl.org/)
 [![CAIP-2](https://img.shields.io/badge/CAIP--2-xrpl%3A0-informational?style=for-the-badge)](https://github.com/ChainAgnostic/CAIPs)
-[![T54 facilitator](https://img.shields.io/badge/T54-facilitator-2ea043?style=for-the-badge)](https://xrpl-facilitator-mainnet.t54.ai)
+[![T54 facilitator](https://img.shields.io/badge/T54-facilitator-2ea043?style=for-the-badge)](https://t54.ai)
 
 </div>
 
 | | |
 | :--- | :--- |
-| **What it is** | A **production-pattern T54 seller**: a FastAPI server that returns **402 Payment Required** with **x402 v2** terms for **XRPL mainnet**. Buyers complete payment in XRP; **[`xrpl-facilitator-mainnet.t54.ai`](https://xrpl-facilitator-mainnet.t54.ai)** verifies and settles. The seller holds **no signing keys** — only your **receive address** (`r...`). |
+| **What it is** | A **production-pattern T54 seller**: a FastAPI server that returns **402 Payment Required** with **x402 v2** terms for **XRPL mainnet**. Buyers complete payment in XRP; **[`xrpl-facilitator-mainnet.t54.ai`](https://t54.ai)** verifies and settles. The seller holds **no signing keys** — only your **receive address** (`r...`). |
 | **What it does** | **Multi-SKU** paid `GET` routes with **Pydantic-validated JSON** and per-route **prices in drops** (see [`packages/agents/config/t54_seller_skus.json`](packages/agents/config/t54_seller_skus.json)): micropayment ping (`/hello`), short constitution-safe Q&A (`/x402/v1/query`), structured research brief (`/x402/v1/research-brief`), and heuristic prompt/ethics review (`/x402/v1/constitution-audit`). **`GET /health`** is free and lists SKUs. Discovery builds public **`resource_url`**s from **`T54_SELLER_PUBLIC_BASE_URL`** + each path ([`x402_providers.json`](packages/agents/config/x402_providers.json)). |
 | **Docs & ops** | **[documentation/x402-t54-base/T54_SELLER.md](documentation/x402-t54-base/T54_SELLER.md)** — env vars, ngrok, 24/7 startup. Mainnet + hybrid notes: **[documentation/celo-xrpl/MAINNET_CELO_XRPL_T54.md](documentation/celo-xrpl/MAINNET_CELO_XRPL_T54.md)**. Task review: **[documentation/x402-t54-base/T54_GROK_TASK_REVIEW.md](documentation/x402-t54-base/T54_GROK_TASK_REVIEW.md)**. |
 

@@ -9,7 +9,7 @@ Use this playbook with **[DIRECTORY_SUBMISSION_KIT.md](../DIRECTORY_SUBMISSION_K
 | [MCP Market](https://mcpmarket.com/) | 1 | Submit / Index (see site nav) | ☐ Manual |
 | [Awesome MCP Servers](https://github.com/punkpeye/awesome-mcp-servers) (`mcpservers.org`) | 1 | PR: **Security** section | **Done** — [PR #4527](https://github.com/punkpeye/awesome-mcp-servers/pull/4527) |
 | [Coinbase AgentKit](https://github.com/coinbase/agentkit) | 2 | PR: `action-providers/` wrapper for audit SKUs | ☐ |
-| [ElizaOS registry](https://github.com/elizaos-plugins/registry) | 3 | Follow [Publish a Plugin](https://docs.elizaos.ai/guides/publish-a-plugin) + MCP bridge | ☐ |
+| [ElizaOS registry](https://github.com/elizaos-plugins) | 3 | Follow [Publish a Plugin](https://docs.elizaos.ai/guides/publish-a-plugin) + MCP bridge | ☐ |
 | [Virtuals](https://www.virtuals.io/) | 4 | Agent registry + Discord | ☐ |
 | [AgentAudit](https://agentaudit.dev/) | 5 | Submit MCP for trust score | ☐ |
 | [ChainAware](https://chainaware.com/) | 5 | Partnership / cross-listing outreach | ☐ |
@@ -73,8 +73,8 @@ Use this playbook with **[DIRECTORY_SUBMISSION_KIT.md](../DIRECTORY_SUBMISSION_K
 ## Tier 3 — ElizaOS
 
 - **Docs:** [Plugin registry](https://docs.elizaos.ai/plugin-registry/registry) · [Publish a plugin](https://docs.elizaos.ai/guides/publish-a-plugin)  
-- **Registry repo:** https://github.com/elizaos-plugins/registry  
-- **MCP bridge:** https://github.com/elizaos-plugins/plugin-mcp  
+- **Registry repo:** https://github.com/elizaos-plugins  
+- **MCP bridge:** https://github.com/elizaos-plugins  
 - **What to submit:** Streamable HTTP MCP base URL `https://api.agentic-swarm-marketplace.com/mcp`, plus short tool summary (contract + T54 SKUs).
 
 ---

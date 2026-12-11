@@ -65,7 +65,7 @@ The probe script posts **`initialize` → `tools/list` → `tools/call`** on `t5
 ## How far did a Smithery tool call get?
 
 1. **Smithery Platform API — runtime logs** (per-invocation request/response, duration, log lines, exceptions):  
-   - Docs: [List runtime logs](https://smithery.ai/docs/api-reference/servers/list-runtime-logs.md)  
+   - Docs: [List runtime logs](https://smithery.ai/future)  
    - `GET https://api.smithery.ai/servers/{qualifiedName}/logs` with **`Authorization: Bearer <SMITHERY_API_KEY>`**  
    - Example qualified name: `hobiecunningham%2Fagentic-swarm-marketplace` (encode `/` as `%2F`).  
    - **CLI:** `python scripts/fetch_smithery_runtime_logs.py` (reads **`SMITHERY_API_KEY`** from **`.env.local`**). Override server with `--qualified-name namespace/server`. Example window **2026-04-01 through 2026-04-21** (UTC):
