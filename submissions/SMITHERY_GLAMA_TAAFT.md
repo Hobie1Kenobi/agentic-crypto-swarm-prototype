@@ -40,7 +40,7 @@ Smithery used to support **stdio** (`smithery.yaml`) and a **public HTTP MCP** e
 2. Use **Build / Publish** flow to connect **this GitHub repo** (root `smithery.yaml` defines stdio + `uv` + `scripts/mcp_server.py`).
 3. Complete any build logs; ensure the latest release succeeds.
 
-Docs: **[smithery.ai/docs/build](https://smithery.ai/docs/build/index)** · config: **[smithery.ai/docs/config#smitheryyaml](https://smithery.ai/docs/config#smitheryyaml)**.
+Docs: **[Smithery shutdown notice](https://smithery.ai/future)** · config: **[Smithery shutdown notice](https://smithery.ai/future)**.
 
 ### Option B — Hosted URL (Streamable HTTP)
 
@@ -49,14 +49,14 @@ Docs: **[smithery.ai/docs/build](https://smithery.ai/docs/build/index)** · conf
 - **MCP URL for Smithery:** `https://api.agentic-swarm-marketplace.com/mcp`  
   (Initialize with **`Accept: application/json`** + **`Content-Type: application/json`** POST.)
 
-1. Go to **[smithery.ai/new](https://smithery.ai/new)** (URL publish).
+1. Go to **[Smithery shutdown notice](https://smithery.ai/future)** (URL publish).
 2. Enter **`https://api.agentic-swarm-marketplace.com/mcp`**; finish the wizard.
 
-**Cloudflare:** Smithery scans with **`SmitheryBot/1.0`**. If the scan fails with **403**, allow that user-agent or follow **[Smithery publish troubleshooting](https://smithery.ai/docs/build/publish#troubleshooting)** (same guidance as **`documentation/operations/CLOUDFLARE_CACHE_AND_SECURITY.md`** for bots).
+**Cloudflare:** Smithery scans with **`SmitheryBot/1.0`**. If the scan fails with **403**, allow that user-agent or follow **[Smithery publish troubleshooting](https://smithery.ai/future)** (same guidance as **`documentation/operations/CLOUDFLARE_CACHE_AND_SECURITY.md`** for bots).
 
 CLI (optional): `smithery mcp publish "https://api.agentic-swarm-marketplace.com/mcp" -n @your-namespace/agentic-crypto-swarm` (see Smithery CLI docs).
 
-**Observability / health:** See **[documentation/operations/SMITHERY_OBSERVABILITY.md](../documentation/operations/SMITHERY_OBSERVABILITY.md)** and run **`python scripts/probe_smithery_upstream.py`** (uses **SmitheryBot** UA). Smithery **runtime logs** API: [list runtime logs](https://smithery.ai/docs/api-reference/servers/list-runtime-logs.md) (`GET /servers/{qualifiedName}/logs` with API key).
+**Observability / health:** See **[documentation/operations/SMITHERY_OBSERVABILITY.md](../documentation/operations/SMITHERY_OBSERVABILITY.md)** and run **`python scripts/probe_smithery_upstream.py`** (uses **SmitheryBot** UA). Smithery **runtime logs** API: [list runtime logs](https://smithery.ai/future) (`GET /servers/{qualifiedName}/logs` with API key).
 
 ---
 

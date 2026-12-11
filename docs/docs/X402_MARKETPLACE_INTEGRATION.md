@@ -163,6 +163,6 @@ Same key on Celo and Base = same address. Fund Celo, bridge on demand.
 ## Links
 
 - [x402.org](https://x402.org) â€” Protocol and Bazaar
-- [Arcana docs](https://mintlify.com/explore/Aypp23/x402-hackathon)
+- Arcana docs (original link retired)
 - [Agoragentic](https://agoragentic.com)
 - [x402 Discovery API](https://github.com/rplryan/x402-discovery-mcp)
