@@ -59,4 +59,4 @@
 
 This document is the default prioritization for “swarm gets paid by marketplaces” work.
 
-**Deeper technical map:** [AGENT_MARKETPLACE_CAPABILITY_MATRIX.md](./AGENT_MARKETPLACE_CAPABILITY_MATRIX.md) · machine-readable SKUs: `packages/agents/config/task_capability_catalog.json`.
+**Deeper technical map:** [AGENT_MARKETPLACE_CAPABILITY_MATRIX.md](../x402-t54-base/AGENT_MARKETPLACE_CAPABILITY_MATRIX.md) · machine-readable SKUs: `packages/agents/config/task_capability_catalog.json`.

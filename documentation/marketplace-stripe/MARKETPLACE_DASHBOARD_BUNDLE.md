@@ -25,7 +25,7 @@ It does **not** replace x402 sellers, T54 XRPL, or Celo settlement. Those rails 
 
 ## One public hostname (T54 + Base + marketplace)
 
-Use **`npm run proxy:unified`** (Caddy on **:9080**) and a **single** ngrok tunnel to **9080** so Stripe can call **`https://<host>/webhooks/stripe`**. Path map and `.env` URL examples: **[scripts/reverse-proxy/README.md](../scripts/reverse-proxy/README.md)**.
+Use **`npm run proxy:unified`** (Caddy on **:9080**) and a **single** ngrok tunnel to **9080** so Stripe can call **`https://<host>/webhooks/stripe`**. Path map and `.env` URL examples: **[scripts/reverse-proxy/README.md](../../scripts/reverse-proxy/README.md)**.
 
 ## Operator workflow
 

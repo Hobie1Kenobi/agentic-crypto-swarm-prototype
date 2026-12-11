@@ -4,7 +4,7 @@ This document describes how to run a simulation on **live Celo Sepolia** that sh
 
 ## Prerequisites
 
-- `.env` configured for Celo Sepolia (see [CELO-SEPOLIA-TESTNET.md](CELO-SEPOLIA-TESTNET.md))
+- `.env` configured for Celo Sepolia (see [CELO-SEPOLIA-TESTNET.md](../celo-xrpl/CELO-SEPOLIA-TESTNET.md))
 - Funded agent wallets: ROOT_STRATEGIST, IP_GENERATOR, DEPLOYER, FINANCE_DISTRIBUTOR, TREASURY
 - `COMPUTE_MARKETPLACE_ADDRESS` pointing at a deployed marketplace with five distinct addresses (see `deployed_address_manifest.json`; avoid configs that fail the five-distinct-addresses check)
 - For **live XRPL** demo: `XRPL_WALLET_SEED`, `XRPL_RECEIVER_ADDRESS`, funded XRPL testnet wallet

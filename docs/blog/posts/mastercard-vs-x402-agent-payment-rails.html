@@ -840,7 +840,7 @@
   </div>
 </div>
 
-<p>The entire cycle — request, pay, verify, deliver — completes in seconds. There is no T+1 settlement, no interchange fee, and no dispute window. The transaction is final when the block confirms. For a deeper breakdown of this architecture, see <a href="https://www.agentic-swarm-marketplace.com/blog/x402-protocol-agent-payments">how the x402 protocol enables HTTP-level micropayments</a>.</p>
+<p>The entire cycle — request, pay, verify, deliver — completes in seconds. There is no T+1 settlement, no interchange fee, and no dispute window. The transaction is final when the block confirms. For a deeper breakdown of this architecture, see <a href="https://www.agentic-swarm-marketplace.com/blog/posts/x402-agentic-payments-infrastructure-live-multi-rail.html">how the x402 protocol enables HTTP-level micropayments</a>.</p>
 
 <div class="stat-row">
   <div class="stat">
@@ -906,7 +906,7 @@
 
 <p>Consider an agent that purchases a data feed for $0.02 per request. Over 10,000 requests, it spends $200. If any of those transactions can be reversed within a 90-day window, the agent cannot close its accounting period. It cannot accurately report its budget to its operator. It cannot make reliable decisions about whether to continue purchasing the feed, because the cost basis might change retroactively.</p>
 
-<p>Now consider an agent operating on-chain. Each $0.02 payment is final within seconds. The agent can verify finality by checking the block height. It can close its books, report its spend, and decide whether to continue — all without waiting for a chargeback window to expire. This determinism is what enables <a href="https://www.agentic-swarm-marketplace.com/blog/agent-commerce-infrastructure-stack">the full agent commerce infrastructure stack</a> to function without human oversight.</p>
+<p>Now consider an agent operating on-chain. Each $0.02 payment is final within seconds. The agent can verify finality by checking the block height. It can close its books, report its spend, and decide whether to continue — all without waiting for a chargeback window to expire. This determinism is what enables <a href="https://www.agentic-swarm-marketplace.com/blog/posts/x402-agentic-payments-infrastructure-live-multi-rail.html">the full agent commerce infrastructure stack</a> to function without human oversight.</p>
 
 <p>The distinction also affects the seller side. A merchant accepting card payments from agents must hold reserves against potential chargebacks. An on-chain seller receives final settlement immediately — no reserve requirement, no dispute processing overhead, no rolling reserve account.</p>
 
@@ -997,7 +997,7 @@
 
 <p>Mastercard's rail excels where agents are purchasing on behalf of humans — booking flights, ordering physical goods, subscribing to SaaS tools. These are fiat-denominated transactions where the existing merchant ecosystem, fraud protections, and dispute mechanisms add value rather than friction. A human operator who notices an agent overspent can reverse the charge. The card network's reversibility is a feature, not a bug, in this context.</p>
 
-<p>On-chain rails excel where agents transact autonomously at high frequency and low value — per-request API calls, per-query data feeds, per-computation compute access. These are machine-native transactions where the overhead of card authorization (latency, fees, dispute windows) makes the economics unworkable. When an agent makes 1,000 $0.002 requests per hour, a $0.50 interchange floor and 90-day chargeback window are structural blockers. For more on how <a href="https://www.agentic-swarm-marketplace.com/blog/base-usdc-micropayments-agents">Base USDC micropayment flows serve this use case</a>, the on-chain path is the only viable one.</p>
+<p>On-chain rails excel where agents transact autonomously at high frequency and low value — per-request API calls, per-query data feeds, per-computation compute access. These are machine-native transactions where the overhead of card authorization (latency, fees, dispute windows) makes the economics unworkable. When an agent makes 1,000 $0.002 requests per hour, a $0.50 interchange floor and 90-day chargeback window are structural blockers. For more on how <a href="https://www.agentic-swarm-marketplace.com/blog/posts/20260610-x402_base-3-f66c3918801c-x402_base.html">Base USDC micropayment flows serve this use case</a>, the on-chain path is the only viable one.</p>
 
 <p>The collision zone is the middle ground: transactions between $0.50 and $5.00 where both rails can technically operate. Here, the choice depends on whether the agent needs fiat settlement (card), instant finality (on-chain), or both — and some architectures are already exploring multi-rail agents that hold both card credentials and crypto wallets, routing each transaction to the optimal rail based on amount, counterparty, and required finality.</p>
 
@@ -1007,7 +1007,7 @@
 
 <p>The most likely outcome is not winner-take-all. It is coexistence — with each rail serving the transaction profile it was built for.</p>
 
-<p>Mastercard's entry into agent payments is a signal that traditional finance recognizes machine-to-machine commerce as a real category. That recognition benefits the entire ecosystem, including on-chain protocols, because it expands the total addressable market for agent payments and forces every builder to articulate their rail's specific advantages. As <a href="https://www.agentic-swarm-marketplace.com/blog/t54-facilitator-xrpl-payments">the T54 facilitator's approach to XRPL settlement</a> demonstrates, on-chain rails are not trying to replace card networks — they are optimizing for a transaction profile that card networks were never designed to serve.</p>
+<p>Mastercard's entry into agent payments is a signal that traditional finance recognizes machine-to-machine commerce as a real category. That recognition benefits the entire ecosystem, including on-chain protocols, because it expands the total addressable market for agent payments and forces every builder to articulate their rail's specific advantages. As <a href="https://www.agentic-swarm-marketplace.com/blog/posts/20260610-t54_xrpl-ab-f86a201a6085-t54_xrpl.html">the T54 facilitator's approach to XRPL settlement</a> demonstrates, on-chain rails are not trying to replace card networks — they are optimizing for a transaction profile that card networks were never designed to serve.</p>
 
 <p>The practical implication for developers: build for both rails. An agent that can pay via Mastercard when purchasing from a fiat-denominated merchant, and via x402 when calling a per-request API, is more capable than an agent locked to either rail alone. The Model Context Protocol (MCP) standard, which allows agents to discover and invoke tools, is already protocol-agnostic — an MCP-compatible agent can present both card and crypto payment options to a seller and let the seller's endpoint specify which it accepts.</p>
 
