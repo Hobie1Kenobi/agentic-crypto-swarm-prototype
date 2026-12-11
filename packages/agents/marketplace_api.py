@@ -494,7 +494,7 @@ def create_app():
         except Exception:
             amount_cents = "4900"
         pub = (cfg.public_base_url or "").rstrip("/") or "https://api.agentic-swarm-marketplace.com"
-        www_base = "https://www.agentic-swarm-marketplace.com/agentic-crypto-swarm-prototype"
+        www_base = "https://www.agentic-swarm-marketplace.com"
         schema["openapi"] = "3.1.0"
         schema["x-service-info"] = {
             "categories": ["commerce", "payments", "agent-marketplace"],
