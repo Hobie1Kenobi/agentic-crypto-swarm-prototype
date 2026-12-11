@@ -1,6 +1,6 @@
 # Production Readiness — Celo Mainnet Launch
 
-Guidance for a post-testing production launch on **Celo mainnet** (chain ID 42220). Use this together with [CELO-SEPOLIA-TESTNET.md](CELO-SEPOLIA-TESTNET.md) and [SETUP.md](SETUP.md).
+Guidance for a post-testing production launch on **Celo mainnet** (chain ID 42220). Use this together with [CELO-SEPOLIA-TESTNET.md](../celo-xrpl/CELO-SEPOLIA-TESTNET.md) and [SETUP.md](SETUP.md).
 
 ---
 

@@ -167,10 +167,10 @@ A single task produces **9 Celo transactions**:
 | Artifact | Description |
 |----------|-------------|
 | [ComputeMarketplace (Blockscout)](https://celo-sepolia.blockscout.com/address/0xad8eaf9436b2580172e65d537ef9cf7d5f06a5a9?tab=contract) | Verified source, transactions, token transfers |
-| [live_xrpl_to_celo_proof_report.md](https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/live_xrpl_to_celo_proof_report.md) | Presentation-grade XRPL→Celo proof |
-| [continuous_multi_rail_24h_report.md](https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/continuous_multi_rail_24h_report.md) | 24h soak summary |
-| [x402_agent_commerce_soak_report.md](https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/x402_agent_commerce_soak_report.md) | x402 1h soak |
-| [docs/X402_MARKETPLACE_INTEGRATION.md](https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/docs/X402_MARKETPLACE_INTEGRATION.md) | x402 integration guide |
+| [live_xrpl_to_celo_proof_report.md](https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/artifacts/reports/live_xrpl_to_celo_proof_report.md) | Presentation-grade XRPL→Celo proof |
+| [continuous_multi_rail_24h_report.md](https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/artifacts/reports/continuous_multi_rail_24h_report.md) | 24h soak summary |
+| [x402_agent_commerce_soak_report.md](https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/artifacts/reports/x402_agent_commerce_soak_report.md) | x402 1h soak |
+| [docs/X402_MARKETPLACE_INTEGRATION.md](https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/x402-t54-base/X402_MARKETPLACE_INTEGRATION.md) | x402 integration guide |
 | [documentation/architecture/ARCHITECTURE.md](../architecture/ARCHITECTURE.md) | System architecture |
 | [docs/index.html](https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype) | Public GitHub Pages site |
 

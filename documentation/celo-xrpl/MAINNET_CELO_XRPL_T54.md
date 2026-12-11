@@ -1,6 +1,6 @@
 # Celo mainnet + XRPL live + T54 (operational)
 
-Use **`.env.mainnet`** (from [`.env.mainnet.example`](../.env.mainnet.example)) and **`npm run env:mainnet`**.
+Use **`.env.mainnet`** (from [`.env.mainnet.example`](../../.env.mainnet.example)) and **`npm run env:mainnet`**.
 
 **Merge behavior:** The activate script **merges** `.env.mainnet` **onto** your existing **`.env`**. Only **non-empty** values in `.env.mainnet` override; **empty** keys (e.g. `PRIVATE_KEY=`) mean *keep the value already in `.env`*, so you do not duplicate secrets. Smoke tests and Python/Forge only ever read **`.env`** at runtime (single file after merge). Use **`-Replace`** on the script only if you want to overwrite `.env` entirely from `.env.mainnet`.
 
@@ -53,11 +53,11 @@ Set **`T54_X402_RESOURCE_URL`** (or `X402_T54_RESOURCE_URL`) to the **protected*
 
 ## T54 seller only (no buyer keys)
 
-Run **`npm run t54:seller`** — paid routes **`/hello`** and **`/x402/v1/query`**, health **`/health`**. Uses **`XRPL_RECEIVER_ADDRESS`** as **pay_to**. Full notes: **[T54_SELLER.md](T54_SELLER.md)**.
+Run **`npm run t54:seller`** — paid routes **`/hello`** and **`/x402/v1/query`**, health **`/health`**. Uses **`XRPL_RECEIVER_ADDRESS`** as **pay_to**. Full notes: **[T54_SELLER.md](../x402-t54-base/T54_SELLER.md)**.
 
 ## References
 
-- [T54_XRPL_TESTNET_WORKAROUND.md](T54_XRPL_TESTNET_WORKAROUND.md) (mainnet section: hosted facilitator)
-- [T54_SELLER.md](T54_SELLER.md)
+- [T54_XRPL_TESTNET_WORKAROUND.md](../x402-t54-base/T54_XRPL_TESTNET_WORKAROUND.md) (mainnet section: hosted facilitator)
+- [T54_SELLER.md](../x402-t54-base/T54_SELLER.md)
 - [XRPL_PAYMENTS.md](XRPL_PAYMENTS.md)
-- [PRODUCTION-READINESS.md](PRODUCTION-READINESS.md)
+- [PRODUCTION-READINESS.md](../operations/PRODUCTION-READINESS.md)

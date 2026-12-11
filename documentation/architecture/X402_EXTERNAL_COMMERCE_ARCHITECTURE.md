@@ -130,4 +130,4 @@ python scripts/run-x402-invoke.py
 
 ## See also
 
-- [Stripe MPP (optional) — Machine Payments Protocol + Tempo deposit helpers](STRIPE_MPP_INTEGRATION.md) — separate from x402; default off (`STRIPE_MPP_ENABLED=0`).
+- [Stripe MPP (optional) — Machine Payments Protocol + Tempo deposit helpers](../marketplace-stripe/STRIPE_MPP_INTEGRATION.md) — separate from x402; default off (`STRIPE_MPP_ENABLED=0`).

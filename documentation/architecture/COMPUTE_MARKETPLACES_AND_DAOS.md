@@ -2,7 +2,7 @@
 
 Ways to connect the agent swarm to **compute marketplaces** (x402-style, Bittensor-style) and **full DAOs** on testnet (Celo Sepolia, Anvil) or mainnet.
 
-**Production v1:** For a minimal safe launch on Celo mainnet, deploy **without** the DAO; keep `AgentRevenueService` owned by an EOA or multisig. Use `npm run deploy:dao` only as an **optional/advanced** path after validating the core revenue flow. See [PRODUCTION-READINESS.md](PRODUCTION-READINESS.md) Section 12.
+**Production v1:** For a minimal safe launch on Celo mainnet, deploy **without** the DAO; keep `AgentRevenueService` owned by an EOA or multisig. Use `npm run deploy:dao` only as an **optional/advanced** path after validating the core revenue flow. See [PRODUCTION-READINESS.md](../operations/PRODUCTION-READINESS.md) Section 12.
 
 ---
 
