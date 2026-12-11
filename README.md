@@ -18,6 +18,7 @@
   <a href="https://xrpl.org/"><img src="https://img.shields.io/badge/XRPL-x402%20T54-23292F?style=flat-square" alt="XRPL x402 T54"></a>
   <a href="https://olas.network/"><img src="https://img.shields.io/badge/Olas-network-8b5cf6?style=flat-square" alt="Olas network"></a>
   <a href="https://www.celo.org/"><img src="https://img.shields.io/badge/Celo-settlement-35D07F?style=flat-square" alt="Celo settlement"></a>
+  <a href="https://serverdex.io/server/io-github-hobie1kenobi-agentic-swarm-marketplace?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Swarm T54 x402 — listed on Serverdex" width="123" height="40"></a>
 </p>
 
 # Agentic Crypto Swarm Prototype
