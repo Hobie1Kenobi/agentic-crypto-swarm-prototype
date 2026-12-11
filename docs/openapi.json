@@ -12,9 +12,9 @@
   "x-service-info": {
     "categories": ["commerce", "payments", "agent-marketplace"],
     "docs": {
-      "homepage": "https://www.agentic-swarm-marketplace.com/agentic-crypto-swarm-prototype/",
+      "homepage": "https://www.agentic-swarm-marketplace.com/",
       "apiReference": "https://api.agentic-swarm-marketplace.com/docs",
-      "llms": "https://www.agentic-swarm-marketplace.com/agentic-crypto-swarm-prototype/llms.txt"
+      "llms": "https://www.agentic-swarm-marketplace.com/llms.txt"
     }
   },
   "servers": [

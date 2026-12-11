@@ -72,7 +72,7 @@ Repo: `Hobie1Kenobi/agentic-crypto-swarm-prototype`, Pages source: **`/docs`** o
 
 4. Wait for **DNS check** to pass, then enable **Enforce HTTPS**.
 
-Site should load at `https://www.agentic-swarm-marketplace.com/agentic-crypto-swarm-prototype/` (project URL path unchanged unless you use a `CNAME` at repo root for user site — you’re on a **project** site, so the path remains unless you add a redirect).
+Site should load at `https://www.agentic-swarm-marketplace.com/` (with `docs/CNAME` set to the custom domain, the site is served at the domain root, so paths do **not** include `/agentic-crypto-swarm-prototype/`; that segment only applied to the default github.io project URL).
 
 ---
 
@@ -156,7 +156,7 @@ After nameservers point to Cloudflare, **GoDaddy DNS tab no longer controls DNS*
 
 | Check | URL |
 |-------|-----|
-| Pages | `https://www.agentic-swarm-marketplace.com/agentic-crypto-swarm-prototype/` |
+| Pages | `https://www.agentic-swarm-marketplace.com/` |
 | API health (after tunnel + Caddy) | `https://api.agentic-swarm-marketplace.com/health` |
 | T54 health | `https://api.agentic-swarm-marketplace.com/t54/health` |
 
