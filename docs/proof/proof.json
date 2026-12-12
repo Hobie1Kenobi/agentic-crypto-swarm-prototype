@@ -1,7 +1,7 @@
 {
   "schema": "asm.proof.v1",
   "name": "Agentic Swarm Marketplace",
-  "updated_at": "2026-12-12T05:35:01Z",
+  "updated_at": "2026-12-12T21:52:51Z",
   "site": "https://www.agentic-swarm-marketplace.com",
   "api": "https://api.agentic-swarm-marketplace.com",
   "page": "https://www.agentic-swarm-marketplace.com/proof/",
@@ -64,12 +64,12 @@
   },
   "summary": {
     "external": {
-      "payments": 71,
-      "last_7d": 1,
-      "last_30d": 9,
-      "last_call_at": "2026-12-06T03:30:34Z",
+      "payments": 72,
+      "last_7d": 2,
+      "last_30d": 10,
+      "last_call_at": "2026-12-12T16:54:17Z",
       "by_rail": {
-        "base": 71
+        "base": 72
       },
       "unique_payers": 17,
       "unique_payers_by_rail": {
@@ -77,12 +77,12 @@
       }
     },
     "external_sku_purchases": {
-      "payments": 71,
-      "last_7d": 1,
-      "last_30d": 9,
-      "last_call_at": "2026-12-06T03:30:34Z",
+      "payments": 72,
+      "last_7d": 2,
+      "last_30d": 10,
+      "last_call_at": "2026-12-12T16:54:17Z",
       "by_rail": {
-        "base": 71
+        "base": 72
       },
       "unique_payers": 17,
       "unique_payers_by_rail": {
@@ -92,7 +92,7 @@
     "automated_probe": {
       "payments": 30,
       "last_7d": 1,
-      "last_30d": 11,
+      "last_30d": 10,
       "last_call_at": "2026-12-10T10:33:11Z",
       "by_rail": {
         "xrpl": 30
@@ -116,12 +116,12 @@
       }
     },
     "house": {
-      "payments": 81,
-      "last_7d": 0,
-      "last_30d": 16,
-      "last_call_at": "2026-11-16T23:15:15Z",
+      "payments": 84,
+      "last_7d": 3,
+      "last_30d": 19,
+      "last_call_at": "2026-12-12T18:03:47Z",
       "by_rail": {
-        "base": 58,
+        "base": 61,
         "xrpl": 15,
         "celo": 8
       },
@@ -152,7 +152,7 @@
       "last_call_at": null,
       "by_rail": {}
     },
-    "total_payments": 227
+    "total_payments": 231
   },
   "per_sku": [
     {
@@ -216,6 +216,18 @@
       "last_any_at": "2026-12-06T03:30:34Z"
     },
     {
+      "sku_id": "constitution-audit-lite",
+      "rail": "base",
+      "external_calls": 4,
+      "house_calls": 4,
+      "operator_identity_calls": 0,
+      "automated_probe_calls": 0,
+      "dust_calls": 0,
+      "unique_external_payers": 4,
+      "last_external_at": "2026-12-12T16:54:17Z",
+      "last_any_at": "2026-12-12T16:54:17Z"
+    },
+    {
       "sku_id": "unmapped",
       "rail": "celo",
       "external_calls": 0,
@@ -226,18 +238,6 @@
       "unique_external_payers": 0,
       "last_external_at": null,
       "last_any_at": "2026-10-07T16:37:27Z"
-    },
-    {
-      "sku_id": "constitution-audit-lite",
-      "rail": "base",
-      "external_calls": 3,
-      "house_calls": 4,
-      "operator_identity_calls": 0,
-      "automated_probe_calls": 0,
-      "dust_calls": 0,
-      "unique_external_payers": 3,
-      "last_external_at": "2026-10-08T05:39:41Z",
-      "last_any_at": "2026-11-16T20:53:44Z"
     },
     {
       "sku_id": "agent-commerce-data",
@@ -408,6 +408,42 @@
       "last_any_at": "2026-10-07T14:40:49Z"
     },
     {
+      "sku_id": "xrpl-amm-pool-rankings",
+      "rail": "base",
+      "external_calls": 0,
+      "house_calls": 1,
+      "operator_identity_calls": 0,
+      "automated_probe_calls": 0,
+      "dust_calls": 0,
+      "unique_external_payers": 0,
+      "last_external_at": null,
+      "last_any_at": "2026-12-12T18:03:25Z"
+    },
+    {
+      "sku_id": "xrpl-depth-slippage",
+      "rail": "base",
+      "external_calls": 0,
+      "house_calls": 1,
+      "operator_identity_calls": 0,
+      "automated_probe_calls": 0,
+      "dust_calls": 0,
+      "unique_external_payers": 0,
+      "last_external_at": null,
+      "last_any_at": "2026-12-12T18:03:30Z"
+    },
+    {
+      "sku_id": "xrpl-issuer-risk",
+      "rail": "base",
+      "external_calls": 0,
+      "house_calls": 1,
+      "operator_identity_calls": 0,
+      "automated_probe_calls": 0,
+      "dust_calls": 0,
+      "unique_external_payers": 0,
+      "last_external_at": null,
+      "last_any_at": "2026-12-12T18:03:47Z"
+    },
+    {
       "sku_id": "agent-commerce-data",
       "rail": "xrpl",
       "external_calls": 0,
@@ -541,6 +577,74 @@
     }
   ],
   "payments": [
+    {
+      "rail": "base",
+      "tx": "0x4f2826c3cef0e6231e5ba18bb9cdf08c7742074a14b4c0c9e83531abbac37c58",
+      "explorer": "https://basescan.org/tx/0x4f2826c3cef0e6231e5ba18bb9cdf08c7742074a14b4c0c9e83531abbac37c58",
+      "payer": "0xebd956f5c8c4b32752d87d62314f9431dc0449e9",
+      "payer_class": "house",
+      "receiver": "0x408f39B19266022FeC03076091e59D1f4f163658",
+      "asset": "USDC",
+      "amount_atomic": "45000",
+      "amount_usd_display": "0.05",
+      "block": 69541258,
+      "time": "2026-12-12T18:03:47Z",
+      "source": "base_roundhouse",
+      "day": "2026-12-12",
+      "sku_id": "xrpl-issuer-risk",
+      "sku_id_source": "unique_amount"
+    },
+    {
+      "rail": "base",
+      "tx": "0x5cc15b5a95a9f878d658af0c9f20cdcd85d69629727694432e131afa7d326473",
+      "explorer": "https://basescan.org/tx/0x5cc15b5a95a9f878d658af0c9f20cdcd85d69629727694432e131afa7d326473",
+      "payer": "0xebd956f5c8c4b32752d87d62314f9431dc0449e9",
+      "payer_class": "house",
+      "receiver": "0x408f39B19266022FeC03076091e59D1f4f163658",
+      "asset": "USDC",
+      "amount_atomic": "35000",
+      "amount_usd_display": "0.04",
+      "block": 69541176,
+      "time": "2026-12-12T18:03:30Z",
+      "source": "base_roundhouse",
+      "day": "2026-12-12",
+      "sku_id": "xrpl-depth-slippage",
+      "sku_id_source": "unique_amount"
+    },
+    {
+      "rail": "base",
+      "tx": "0x71f6ff5c7d13bb9de52f4a178a33951b7da84e982b4ab745374df095bb54e9d8",
+      "explorer": "https://basescan.org/tx/0x71f6ff5c7d13bb9de52f4a178a33951b7da84e982b4ab745374df095bb54e9d8",
+      "payer": "0xebd956f5c8c4b32752d87d62314f9431dc0449e9",
+      "payer_class": "house",
+      "receiver": "0x408f39B19266022FeC03076091e59D1f4f163658",
+      "asset": "USDC",
+      "amount_atomic": "25000",
+      "amount_usd_display": "0.03",
+      "block": 69541150,
+      "time": "2026-12-12T18:03:25Z",
+      "source": "base_roundhouse",
+      "day": "2026-12-12",
+      "sku_id": "xrpl-amm-pool-rankings",
+      "sku_id_source": "unique_amount"
+    },
+    {
+      "rail": "base",
+      "tx": "0x9778e997a5f3cbcc7e78ae84b30de66adee289ba1cf6e62592bd9c99792693b4",
+      "explorer": "https://basescan.org/tx/0x9778e997a5f3cbcc7e78ae84b30de66adee289ba1cf6e62592bd9c99792693b4",
+      "payer": "0x54e163e9b8edda194d83f46add921bfa5fc5f4e0",
+      "payer_class": "external",
+      "receiver": "0x408f39B19266022FeC03076091e59D1f4f163658",
+      "asset": "USDC",
+      "amount_atomic": "30000",
+      "amount_usd_display": "0.03",
+      "block": 69520409,
+      "time": "2026-12-12T16:54:17Z",
+      "source": "base_roundhouse",
+      "day": "2026-12-12",
+      "sku_id": "constitution-audit-lite",
+      "sku_id_source": "unique_amount"
+    },
     {
       "rail": "xrpl",
       "tx": "F2FA2F5732EA22318A78F849CB81EB7D4249184995DFD2A52D9A9BCD75F36CFA",
@@ -4220,48 +4324,48 @@
     }
   ],
   "health": {
-    "probed_at": "2026-12-12T05:36:36Z",
+    "probed_at": "2026-12-12T21:55:03Z",
     "endpoints": [
       {
         "url": "https://api.agentic-swarm-marketplace.com/health",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 259,
+        "latency_ms": 100,
         "id": "base_seller"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/.well-known/x402.json",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 209,
+        "latency_ms": 146,
         "id": "base_well_known"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/t54/health",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 32,
+        "latency_ms": 70,
         "id": "t54_seller"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/t54/.well-known/x402.json",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 265,
+        "latency_ms": 167,
         "id": "t54_well_known"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/celo/health",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 197,
+        "latency_ms": 90,
         "id": "celo_seller"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/mcp",
         "http_status": 406,
         "ok": true,
-        "latency_ms": 231,
+        "latency_ms": 185,
         "id": "mcp_origin"
       }
     ]
@@ -4269,7 +4373,7 @@
   "preflight_sample": {
     "source": "engine_snapshot",
     "note": "Produced by the preflight engine in this snapshot job. Not a paid buyer call.",
-    "checked_at": "2026-12-12T05:36:36Z",
+    "checked_at": "2026-12-12T21:55:03Z",
     "request": {
       "contractAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "network": "eip155:8453"
@@ -4295,7 +4399,8 @@
       "xrpl_account_tx",
       "celo_blockscout_txlist",
       "celo_blockscout_tokentx",
-      "base_roundhouse"
+      "base_roundhouse",
+      "base_rpc_getLogs"
     ],
     "sources_failed": [
       {
@@ -4305,14 +4410,11 @@
       {
         "source": "base_etherscan_v2",
         "error": "no etherscan key in env (optional)"
-      },
-      {
-        "source": "base_rpc_getLogs",
-        "error": "Recent Base USDC transfers near chain head were scanned. Historical backfill last completed block 50086999 of 69317017; some mid-history Base payments may be missing until a later refresh."
       }
     ],
     "notes": [
-      "Roundhouse public index: 36 settlement days, 121 Base USDC transfers, 121 receipts enriched."
+      "Roundhouse public index: 37 settlement days, 125 Base USDC transfers, 125 receipts enriched.",
+      "Base RPC scanned a short recent window only. The Roundhouse public index already supplied the full Base USDC history to the payTo address."
     ]
   }
 }
