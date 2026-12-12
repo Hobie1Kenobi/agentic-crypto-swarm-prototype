@@ -609,6 +609,86 @@ def create_app():
                 }
             paths.setdefault(sku.path, {})[method] = op
 
+    def _apply_xrpl_intel_paths(schema: dict) -> None:
+        """XRPL Intelligence Feed paths for OpenAPI discovery (x402scan reads /openapi.json).
+
+        The paid routes live on the Base x402 seller (:8043). They are added here explicitly
+        so the spec does not depend on marketplace.skus being importable from this process.
+        """
+        paths = schema.setdefault("paths", {})
+        pool_enum = ["XRP/RLUSD", "XRP/USD.BS", "XRP/USD.GH", "RLUSD/USD.BS", "RLUSD/USD.GH", "USD.BS/USD.GH"]
+        depth_enum = ["XRP/RLUSD", "XRP/USD.BS", "XRP/USD.GH"]
+
+        def paid(op_id, summary, description, amount, params, out_schema):
+            return {
+                "operationId": op_id,
+                "summary": summary,
+                "description": description,
+                "tags": ["x402-base", "xrpl-intel"],
+                "x-payment-info": {
+                    "price": {"mode": "fixed", "currency": "USD", "amount": amount},
+                    "protocols": [{"x402": {}}],
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful response (after x402 payment)",
+                        "content": {"application/json": {"schema": out_schema}},
+                    },
+                    "400": {"description": "Invalid input (free; not charged)"},
+                    "402": {"description": "Payment Required (x402 v2, USDC on Base eip155:8453)"},
+                    "503": {"description": "Public XRPL lookup failed (not charged)"},
+                },
+                "parameters": params,
+            }
+
+        def q(name, required, schema, description):
+            return {"name": name, "in": "query", "required": required, "schema": schema, "description": description}
+
+        entries = {
+            "/x402/v1/xrpl/amm-pools": paid(
+                "x402_xrpl_amm_pool_rankings",
+                "XRPL AMM Pool Rankings",
+                "Live XRPL mainnet AMM pool rankings for the major XRP, RLUSD and USD pools: reserves, pool price, estimated TVL in USD, trading fee, LP token supply, auction-slot status and freeze state. Optional ?pair=XRP/RLUSD. Free preview at /xrpl/v1/preview.",
+                "0.025000",
+                [q("pair", False, {"type": "string", "enum": pool_enum}, "Optional pool pair filter, e.g. XRP/RLUSD.")],
+                {"type": "object", "required": ["schema", "pools", "timestamp"], "properties": {"schema": {"type": "string", "const": "asm.xrpl.amm-pools.v1"}, "pools": {"type": "array"}}},
+            ),
+            "/x402/v1/xrpl/depth": paid(
+                "x402_xrpl_depth_slippage",
+                "XRPL Depth and Slippage Quote",
+                "XRPL mainnet DEX order-book depth and slippage quotes for XRP/RLUSD, XRP/USD.BS or XRP/USD.GH: mid, spread, depth within 0.5/1/2%, and buy/sell slippage in bps at $500/$5k/$25k (plus optional ?size_usd=) for the CLOB and the AMM separately, with the cheaper venue named.",
+                "0.035000",
+                [
+                    q("pair", False, {"type": "string", "enum": depth_enum, "default": "XRP/RLUSD"}, "Trading pair (default XRP/RLUSD)."),
+                    q("size_usd", False, {"type": "number"}, "Optional extra trade size in USD to quote slippage for."),
+                ],
+                {"type": "object", "required": ["schema", "pair", "mid", "slippage", "timestamp"], "properties": {"schema": {"type": "string", "const": "asm.xrpl.depth.v1"}}},
+            ),
+            "/x402/v1/xrpl/issuer-risk": paid(
+                "x402_xrpl_issuer_risk",
+                "XRPL Issuer Risk Flags",
+                "Risk flags for any XRPL token issuer (?issuer=r... or RLUSD / USD.BS / USD.GH): global freeze, clawback, freeze rights, transfer fee, DefaultRipple, domain and xrp-ledger.toml verification, blackhole status and outstanding obligations, with a LOW / MEDIUM / HIGH heuristic score. Invalid input returns a free 400.",
+                "0.045000",
+                [q("issuer", True, {"type": "string"}, "XRPL classic address or RLUSD / USD.BS / USD.GH. Alias query param: account.")],
+                {"type": "object", "required": ["schema", "issuer", "verdict", "riskScore", "flags", "timestamp"], "properties": {"schema": {"type": "string", "const": "asm.xrpl.issuer-risk.v1"}, "verdict": {"type": "string", "enum": ["LOW", "MEDIUM", "HIGH"]}}},
+            ),
+        }
+        for path, op in entries.items():
+            paths.setdefault(path, {}).setdefault("get", op)
+        paths.setdefault("/xrpl/v1/preview", {}).setdefault(
+            "get",
+            {
+                "operationId": "xrpl_intel_preview",
+                "summary": "XRPL Intelligence Feed preview (free)",
+                "description": "Free preview of the XRPL Intelligence Feed: top AMM pools by estimated TVL plus the paid endpoint list and prices. No payment.",
+                "tags": ["xrpl-intel"],
+                "responses": {
+                    "200": {"description": "Successful response", "content": {"application/json": {"schema": {"type": "object"}}}},
+                    "503": {"description": "Public XRPL lookup failed"},
+                },
+            },
+        )
+
     def custom_openapi():
         if app.openapi_schema:
             return app.openapi_schema
@@ -621,6 +701,7 @@ def create_app():
         )
         _apply_mpp_discovery_extensions(openapi_schema)
         _apply_base_x402_paths(openapi_schema)
+        _apply_xrpl_intel_paths(openapi_schema)
         app.openapi_schema = openapi_schema
         return app.openapi_schema
 
