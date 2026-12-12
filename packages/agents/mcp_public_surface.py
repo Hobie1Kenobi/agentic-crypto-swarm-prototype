@@ -16,7 +16,9 @@ MCP_CARD_DESCRIPTION = (
     "MCP tools for pre-payment counterparty checks (preflight_check), EVM contract triage, "
     "audit and monitoring, XRPL publisher status, and x402/T54 seller operations. "
     "Primary transport: Streamable HTTP at /mcp; SSE at /mcp/sse. "
-    "Paid REST SKUs: /.well-known/x402.json."
+    "Paid REST SKUs: /.well-known/x402.json. New: XRPL Intelligence Feed (AMM pool rankings, DEX depth and "
+    "slippage, issuer risk) over x402 on Base USDC; free preview at /xrpl/v1/preview, docs at "
+    "https://www.agentic-swarm-marketplace.com/xrpl-intel/."
 )
 
 PUBLIC_TOOLS: list[dict[str, str]] = [

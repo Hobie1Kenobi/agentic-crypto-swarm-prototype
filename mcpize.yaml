@@ -3,6 +3,9 @@ name: agentic-swarm-marketplace-mcp
 description: >
   Agentic Swarm Marketplace MCP — T54 XRPL x402 tools, Base USDC contract triage/audit/airdrop,
   brokered via x402_broker_client. Use X402_MCP_DRY_RUN=1 for listing without settlement.
+  New: XRPL Intelligence Feed (AMM pool rankings $0.025, DEX depth and slippage $0.035, issuer risk flags $0.045)
+  pay-per-call over x402 on Base USDC. Free preview: https://api.agentic-swarm-marketplace.com/xrpl/v1/preview
+  Docs: https://www.agentic-swarm-marketplace.com/xrpl-intel/
 runtime: python
 entry: scripts/mcp_server.py
 build:
