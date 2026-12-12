@@ -1,7 +1,7 @@
 {
   "schema_note": "Canonical public URLs for agents and buyers. Regenerate: npm run docs:sync-endpoints (reads repo-root .env). Commit result for GitHub Pages. Stable HTTPS + mainnet alignment: documentation/PUBLIC_MAINNET_OPERATIONS.md",
   "portal_url": "https://www.agentic-swarm-marketplace.com/",
-  "updated_at": "2026-11-16T23:30:35Z",
+  "updated_at": "2026-12-12T18:10:00Z",
   "endpoints": [
     {
       "id": "settlement_proof",
@@ -210,6 +210,52 @@
       "price": "0.02 USDC",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "payTo": "0x408f39B19266022FeC03076091e59D1f4f163658"
+    },
+    {
+      "id": "base_x402_xrpl_amm_pools",
+      "label": "Base USDC — XRPL AMM pool rankings",
+      "description": "GET /x402/v1/xrpl/amm-pools (optional ?pair=XRP/RLUSD). Live XRPL mainnet AMM pools ranked by estimated TVL: reserves, pool price, fee, LP supply, auction slot, freeze state. Free preview: /xrpl/v1/preview.",
+      "url": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/amm-pools",
+      "network": "eip155:8453",
+      "health_url": "https://api.agentic-swarm-marketplace.com/health",
+      "method": "GET",
+      "price": "0.025 USDC",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x408f39B19266022FeC03076091e59D1f4f163658"
+    },
+    {
+      "id": "base_x402_xrpl_depth",
+      "label": "Base USDC — XRPL depth and slippage",
+      "description": "GET /x402/v1/xrpl/depth?pair=XRP/RLUSD|XRP/USD.BS|XRP/USD.GH (optional size_usd). Mid, spread, depth within 0.5/1/2%, CLOB vs AMM slippage in bps at $500/$5k/$25k. Bad pair returns a free 400.",
+      "url": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/depth",
+      "network": "eip155:8453",
+      "health_url": "https://api.agentic-swarm-marketplace.com/health",
+      "method": "GET",
+      "price": "0.035 USDC",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x408f39B19266022FeC03076091e59D1f4f163658"
+    },
+    {
+      "id": "base_x402_xrpl_issuer_risk",
+      "label": "Base USDC — XRPL issuer risk flags",
+      "description": "GET /x402/v1/xrpl/issuer-risk?issuer=r…|RLUSD|USD.BS|USD.GH (required). Freeze, clawback, transfer fee, DefaultRipple, domain + xrp-ledger.toml check, blackhole and obligations with a LOW/MEDIUM/HIGH score. Invalid issuer returns a free 400.",
+      "url": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/issuer-risk",
+      "network": "eip155:8453",
+      "health_url": "https://api.agentic-swarm-marketplace.com/health",
+      "method": "GET",
+      "price": "0.045 USDC",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x408f39B19266022FeC03076091e59D1f4f163658"
+    },
+    {
+      "id": "xrpl_intel_preview",
+      "label": "XRPL intel — free preview",
+      "description": "GET /xrpl/v1/preview — free (no payment): XRP/USD reference, top 3 XRPL AMM pools by TVL, and the paid XRPL intel skill list.",
+      "url": "https://api.agentic-swarm-marketplace.com/xrpl/v1/preview",
+      "network": "xrpl:0",
+      "health_url": "https://api.agentic-swarm-marketplace.com/health",
+      "method": "GET",
+      "price": "free"
     },
     {
       "id": "celo_usdc_x402_query",

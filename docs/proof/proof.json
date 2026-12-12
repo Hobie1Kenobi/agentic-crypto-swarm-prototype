@@ -1,7 +1,7 @@
 {
   "schema": "asm.proof.v1",
   "name": "Agentic Swarm Marketplace",
-  "updated_at": "2026-12-10T13:55:59Z",
+  "updated_at": "2026-12-12T18:10:00Z",
   "site": "https://www.agentic-swarm-marketplace.com",
   "api": "https://api.agentic-swarm-marketplace.com",
   "page": "https://www.agentic-swarm-marketplace.com/proof/",
@@ -115,12 +115,12 @@
       }
     },
     "house": {
-      "payments": 81,
-      "last_7d": 0,
-      "last_30d": 16,
-      "last_call_at": "2026-11-16T23:15:15Z",
+      "payments": 84,
+      "last_7d": 3,
+      "last_30d": 19,
+      "last_call_at": "2026-12-12T18:03:47Z",
       "by_rail": {
-        "base": 58,
+        "base": 61,
         "xrpl": 15,
         "celo": 8
       },
@@ -537,6 +537,42 @@
       "unique_external_payers": 0,
       "last_external_at": null,
       "last_any_at": "2026-10-07T17:00:31Z"
+    },
+    {
+      "sku_id": "xrpl-amm-pool-rankings",
+      "rail": "base",
+      "external_calls": 0,
+      "house_calls": 1,
+      "operator_identity_calls": 0,
+      "automated_probe_calls": 0,
+      "dust_calls": 0,
+      "unique_external_payers": 0,
+      "last_external_at": null,
+      "last_any_at": "2026-12-12T18:03:25Z"
+    },
+    {
+      "sku_id": "xrpl-depth-slippage",
+      "rail": "base",
+      "external_calls": 0,
+      "house_calls": 1,
+      "operator_identity_calls": 0,
+      "automated_probe_calls": 0,
+      "dust_calls": 0,
+      "unique_external_payers": 0,
+      "last_external_at": null,
+      "last_any_at": "2026-12-12T18:03:30Z"
+    },
+    {
+      "sku_id": "xrpl-issuer-risk",
+      "rail": "base",
+      "external_calls": 0,
+      "house_calls": 1,
+      "operator_identity_calls": 0,
+      "automated_probe_calls": 0,
+      "dust_calls": 0,
+      "unique_external_payers": 0,
+      "last_external_at": null,
+      "last_any_at": "2026-12-12T18:03:47Z"
     }
   ],
   "payments": [
@@ -4216,6 +4252,57 @@
       "source": "xrpl_account_tx",
       "sku_id": null,
       "sku_id_source": "unmapped"
+    },
+    {
+      "rail": "base",
+      "tx": "0x71f6ff5c7d13bb9de52f4a178a33951b7da84e982b4ab745374df095bb54e9d8",
+      "explorer": "https://basescan.org/tx/0x71f6ff5c7d13bb9de52f4a178a33951b7da84e982b4ab745374df095bb54e9d8",
+      "payer": "0xebd956f5c8c4b32752d87d62314f9431dc0449e9",
+      "payer_class": "house",
+      "receiver": "0x408f39b19266022fec03076091e59d1f4f163658",
+      "asset": "USDC",
+      "amount_atomic": 25000,
+      "sku_id": "xrpl-amm-pool-rankings",
+      "sku_id_source": "catalog_unique_amount",
+      "block": 69541150,
+      "time": "2026-12-12T18:03:25Z",
+      "resource": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/amm-pools",
+      "source": "house_launch_verification_20261212",
+      "note": "House launch-verification call by ASM's own test wallet. Not a customer."
+    },
+    {
+      "rail": "base",
+      "tx": "0x5cc15b5a95a9f878d658af0c9f20cdcd85d69629727694432e131afa7d326473",
+      "explorer": "https://basescan.org/tx/0x5cc15b5a95a9f878d658af0c9f20cdcd85d69629727694432e131afa7d326473",
+      "payer": "0xebd956f5c8c4b32752d87d62314f9431dc0449e9",
+      "payer_class": "house",
+      "receiver": "0x408f39b19266022fec03076091e59d1f4f163658",
+      "asset": "USDC",
+      "amount_atomic": 35000,
+      "sku_id": "xrpl-depth-slippage",
+      "sku_id_source": "catalog_unique_amount",
+      "block": 69541176,
+      "time": "2026-12-12T18:03:30Z",
+      "resource": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/depth",
+      "source": "house_launch_verification_20261212",
+      "note": "House launch-verification call by ASM's own test wallet. Not a customer."
+    },
+    {
+      "rail": "base",
+      "tx": "0x4f2826c3cef0e6231e5ba18bb9cdf08c7742074a14b4c0c9e83531abbac37c58",
+      "explorer": "https://basescan.org/tx/0x4f2826c3cef0e6231e5ba18bb9cdf08c7742074a14b4c0c9e83531abbac37c58",
+      "payer": "0xebd956f5c8c4b32752d87d62314f9431dc0449e9",
+      "payer_class": "house",
+      "receiver": "0x408f39b19266022fec03076091e59d1f4f163658",
+      "asset": "USDC",
+      "amount_atomic": 45000,
+      "sku_id": "xrpl-issuer-risk",
+      "sku_id_source": "catalog_unique_amount",
+      "block": 69541258,
+      "time": "2026-12-12T18:03:47Z",
+      "resource": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/issuer-risk",
+      "source": "house_launch_verification_20261212",
+      "note": "House launch-verification call by ASM's own test wallet. Not a customer."
     }
   ],
   "health": {

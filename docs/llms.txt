@@ -75,3 +75,13 @@ Host `/.well-known/x402.json` is a union index (`seller.rails[]` + `xrplCatalog`
 ## Keywords
 
 x402, T54, XRPL, HTTP 402, Agentic Swarm, MCP, Base USDC, Celo, marketplace, agent commerce
+
+## XRPL Intelligence Feed (Base USDC x402)
+
+Read-only XRPL mainnet market data computed per call. Bad input returns a free 400; a failed public XRPL lookup returns 503 (not charged).
+
+- AMM pool rankings — GET https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/amm-pools (optional ?pair=XRP/RLUSD) — $0.025 USDC
+- Depth and slippage — GET https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/depth?pair=XRP/RLUSD|XRP/USD.BS|XRP/USD.GH (optional size_usd) — $0.035 USDC
+- Issuer risk flags — GET https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/issuer-risk?issuer=r…|RLUSD|USD.BS|USD.GH — $0.045 USDC
+- Free preview (no payment): https://api.agentic-swarm-marketplace.com/xrpl/v1/preview
+- Human page: https://www.agentic-swarm-marketplace.com/xrpl-intel/
