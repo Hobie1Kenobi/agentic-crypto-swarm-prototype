@@ -2,7 +2,7 @@
   "manifest_version": "0.1",
   "name": "agentic-crypto-swarm",
   "version": "0.1.0",
-  "description": "MCP stdio server: T54 x402 seller SKUs from OpenAPI; HTTP 402 settled via x402_broker_client (XRPL/Base per env).",
+  "description": "MCP stdio server: T54 x402 seller SKUs from OpenAPI; HTTP 402 settled via x402_broker_client (XRPL/Base per env). New: XRPL Intelligence Feed (AMM pool rankings, DEX depth/slippage, issuer risk) pay-per-call over x402 on Base USDC; free preview at https://api.agentic-swarm-marketplace.com/xrpl/v1/preview, docs at https://www.agentic-swarm-marketplace.com/xrpl-intel/.",
   "author": "Hobie1Kenobi",
   "license": "MIT",
   "homepage": "https://www.agentic-swarm-marketplace.com/",

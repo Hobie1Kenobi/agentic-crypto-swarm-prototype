@@ -22,6 +22,8 @@
 
 # Agentic Crypto Swarm Prototype
 
+> **New: XRPL Intelligence Feed — pay-per-call XRPL mainnet data over x402 (USDC on Base): AMM pool rankings ($0.025), DEX depth and slippage quotes ($0.035), issuer risk flags ($0.045). Free preview at https://api.agentic-swarm-marketplace.com/xrpl/v1/preview · Docs: https://www.agentic-swarm-marketplace.com/xrpl-intel/**
+
 A hierarchical multi-agent system for **machine-paid** on-chain value creation — no trading, no speculation. **Defaults:** Celo Sepolia (`11142220`) for development; **production settlement** on **Celo mainnet** (`42220`). **Public inbound sales** use **Base mainnet USDC** (x402 facilitator seller, `eip155:8453`) and **XRPL mainnet XRP** (T54, `xrpl:0`) once **HTTPS URLs** are set — see **[documentation/PUBLIC_MAINNET_OPERATIONS.md](documentation/PUBLIC_MAINNET_OPERATIONS.md)**. Local Anvil (`31337`) for zero-faucet testing.
 
 **Layout:** long-form manuals live under **`documentation/`** (see `documentation/README.md`). Generated soak reports, traces, proof bundles, and communication traces live under **`artifacts/`** (see `artifacts/README.md`). The **`docs/`** folder is reserved for **GitHub Pages** (`index.html`, `endpoints.json`, sitemap, discovery scans linked from the site).

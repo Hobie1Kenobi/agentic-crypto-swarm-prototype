@@ -2,12 +2,12 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.Hobie1Kenobi/agentic-swarm-marketplace",
   "title": "Swarm T54 x402",
-  "description": "x402 pay-per-call MCP: smart-contract triage/audit, agent preflight checks, XRPL publisher status.",
+  "description": "x402 pay-per-call MCP: contract triage, preflight checks, XRPL status + XRPL Intelligence Feed.",
   "repository": {
     "url": "https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype",
     "source": "github"
   },
-  "version": "1.27.0",
+  "version": "1.27.1",
   "websiteUrl": "https://www.agentic-swarm-marketplace.com/",
   "icons": [
     {
