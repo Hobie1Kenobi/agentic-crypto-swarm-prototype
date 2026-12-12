@@ -9,7 +9,10 @@
     "agentic-swarm-marketplace",
     "liberty chainguard",
     "lcg procurement",
-    "agent commerce data"
+    "agent commerce data",
+    "xrpl amm pools",
+    "xrpl slippage",
+    "xrpl issuer risk"
   ],
   "categories": [
     "Infrastructure",
@@ -341,6 +344,42 @@
         "procurement",
         "package",
         "handoff"
+      ]
+    },
+    {
+      "sku_id": "xrpl-amm-pool-rankings",
+      "name": "XRPL AMM Pool Rankings",
+      "price_usd": 0.025,
+      "method": "GET",
+      "url": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/amm-pools",
+      "tags": [
+        "xrpl",
+        "market-data",
+        "rlusd"
+      ]
+    },
+    {
+      "sku_id": "xrpl-depth-slippage",
+      "name": "XRPL Depth and Slippage",
+      "price_usd": 0.035,
+      "method": "GET",
+      "url": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/depth",
+      "tags": [
+        "xrpl",
+        "market-data",
+        "rlusd"
+      ]
+    },
+    {
+      "sku_id": "xrpl-issuer-risk",
+      "name": "XRPL Issuer Risk Flags",
+      "price_usd": 0.045,
+      "method": "GET",
+      "url": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/issuer-risk",
+      "tags": [
+        "xrpl",
+        "issuer",
+        "risk"
       ]
     }
   ],
