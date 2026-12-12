@@ -203,6 +203,27 @@ BASE_USDC_SKUS = [
         "description": "GET /x402/v1/contract-triage?contractAddress=0x… (required, alias: address). Missing/invalid address returns a free 400. Example: 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913.",
         "price_usd": "0.02",
     },
+    {
+        "id": "base_x402_xrpl_amm_pools",
+        "path": "/x402/v1/xrpl/amm-pools",
+        "label": "Base USDC — XRPL AMM pool rankings",
+        "description": "GET /x402/v1/xrpl/amm-pools (optional ?pair=XRP/RLUSD). Live XRPL mainnet AMM pools ranked by estimated TVL: reserves, pool price, fee, LP supply, auction slot, freeze state. Free preview: /xrpl/v1/preview.",
+        "price_usd": "0.025",
+    },
+    {
+        "id": "base_x402_xrpl_depth",
+        "path": "/x402/v1/xrpl/depth",
+        "label": "Base USDC — XRPL depth and slippage",
+        "description": "GET /x402/v1/xrpl/depth?pair=XRP/RLUSD|XRP/USD.BS|XRP/USD.GH (optional size_usd). Mid, spread, depth within 0.5/1/2%, CLOB vs AMM slippage in bps at $500/$5k/$25k. Bad pair returns a free 400.",
+        "price_usd": "0.035",
+    },
+    {
+        "id": "base_x402_xrpl_issuer_risk",
+        "path": "/x402/v1/xrpl/issuer-risk",
+        "label": "Base USDC — XRPL issuer risk flags",
+        "description": "GET /x402/v1/xrpl/issuer-risk?issuer=r…|RLUSD|USD.BS|USD.GH (required). Freeze, clawback, transfer fee, DefaultRipple, domain + xrp-ledger.toml check, blackhole and obligations with a LOW/MEDIUM/HIGH score. Invalid issuer returns a free 400.",
+        "price_usd": "0.045",
+    },
 ]
 
 

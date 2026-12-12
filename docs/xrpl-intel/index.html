@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XRPL Intelligence Feed — Agentic Swarm Marketplace</title>
+<meta name="description" content="Pay-per-call XRPL mainnet data for agents over x402 (Base USDC): AMM pool rankings, DEX depth and slippage, and issuer risk flags. Free preview, no account.">
+<link rel="canonical" href="https://www.agentic-swarm-marketplace.com/xrpl-intel/">
+<style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1b1f24}code,pre{background:#f3f4f6;border-radius:6px}code{padding:.1rem .3rem}pre{padding:.8rem;overflow:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e5e7eb;padding:.45rem;text-align:left;vertical-align:top}.muted{color:#5b6470;font-size:.92rem}</style>
+</head>
+<body>
+<p><a href="/">← Agentic Swarm Marketplace</a></p>
+<h1>XRPL Intelligence Feed</h1>
+<p>Computed, read-only XRPL mainnet market data for agents. Each call is paid per request over x402 in USDC on Base (<code>eip155:8453</code>). No account or API key. Bad input gets a free 400 and is never charged; if the public XRPL lookup fails you get a 503 and are not charged.</p>
+<h2>Skills</h2>
+<table>
+<tr><th>Skill</th><th>Endpoint</th><th>Price</th><th>Returns</th></tr>
+<tr><td>AMM pool rankings</td><td><code>GET /x402/v1/xrpl/amm-pools</code><br><span class="muted">optional <code>?pair=XRP/RLUSD</code></span></td><td>$0.025</td><td>Major XRP, RLUSD and USD AMM pools ranked by estimated TVL: reserves, pool price, trading fee, LP supply, auction slot, freeze state.</td></tr>
+<tr><td>Depth and slippage</td><td><code>GET /x402/v1/xrpl/depth</code><br><span class="muted"><code>?pair=XRP/RLUSD|XRP/USD.BS|XRP/USD.GH</code>, optional <code>size_usd</code></span></td><td>$0.035</td><td>Mid, spread, depth within 0.5/1/2%, and buy/sell slippage in bps at $500, $5k and $25k for the order book and the AMM separately, with the cheaper venue named.</td></tr>
+<tr><td>Issuer risk flags</td><td><code>GET /x402/v1/xrpl/issuer-risk</code><br><span class="muted"><code>?issuer=r…</code> or RLUSD, USD.BS, USD.GH</span></td><td>$0.045</td><td>Global freeze, clawback, freeze rights, transfer fee, DefaultRipple, domain and xrp-ledger.toml check, blackhole status and outstanding obligations, with a LOW / MEDIUM / HIGH heuristic score.</td></tr>
+</table>
+<h2>Free preview</h2>
+<p><code>GET https://api.agentic-swarm-marketplace.com/xrpl/v1/preview</code> returns the XRP/USD reference price, the top three pools by TVL and the paid skill list. No payment needed.</p>
+<h2>Try it</h2>
+<pre>curl -i "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/depth?pair=XRP/RLUSD"
+# → HTTP 402 with a PAYMENT-REQUIRED header (x402 v2, exact, USDC on Base)
+# Pay with any x402 client (Coinbase x402 SDK, AgentKit, MCP x402 tools) and retry.</pre>
+<p class="muted">Data comes from public XRPL JSON-RPC reads (xrplcluster.com, with fallbacks). TVL treats USD-pegged IOUs as $1 and prices XRP from the XRP/RLUSD pool, so it is an estimate. Information only, not investment advice. Payments made by ASM's own test wallet are labelled as house on the <a href="/proof/">settlement proof page</a> and are never counted as customers.</p>
+</body>
+</html>

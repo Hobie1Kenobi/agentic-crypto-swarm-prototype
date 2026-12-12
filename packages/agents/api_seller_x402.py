@@ -11,6 +11,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import logging
 import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -342,6 +343,21 @@ def create_app():
         "description": "Minted intake bundle replay (same artifacts/intake_resale UUID files as T54 rail)",
     }
 
+    # XRPL intelligence feed SKUs (marketplace/skus/xrpl_intel.py)
+    try:
+        from marketplace.skus.xrpl_intel import catalog_rows as _xrpl_catalog_rows
+
+        for _row in _xrpl_catalog_rows():
+            _px = _usd(_row["price_env"], "$" + _row["price_default"])
+            _xr = {
+                "accepts": {"scheme": "exact", "payTo": pay_to, "price": _px, "network": network},
+                "description": _row["description"],
+            }
+            routes[f"GET {_row['path']}"] = _xr
+            routes[f"HEAD {_row['path']}"] = _xr
+    except Exception as _exc:  # noqa: BLE001
+        logging.getLogger("api_seller_x402").warning("xrpl intel SKUs not loaded: %s", _exc)
+
     fac = HTTPFacilitatorClient(FacilitatorConfig(url=facilitator_url))
     server = x402ResourceServer(fac)
     register_exact_evm_server(server, networks=[network])
@@ -450,6 +466,10 @@ def create_app():
             "paid_routes": list(routes.keys()),
             "note": "Bazaar indexes after facilitator-settled payments (not direct wallet transfers).",
         }
+
+    from marketplace.skus.xrpl_intel import register_routes as _xrpl_register_routes
+
+    _xrpl_register_routes(app)
 
     @app.get("/x402/v1/preflight")
     async def paid_preflight(

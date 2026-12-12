@@ -105,6 +105,23 @@ def prepay_validate_x402(request) -> JSONResponse | None:
             return JSONResponse(status_code=400, content=err)
         return None
 
+    if path.startswith("/x402/v1/xrpl/"):
+        try:
+            from marketplace.skus.xrpl_intel import prepay_validate as _xrpl_prepay
+        except Exception as exc:
+            return JSONResponse(
+                status_code=503,
+                content={
+                    "error": "xrpl_intel_unavailable",
+                    "message": "XRPL intel engine is unavailable. This request was not charged.",
+                    "detail": str(exc)[:200],
+                },
+            )
+        err = _xrpl_prepay(path, q)
+        if err:
+            return JSONResponse(status_code=400, content=err)
+        return None
+
     if path == "/x402/v1/contract-triage":
         addr = evm_address_from_params(q)
         if not addr:

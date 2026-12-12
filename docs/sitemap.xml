@@ -4,6 +4,10 @@
 
   <!-- 1. HOMEPAGE - Highest priority -->
   <url>
+    <loc>https://www.agentic-swarm-marketplace.com/xrpl-intel/</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
     <loc>https://www.agentic-swarm-marketplace.com/</loc>
     <lastmod>2026-06-01</lastmod>
     <changefreq>weekly</changefreq>
