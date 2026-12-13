@@ -373,6 +373,116 @@ def _pay_fn():
     return get_pay_invoice_fn()
 
 
+XRPL_INTEL_PAID_PATHS = {
+    "xrpl_amm_pools": "/x402/v1/xrpl/amm-pools",
+    "xrpl_depth": "/x402/v1/xrpl/depth",
+    "xrpl_issuer_risk": "/x402/v1/xrpl/issuer-risk",
+}
+XRPL_INTEL_PREVIEW_PATH = "/xrpl/v1/preview"
+
+
+def _base_seller_origin() -> str:
+    origin = (os.getenv("MARKETPLACE_PUBLIC_BASE_URL") or os.getenv("X402_SELLER_PUBLIC_URL") or "").strip()
+    if not origin:
+        return ""
+    return origin.rstrip("/").split("/x402")[0]
+
+
+def _normalize_rail(rail: str | None) -> str:
+    value = (rail or "xrp").strip().lower()
+    if value in {"xrp", "t54", "xrpl"}:
+        return "xrp"
+    if value in {"usdc", "base", "base_usdc"}:
+        return "usdc"
+    return ""
+
+
+def _execute_paid_get(url: str, params: dict[str, str]) -> dict[str, Any]:
+    """GET a priced route through the x402 broker. Never calls the SKU engine in-process."""
+    try:
+        from x402_broker_client.client import execute_x402_request
+    except ImportError:
+        return {
+            "error": "x402_broker_client_unavailable",
+            "message": "The x402 broker client is not installed. Tool listing does not need it.",
+            "url": url,
+        }
+    status, body, err = execute_x402_request(
+        url,
+        payload=None,
+        method="GET",
+        params=params or None,
+        timeout=float((os.getenv("X402_MCP_TIMEOUT_SEC") or "120").strip() or "120"),
+        pay_invoice=_pay_fn(),
+    )
+    return {"status": status, "body": body, "error": err, "url": url}
+
+
+def call_xrpl_intel_http(path: str, params: dict[str, Any] | None, rail: str | None) -> dict[str, Any]:
+    """Paid XRPL intel call. path must be one of the three gated HTTP routes."""
+    if path not in XRPL_INTEL_PAID_PATHS.values():
+        return {"error": "unknown_xrpl_intel_path", "path": path}
+    chosen = _normalize_rail(rail)
+    if not chosen:
+        return {"error": "unknown_rail", "rail": rail, "allowed": ["xrp", "usdc"]}
+    clean = {str(k): str(v) for k, v in (params or {}).items() if v not in (None, "")}
+    if chosen == "usdc":
+        origin = _base_seller_origin()
+        if not origin:
+            return {
+                "error": "base_seller_unconfigured",
+                "message": "Set MARKETPLACE_PUBLIC_BASE_URL or X402_SELLER_PUBLIC_URL to the Base seller origin",
+            }
+        return _execute_paid_get(_join_url(origin, path), clean)
+    try:
+        from x402_broker_client.client import default_base_url
+    except ImportError:
+        return {
+            "error": "x402_broker_client_unavailable",
+            "message": "The x402 broker client is not installed. Tool listing does not need it.",
+        }
+    try:
+        base = default_base_url()
+    except Exception as exc:
+        return {"error": "t54_seller_unconfigured", "message": str(exc)[:300]}
+    return _execute_paid_get(_join_url(base, path), clean)
+
+
+def fetch_xrpl_intel_preview() -> dict[str, Any]:
+    """Unpaid GET of /xrpl/v1/preview. A 402 is returned as-is and is not settled."""
+    import urllib.error
+    import urllib.request
+
+    origin = _base_seller_origin()
+    if not origin:
+        return {
+            "error": "base_seller_unconfigured",
+            "message": "Set MARKETPLACE_PUBLIC_BASE_URL or X402_SELLER_PUBLIC_URL. The preview is not fetched from a default host.",
+        }
+    url = _join_url(origin, XRPL_INTEL_PREVIEW_PATH)
+    req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "asm-mcp/xrpl-intel-preview"})
+    try:
+        with urllib.request.urlopen(req, timeout=float((os.getenv("X402_MCP_TIMEOUT_SEC") or "30").strip() or "30")) as resp:
+            raw = resp.read().decode("utf-8", errors="replace")
+            status = getattr(resp, "status", 200)
+    except urllib.error.HTTPError as exc:
+        raw = exc.read().decode("utf-8", errors="replace")
+        status = exc.code
+    except Exception as exc:
+        return {"error": "preview_fetch_failed", "message": str(exc)[:300], "url": url, "paid": False}
+    try:
+        body = json.loads(raw) if raw else None
+    except json.JSONDecodeError:
+        body = {"raw": raw[:2000]}
+    out: dict[str, Any] = {"status": status, "body": body, "url": url, "paid": False}
+    if status == 402:
+        out["error"] = "payment_required"
+        out["message"] = "Preview returned HTTP 402. This tool does not settle it."
+    elif status != 200:
+        out["error"] = f"http_{status}"
+    return out
+
+
 def _build_registry(spec: dict[str, Any]) -> dict[str, dict[str, Any]]:
     reg: dict[str, dict[str, Any]] = {}
     for op in _operations_from_spec(spec):
@@ -529,6 +639,9 @@ def _build_fastmcp(**settings: Any):
             "Headline tool: preflight_check — screen a contract, seller/payTo, and optional "
             "resource URL on Base or XRPL before you pay. First 5 calls per caller per UTC day "
             "are free; after that pay $0.01 USDC at /x402/v1/preflight (the tool will not auto-pay). "
+            "XRPL Intelligence tools (xrpl_amm_pools, xrpl_depth, xrpl_issuer_risk) call the same paid "
+            "HTTP routes as the sellers: rail=xrp settles drops on T54, rail=usdc settles Base USDC. "
+            "They do not call the feed engine directly. xrpl_intel_preview is the free unpaid preview. "
             "Other tools call the Agentic Swarm T54 seller HTTP API. Paid routes return HTTP 402 until "
             "x402_broker_client pays the XRPL (or configured rail) invoice and retries. "
             "Use t54_list_operations before invoking T54 SKUs. Set T54_SELLER_PUBLIC_BASE_URL and broker env."
@@ -833,6 +946,94 @@ def _build_fastmcp(**settings: Any):
             "thresholds": thresholds or {},
         }
         return await _run_base_x402("POST", "/x402/v1/contract-monitor", json_body=body)
+
+    @mcp.tool(
+        name="xrpl_amm_pools",
+        title="XRPL AMM pool rankings (x402)",
+        description=tool_description("xrpl_amm_pools"),
+        annotations=_annotations_t54_network(),
+    )
+    async def xrpl_amm_pools(
+        pair: Annotated[
+            str | None,
+            Field(default=None, description="Optional pool pair filter, for example XRP/RLUSD."),
+        ] = None,
+        rail: Annotated[
+            str,
+            Field(description="Payment rail. xrp (default) settles T54 drops. usdc settles Base USDC."),
+        ] = "xrp",
+        context: Context | None = None,
+    ) -> str:
+        if context:
+            await context.info(f"xrpl_amm_pools rail={rail}")
+        params = {"pair": pair} if pair else {}
+        return json.dumps(call_xrpl_intel_http(XRPL_INTEL_PAID_PATHS["xrpl_amm_pools"], params, rail), indent=2, default=str)
+
+    @mcp.tool(
+        name="xrpl_depth",
+        title="XRPL depth and slippage (x402)",
+        description=tool_description("xrpl_depth"),
+        annotations=_annotations_t54_network(),
+    )
+    async def xrpl_depth(
+        pair: Annotated[
+            str | None,
+            Field(default=None, description="XRP/RLUSD (default), XRP/USD.BS, or XRP/USD.GH."),
+        ] = None,
+        size_usd: Annotated[
+            str | None,
+            Field(default=None, description="Optional extra trade size in USD for a slippage quote."),
+        ] = None,
+        rail: Annotated[
+            str,
+            Field(description="Payment rail. xrp (default) settles T54 drops. usdc settles Base USDC."),
+        ] = "xrp",
+        context: Context | None = None,
+    ) -> str:
+        if context:
+            await context.info(f"xrpl_depth rail={rail}")
+        params: dict[str, Any] = {}
+        if pair:
+            params["pair"] = pair
+        if size_usd not in (None, ""):
+            params["size_usd"] = size_usd
+        return json.dumps(call_xrpl_intel_http(XRPL_INTEL_PAID_PATHS["xrpl_depth"], params, rail), indent=2, default=str)
+
+    @mcp.tool(
+        name="xrpl_issuer_risk",
+        title="XRPL issuer risk flags (x402)",
+        description=tool_description("xrpl_issuer_risk"),
+        annotations=_annotations_t54_network(),
+    )
+    async def xrpl_issuer_risk(
+        issuer: Annotated[
+            str,
+            Field(description="XRPL classic address or RLUSD / USD.BS / USD.GH."),
+        ],
+        rail: Annotated[
+            str,
+            Field(description="Payment rail. xrp (default) settles T54 drops. usdc settles Base USDC."),
+        ] = "xrp",
+        context: Context | None = None,
+    ) -> str:
+        if context:
+            await context.info("xrpl_issuer_risk")
+        return json.dumps(
+            call_xrpl_intel_http(XRPL_INTEL_PAID_PATHS["xrpl_issuer_risk"], {"issuer": issuer}, rail),
+            indent=2,
+            default=str,
+        )
+
+    @mcp.tool(
+        name="xrpl_intel_preview",
+        title="XRPL intelligence preview (free)",
+        description=tool_description("xrpl_intel_preview"),
+        annotations=_annotations_t54_local(),
+    )
+    async def xrpl_intel_preview(context: Context | None = None) -> str:
+        if context:
+            await context.info("xrpl_intel_preview unpaid")
+        return json.dumps(fetch_xrpl_intel_preview(), indent=2, default=str)
 
     @mcp.tool(
         name="xrpl_publisher_status",

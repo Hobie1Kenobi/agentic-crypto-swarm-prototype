@@ -112,6 +112,16 @@ class AgentCommerceDataResponse(BaseModel):
 
 
 
+class XrplIntelResponse(BaseModel):
+    """402 output schema placeholder. Handlers return the engine dict unchanged."""
+
+    model_config = {"extra": "allow", "populate_by_name": True}
+
+    schema_id: str = Field(alias="schema")
+    timestamp: str
+    disclaimer: str = ""
+
+
 class PreflightCheckResponse(BaseModel):
     """asm.preflight.v1 body; extra fields (checks, quota, network) are allowed."""
 

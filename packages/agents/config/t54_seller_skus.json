@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "skus": [
     {
       "sku_id": "hello",
@@ -49,6 +49,27 @@
       "price_drops": 22000,
       "description": "Constitution-first airdrop/incentive screening: Farm Score 0\u2013100, risk flags, no on-chain execution (GET ?topic=&context=)",
       "handler": "airdrop_intelligence_report"
+    },
+    {
+      "sku_id": "xrpl-amm-pool-rankings",
+      "path": "/x402/v1/xrpl/amm-pools",
+      "price_drops": 10000,
+      "description": "XRPL mainnet AMM pool rankings (reserves, TVL, fee, auction slot). Optional ?pair=. Same read-only engine as the Base USDC SKU at $0.025; this rail settles 10000 drops (preflight rate, $2.50/XRP). Invalid pair is a free 400. Free preview stays unpaid at /xrpl/v1/preview on the Base seller.",
+      "handler": "xrpl_amm_pools"
+    },
+    {
+      "sku_id": "xrpl-depth-slippage",
+      "path": "/x402/v1/xrpl/depth",
+      "price_drops": 14000,
+      "description": "XRPL mainnet DEX depth and slippage quotes for XRP/RLUSD, XRP/USD.BS, or XRP/USD.GH. Same engine as the Base USDC SKU at $0.035; this rail settles 14000 drops. Unsupported pair is a free 400.",
+      "handler": "xrpl_depth"
+    },
+    {
+      "sku_id": "xrpl-issuer-risk",
+      "path": "/x402/v1/xrpl/issuer-risk",
+      "price_drops": 18000,
+      "description": "XRPL issuer risk flags (?issuer=r-address or RLUSD / USD.BS / USD.GH). Same engine as the Base USDC SKU at $0.045; this rail settles 18000 drops. Invalid issuer is a free 400.",
+      "handler": "xrpl_issuer_risk"
     }
   ]
 }

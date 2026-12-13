@@ -19,8 +19,42 @@ def _env(key: str, default: str = "") -> str:
     return (os.getenv(key, default) or "").strip()
 
 
+DEFAULT_T54_PUBLIC_BASE_URL = "https://api.agentic-swarm-marketplace.com/t54"
+
+_XRPL_INTEL_HANDLERS = {
+    "xrpl_amm_pools": "xrpl-amm-pool-rankings",
+    "xrpl_depth": "xrpl-depth-slippage",
+    "xrpl_issuer_risk": "xrpl-issuer-risk",
+}
+
+
+def t54_public_base_url() -> str:
+    """Public origin buyers use. Includes the /t54 prefix."""
+    return (_env("T54_SELLER_PUBLIC_BASE_URL") or DEFAULT_T54_PUBLIC_BASE_URL).rstrip("/")
+
+
+def t54_resource_url(path: str) -> str:
+    """402 resource URL for a SKU path, e.g. /hello -> https://api.../t54/hello.
+
+    x402_xrpl otherwise copies request.url. A proxy that strips /t54 before the
+    app, or one that forwards the prefix, must still advertise the public path.
+    """
+    return f"{t54_public_base_url()}/{path.lstrip('/')}"
+
+
+def _ensure_repo_on_path() -> None:
+    import sys
+    from pathlib import Path
+
+    root = str(Path(__file__).resolve().parents[2])
+    if root not in sys.path:
+        sys.path.insert(0, root)
+
+
 def create_t54_seller_app() -> Any:
     from fastapi import FastAPI, Query, Request
+
+    _ensure_repo_on_path()
 
     try:
         from x402_xrpl.server.fastapi import require_payment
@@ -47,6 +81,15 @@ def create_t54_seller_app() -> Any:
         PreflightCheckResponse,
         ResearchBriefResponse,
         StructuredQueryResponse,
+        XrplIntelResponse,
+    )
+    from marketplace.skus.xrpl_intel import (
+        XrplLookupError,
+        catalog_rows as xrpl_catalog_rows,
+        prepay_validate as xrpl_prepay_validate,
+        run_amm_pools,
+        run_depth,
+        run_issuer_risk,
     )
 
     pay_to = _env("T54_LOCAL_MERCHANT_PAY_TO") or _env("XRPL_RECEIVER_ADDRESS") or _env("T54_SELLER_PAY_TO")
@@ -69,6 +112,19 @@ def create_t54_seller_app() -> Any:
         "agent_commerce_data": AgentCommerceDataResponse,
         "airdrop_intelligence_report": AirdropIntelligenceReportResponse,
         "preflight_check": PreflightCheckResponse,
+        "xrpl_amm_pools": XrplIntelResponse,
+        "xrpl_depth": XrplIntelResponse,
+        "xrpl_issuer_risk": XrplIntelResponse,
+    }
+    xrpl_output_schema = {
+        row["id"]: row["output_schema"]
+        for row in xrpl_catalog_rows()
+        if row["id"] in set(_XRPL_INTEL_HANDLERS.values())
+    }
+    xrpl_fns = {
+        "xrpl_amm_pools": run_amm_pools,
+        "xrpl_depth": run_depth,
+        "xrpl_issuer_risk": run_issuer_risk,
     }
 
     app = FastAPI(title="T54 XRPL x402 Seller", version="1.1.0")
@@ -78,6 +134,7 @@ def create_t54_seller_app() -> Any:
         if hid not in model_for_handler:
             raise RuntimeError(f"Unknown handler {hid!r} for sku {sku.get('sku_id')}")
         model_cls = model_for_handler[hid]
+        output_schema = xrpl_output_schema.get(_XRPL_INTEL_HANDLERS.get(hid, ""), model_cls.model_json_schema())
         app.middleware("http")(
             require_payment(
                 path=sku["path"],
@@ -87,18 +144,24 @@ def create_t54_seller_app() -> Any:
                 network=network,
                 asset="XRP",
                 description=sku["description"],
-                output_schema=model_cls.model_json_schema(),
+                resource=t54_resource_url(sku["path"]),
+                output_schema=output_schema,
             )
         )
 
     from fastapi.responses import JSONResponse
 
     @app.middleware("http")
-    async def preflight_prepay_validate(request, call_next):
-        if request.url.path == "/x402/v1/preflight":
+    async def prepay_before_settlement(request, call_next):
+        path = request.url.path
+        if path == "/x402/v1/preflight":
             from marketplace.skus.preflight_check import parse_preflight_request
 
             _target, err = parse_preflight_request(request.query_params)
+            if err:
+                return JSONResponse(status_code=400, content=err)
+        if path.startswith("/x402/v1/xrpl/"):
+            err = xrpl_prepay_validate(path, request.query_params)
             if err:
                 return JSONResponse(status_code=400, content=err)
         return await call_next(request)
@@ -120,6 +183,18 @@ def create_t54_seller_app() -> Any:
         if request.scope.get("path") != target:
             request.scope["path"] = target
             request.scope["raw_path"] = target.encode("utf-8")
+        return await call_next(request)
+
+    @app.middleware("http")
+    async def accept_public_t54_prefix(request, call_next):
+        # scripts/reverse-proxy/Caddyfile forwards /t54/* without stripping.
+        # A proxy that strips the prefix still hits the inner route directly.
+        path = request.url.path
+        if path.startswith("/t54/"):
+            inner = path[len("/t54") :] or "/"
+            if inner in sku_paths or inner == "/health" or inner.startswith("/dhali/"):
+                request.scope["path"] = inner
+                request.scope["raw_path"] = inner.encode("utf-8")
         return await call_next(request)
 
     def _dump(model: Any) -> dict[str, Any]:
@@ -230,6 +305,32 @@ def create_t54_seller_app() -> Any:
         _route.__name__ = f"t54_route_{sku_id.replace('-', '_')}"
         return _route
 
+    def _mk_xrpl(fn: Any, sku_id: str) -> Any:
+        async def _route(request: Request) -> Any:
+            try:
+                raw = fn(dict(request.query_params))
+            except XrplLookupError as exc:
+                return JSONResponse(
+                    status_code=503,
+                    content={
+                        "error": "xrpl_lookup_failed",
+                        "detail": str(exc)[:200],
+                        "message": "Public XRPL lookup failed. Not charged.",
+                    },
+                )
+            except Exception as exc:
+                return _err_exc(exc)
+            if isinstance(raw, dict) and raw.get("error"):
+                return JSONResponse(status_code=400, content=raw)
+            if isinstance(raw, dict):
+                raw.setdefault("seller", "t54_xrpl")
+                raw.setdefault("rail", "xrpl_t54")
+                return raw
+            return _dump(raw)
+
+        _route.__name__ = f"t54_route_{sku_id.replace('-', '_')}"
+        return _route
+
     for sku in skus:
         hid = sku["handler"]
         p = sku["path"]
@@ -249,6 +350,8 @@ def create_t54_seller_app() -> Any:
             endpoint = _mk_airdrop(sid)
         elif hid == "preflight_check":
             endpoint = _mk_preflight(sid)
+        elif hid in xrpl_fns:
+            endpoint = _mk_xrpl(xrpl_fns[hid], sid)
         else:
             raise RuntimeError(f"Unhandled handler {hid}")
 

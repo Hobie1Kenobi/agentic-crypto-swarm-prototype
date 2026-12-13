@@ -38,7 +38,7 @@ def test_well_known_matches_public_registry(monkeypatch):
     manifest = build_mcp_manifest()
     card = build_mcp_server_card()
     names = public_tool_names()
-    assert manifest["version"] == MCP_IMPLEMENTATION_VERSION == "1.27.0"
+    assert manifest["version"] == MCP_IMPLEMENTATION_VERSION == "1.28.0"
     assert manifest["protocolVersion"] == MCP_PROTOCOL_VERSION == "2025-11-25"
     assert manifest["transport"] == "streamable-http"
     assert manifest["mcp_endpoint"].endswith("/mcp")
@@ -49,11 +49,15 @@ def test_well_known_matches_public_registry(monkeypatch):
     assert card["resources"] == []
     assert card["capabilities"]["tools"]["listChanged"] is False
     assert card["capabilities"]["resources"]["listChanged"] is False
-    assert card["serverInfo"]["version"] == "1.27.0"
+    assert card["serverInfo"]["version"] == "1.28.0"
     assert card["protocolVersion"] == "2025-11-25"
     assert "airdrop_intelligence" not in manifest["tools"]
     assert "preflight_check" in manifest["tools"]
     assert "xrpl_publisher_status" in manifest["tools"]
+    assert "xrpl_amm_pools" in manifest["tools"]
+    assert "xrpl_depth" in manifest["tools"]
+    assert "xrpl_issuer_risk" in manifest["tools"]
+    assert "xrpl_intel_preview" in manifest["tools"]
 
 
 def test_sse_settings_pass_transport_security_and_mcp_mount(monkeypatch):
