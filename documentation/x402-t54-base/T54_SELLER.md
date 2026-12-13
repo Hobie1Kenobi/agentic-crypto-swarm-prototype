@@ -10,25 +10,25 @@ pip install fastapi uvicorn x402-xrpl python-dotenv
 
 ## Multi-SKU (per-path pricing)
 
-Paths and **price in drops** are defined in **`packages/agents/config/t54_seller_skus.json`**. Override the file path with **`T54_SELLER_SKUS_JSON`** (absolute path or path relative to the repo root / `packages/agents`).
+USD list prices and fixed drop amounts are defined in **`packages/agents/config/t54_seller_skus.json`**. Override the file path with **`T54_SELLER_SKUS_JSON`** (absolute path or path relative to the repo root / `packages/agents`).
 
-Each SKU registers its own `require_payment` middleware (exact path match) and returns **JSON** validated against a Pydantic model (also exposed as `output_schema` on the 402 challenge).
+Each SKU registers its own payment middleware (exact path match) and returns **JSON** validated against a Pydantic model (also exposed as `output_schema` on the 402 challenge).
 
-Default SKUs (see `t54_seller_skus.json` — prices in **drops**, `version` bumps when the catalog changes):
+SKUs with **`price_usd`** do not store a drop amount. When a 402 is issued, drops are `ceil(price_usd / xrp_usd * 1_000_000)`, then raised to at least **1000** drops. `xrp_usd` is the XRP/RLUSD AMM mid (the same reference as `/xrpl/v1/preview`), cached for about **60 seconds**. If that fetch fails, the last good rate is reused. If there has never been a good rate, the quote uses a static floor of **$0.50 per XRP** and logs it. SKUs with only **`price_drops`** stay on that fixed amount.
 
-| Path | Drops (approx.) | Purpose |
-|------|-----------------|--------|
-| `GET /hello` | 1000 | Micropayment ping (x402 + facilitator) |
-| `GET /x402/v1/query?q=` | 2500 | Short constitution-safe LLM answer |
-| `GET /x402/v1/research-brief?topic=&context=` | 12000 | Multi-section research brief (optional URLs in `context`) |
-| `GET /x402/v1/constitution-audit?prompt_snippet=` | 8000 | Heuristic ethics / constitution-style review of a prompt excerpt |
-| `GET /x402/v1/agent-commerce-data?depth=` | 350000 | **Premium** — verifiable proof bundle + external commerce data (federation, discovery, providers, T54 attempts, invocations; `depth=standard` or `full`) |
-| `GET /x402/v1/airdrop-intelligence?topic=&context=` | 22000 | Constitution-first **airdrop / incentive screening** (Farm Score 0–100, risk flags; **no** on-chain execution) |
-| `GET /x402/v1/xrpl/amm-pools` | 10000 | XRPL AMM pool rankings. Same engine as Base USDC at $0.025 (10000 drops at the preflight rate, $2.50/XRP). Invalid `pair` is a free 400. |
-| `GET /x402/v1/xrpl/depth` | 14000 | XRPL depth and slippage. Same engine as Base USDC at $0.035. Unsupported `pair` is a free 400. |
-| `GET /x402/v1/xrpl/issuer-risk` | 18000 | XRPL issuer risk flags. Same engine as Base USDC at $0.045. Invalid `issuer` is a free 400. |
+| Path | List price | Purpose |
+|------|------------|---------|
+| `GET /hello` | $0.001 USD, drops quoted live | Micropayment ping (x402 + facilitator) |
+| `GET /x402/v1/query?q=` | 2500 drops (fixed) | Short constitution-safe LLM answer |
+| `GET /x402/v1/research-brief?topic=&context=` | 12000 drops (fixed) | Multi-section research brief (optional URLs in `context`) |
+| `GET /x402/v1/constitution-audit?prompt_snippet=` | 8000 drops (fixed) | Heuristic ethics / constitution-style review of a prompt excerpt |
+| `GET /x402/v1/agent-commerce-data?depth=` | 350000 drops (fixed) | **Premium** — verifiable proof bundle + external commerce data (federation, discovery, providers, T54 attempts, invocations; `depth=standard` or `full`) |
+| `GET /x402/v1/airdrop-intelligence?topic=&context=` | 22000 drops (fixed) | Constitution-first **airdrop / incentive screening** (Farm Score 0–100, risk flags; **no** on-chain execution) |
+| `GET /x402/v1/xrpl/amm-pools` | $0.025 USD, drops quoted live | XRPL AMM pool rankings. Invalid `pair` is a free 400. |
+| `GET /x402/v1/xrpl/depth` | $0.035 USD, drops quoted live | XRPL depth and slippage. Unsupported `pair` is a free 400. |
+| `GET /x402/v1/xrpl/issuer-risk` | $0.045 USD, drops quoted live | XRPL issuer risk flags. Invalid `issuer` is a free 400. |
 
-The free preview stays on the Base seller at `GET /xrpl/v1/preview` (no payment). These three routes do not sign and do not use a house wallet seed; they read public XRPL JSON-RPC.
+`GET /xrpl/v1/preview` (Base seller, no payment) lists those USD prices and the drop quote from the same rate. The intel routes do not sign and do not use a house wallet seed; they read public XRPL JSON-RPC. The 402 `accepts[0].extra` includes `priceUsd`, `xrpUsd`, and `xrpUsdSource` (`live`, `cache`, `last_good`, or `floor`).
 
 **Standalone scan (no seller):** `npm run airdrop:scout` or `python scripts/run-airdrop-scout.py` — appends JSON lines to `external_commerce_data/airdrop-scans.jsonl`; safe to cron separately from `t54:seller`.
 

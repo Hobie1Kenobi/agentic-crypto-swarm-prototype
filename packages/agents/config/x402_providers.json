@@ -393,8 +393,8 @@
     "metadata": {
       "t54_path": "/x402/v1/xrpl/amm-pools",
       "sku_id": "xrpl-amm-pool-rankings",
-      "price_drops": 10000,
-      "price_usd_equivalent": "0.025"
+      "price_usd": "0.025",
+      "drops": "quoted at request time from the live XRP/USD rate"
     }
   },
   {
@@ -413,8 +413,8 @@
     "metadata": {
       "t54_path": "/x402/v1/xrpl/depth",
       "sku_id": "xrpl-depth-slippage",
-      "price_drops": 14000,
-      "price_usd_equivalent": "0.035"
+      "price_usd": "0.035",
+      "drops": "quoted at request time from the live XRP/USD rate"
     }
   },
   {
@@ -433,8 +433,8 @@
     "metadata": {
       "t54_path": "/x402/v1/xrpl/issuer-risk",
       "sku_id": "xrpl-issuer-risk",
-      "price_drops": 18000,
-      "price_usd_equivalent": "0.045"
+      "price_usd": "0.045",
+      "drops": "quoted at request time from the live XRP/USD rate"
     }
   },
   {

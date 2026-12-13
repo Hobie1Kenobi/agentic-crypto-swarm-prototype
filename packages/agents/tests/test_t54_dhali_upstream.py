@@ -1,6 +1,8 @@
 """Dhali upstream bypass: valid header skips x402; otherwise the public 402 stands."""
 from __future__ import annotations
 
+from decimal import Decimal
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -16,6 +18,10 @@ def seller_app(monkeypatch):
     monkeypatch.setenv("XRPL_FACILITATOR_URL", "http://127.0.0.1:9")
     monkeypatch.delenv("DHALI_UPSTREAM_SECRET", raising=False)
     monkeypatch.delenv("DHALI_UPSTREAM_SECRET_HEADER", raising=False)
+    from t54_xrp_quote import reset_rate_cache
+
+    reset_rate_cache()
+    monkeypatch.setattr("t54_xrp_quote.fetch_live_xrp_usd", lambda: Decimal("2"))
     from t54_seller_app import create_t54_seller_app
 
     return create_t54_seller_app()
