@@ -1,7 +1,7 @@
 {
   "schema_note": "Canonical public URLs for agents and buyers. Regenerate: npm run docs:sync-endpoints (reads repo-root .env). Commit result for GitHub Pages. Stable HTTPS + mainnet alignment: documentation/PUBLIC_MAINNET_OPERATIONS.md",
   "portal_url": "https://www.agentic-swarm-marketplace.com/",
-  "updated_at": "2026-12-12T18:10:00Z",
+  "updated_at": "2026-12-13T16:30:00Z",
   "endpoints": [
     {
       "id": "settlement_proof",
@@ -53,6 +53,39 @@
       "health_url": "https://api.agentic-swarm-marketplace.com/t54/health",
       "method": "GET",
       "price": "4000 drops",
+      "asset": "XRP"
+    },
+    {
+      "id": "t54_xrpl_amm_pools",
+      "label": "T54 XRPL — AMM pool rankings",
+      "description": "GET /t54/x402/v1/xrpl/amm-pools (optional ?pair=). Same read-only feed as the Base USDC SKU at $0.025. Settles 10000 drops. Invalid pair is a free 400. Free preview stays at /xrpl/v1/preview.",
+      "url": "https://api.agentic-swarm-marketplace.com/t54/x402/v1/xrpl/amm-pools",
+      "network": "xrpl:0",
+      "health_url": "https://api.agentic-swarm-marketplace.com/t54/health",
+      "method": "GET",
+      "price": "10000 drops",
+      "asset": "XRP"
+    },
+    {
+      "id": "t54_xrpl_depth",
+      "label": "T54 XRPL — DEX depth and slippage",
+      "description": "GET /t54/x402/v1/xrpl/depth?pair=XRP/RLUSD|XRP/USD.BS|XRP/USD.GH. Same feed as the Base USDC SKU at $0.035. Settles 14000 drops. Unsupported pair is a free 400.",
+      "url": "https://api.agentic-swarm-marketplace.com/t54/x402/v1/xrpl/depth",
+      "network": "xrpl:0",
+      "health_url": "https://api.agentic-swarm-marketplace.com/t54/health",
+      "method": "GET",
+      "price": "14000 drops",
+      "asset": "XRP"
+    },
+    {
+      "id": "t54_xrpl_issuer_risk",
+      "label": "T54 XRPL — issuer risk flags",
+      "description": "GET /t54/x402/v1/xrpl/issuer-risk?issuer=r…|RLUSD|USD.BS|USD.GH. Same feed as the Base USDC SKU at $0.045. Settles 18000 drops. Invalid issuer is a free 400.",
+      "url": "https://api.agentic-swarm-marketplace.com/t54/x402/v1/xrpl/issuer-risk",
+      "network": "xrpl:0",
+      "health_url": "https://api.agentic-swarm-marketplace.com/t54/health",
+      "method": "GET",
+      "price": "18000 drops",
       "asset": "XRP"
     },
     {

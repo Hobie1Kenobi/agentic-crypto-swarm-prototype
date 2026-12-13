@@ -24,6 +24,11 @@ Default SKUs (see `t54_seller_skus.json` — prices in **drops**, `version` bump
 | `GET /x402/v1/constitution-audit?prompt_snippet=` | 8000 | Heuristic ethics / constitution-style review of a prompt excerpt |
 | `GET /x402/v1/agent-commerce-data?depth=` | 350000 | **Premium** — verifiable proof bundle + external commerce data (federation, discovery, providers, T54 attempts, invocations; `depth=standard` or `full`) |
 | `GET /x402/v1/airdrop-intelligence?topic=&context=` | 22000 | Constitution-first **airdrop / incentive screening** (Farm Score 0–100, risk flags; **no** on-chain execution) |
+| `GET /x402/v1/xrpl/amm-pools` | 10000 | XRPL AMM pool rankings. Same engine as Base USDC at $0.025 (10000 drops at the preflight rate, $2.50/XRP). Invalid `pair` is a free 400. |
+| `GET /x402/v1/xrpl/depth` | 14000 | XRPL depth and slippage. Same engine as Base USDC at $0.035. Unsupported `pair` is a free 400. |
+| `GET /x402/v1/xrpl/issuer-risk` | 18000 | XRPL issuer risk flags. Same engine as Base USDC at $0.045. Invalid `issuer` is a free 400. |
+
+The free preview stays on the Base seller at `GET /xrpl/v1/preview` (no payment). These three routes do not sign and do not use a house wallet seed; they read public XRPL JSON-RPC.
 
 **Standalone scan (no seller):** `npm run airdrop:scout` or `python scripts/run-airdrop-scout.py` — appends JSON lines to `external_commerce_data/airdrop-scans.jsonl`; safe to cron separately from `t54:seller`.
 

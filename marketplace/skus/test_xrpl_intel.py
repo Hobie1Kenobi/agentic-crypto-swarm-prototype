@@ -69,3 +69,27 @@ def test_catalog_prices_unique_and_paths():
     rows = x.catalog_rows()
     assert [r["path"] for r in rows] == ["/x402/v1/xrpl/amm-pools", "/x402/v1/xrpl/depth", "/x402/v1/xrpl/issuer-risk"]
     assert [r["price_default"] for r in rows] == ["0.025", "0.035", "0.045"]
+
+
+def test_t54_drops_match_usdc_prices():
+    assert x.t54_drop_prices() == {
+        "xrpl-amm-pool-rankings": 10000,
+        "xrpl-depth-slippage": 14000,
+        "xrpl-issuer-risk": 18000,
+    }
+    assert x.usd_to_drops("0.01") == 4000
+
+
+def test_preview_is_free_and_lists_usdc_prices():
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+
+    app = FastAPI()
+    x.register_routes(app)
+    client = TestClient(app)
+    preview = client.get("/xrpl/v1/preview")
+    assert preview.status_code == 200
+    body = preview.json()
+    assert body["free"] is True
+    assert [s["price_usd"] for s in body["paid_skus"]] == [0.025, 0.035, 0.045]
+    assert "payment" not in {k.lower() for k in preview.headers}

@@ -425,6 +425,9 @@ def run_preview(params: Any = None) -> dict[str, Any]:
 # ---------------- catalog + wiring ----------------
 SKU_IDS = ("xrpl-amm-pool-rankings", "xrpl-depth-slippage", "xrpl-issuer-risk")
 
+# Dual-rail with agent-preflight-check: $0.01 USDC == 4000 drops ($2.50 per XRP).
+DROPS_PER_USD = 400_000
+
 
 def catalog_rows() -> list[dict[str, Any]]:
     """Metadata for config.base_x402_skus.MarketplaceSku (minus network/asset/receiver)."""
@@ -484,6 +487,20 @@ def catalog_rows() -> list[dict[str, Any]]:
             "example_response": {"schema": "asm.xrpl.issuer-risk.v1", "verdict": "LOW", "riskScore": 18},
         },
     ]
+
+
+def usd_to_drops(price_usd: str) -> int:
+    """XRP drops equivalent to a USD price at the preflight dual-rail rate."""
+    from decimal import Decimal, ROUND_HALF_UP
+
+    drops = (Decimal(price_usd) * Decimal(DROPS_PER_USD)).quantize(Decimal("1"), rounding=ROUND_HALF_UP)
+    if drops <= 0:
+        raise ValueError(f"non-positive drop price for {price_usd}")
+    return int(drops)
+
+
+def t54_drop_prices() -> dict[str, int]:
+    return {row["id"]: usd_to_drops(row["price_default"]) for row in catalog_rows()}
 
 
 def prepay_validate(path: str, query: Any) -> dict[str, Any] | None:

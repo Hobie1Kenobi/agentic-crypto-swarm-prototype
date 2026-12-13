@@ -378,6 +378,66 @@
     }
   },
   {
+    "provider_id": "t54-xrpl-amm-pools",
+    "provider_name": "T54 XRPL — AMM pool rankings (same engine as Base; XRP pricing)",
+    "source_type": "config",
+    "discovery_source": "t54",
+    "protocol_type": "x402",
+    "network": "xrpl:0",
+    "facilitator_url": "https://xrpl-facilitator-mainnet.t54.ai",
+    "resource_url": "",
+    "supported_assets": ["XRP"],
+    "pricing_model": "per_request",
+    "categories": ["t54", "xrpl", "amm", "market-data"],
+    "payment_flow": "t54_xrpl",
+    "metadata": {
+      "t54_path": "/x402/v1/xrpl/amm-pools",
+      "sku_id": "xrpl-amm-pool-rankings",
+      "price_drops": 10000,
+      "price_usd_equivalent": "0.025"
+    }
+  },
+  {
+    "provider_id": "t54-xrpl-depth",
+    "provider_name": "T54 XRPL — DEX depth and slippage (same engine as Base; XRP pricing)",
+    "source_type": "config",
+    "discovery_source": "t54",
+    "protocol_type": "x402",
+    "network": "xrpl:0",
+    "facilitator_url": "https://xrpl-facilitator-mainnet.t54.ai",
+    "resource_url": "",
+    "supported_assets": ["XRP"],
+    "pricing_model": "per_request",
+    "categories": ["t54", "xrpl", "dex", "market-data"],
+    "payment_flow": "t54_xrpl",
+    "metadata": {
+      "t54_path": "/x402/v1/xrpl/depth",
+      "sku_id": "xrpl-depth-slippage",
+      "price_drops": 14000,
+      "price_usd_equivalent": "0.035"
+    }
+  },
+  {
+    "provider_id": "t54-xrpl-issuer-risk",
+    "provider_name": "T54 XRPL — issuer risk flags (same engine as Base; XRP pricing)",
+    "source_type": "config",
+    "discovery_source": "t54",
+    "protocol_type": "x402",
+    "network": "xrpl:0",
+    "facilitator_url": "https://xrpl-facilitator-mainnet.t54.ai",
+    "resource_url": "",
+    "supported_assets": ["XRP"],
+    "pricing_model": "per_request",
+    "categories": ["t54", "xrpl", "issuer", "risk"],
+    "payment_flow": "t54_xrpl",
+    "metadata": {
+      "t54_path": "/x402/v1/xrpl/issuer-risk",
+      "sku_id": "xrpl-issuer-risk",
+      "price_drops": 18000,
+      "price_usd_equivalent": "0.045"
+    }
+  },
+  {
     "provider_id": "x402-test-echo",
     "provider_name": "x402 Test Echo (402payment-test; uses WWW-Authenticate v1 format)",
     "source_type": "config",

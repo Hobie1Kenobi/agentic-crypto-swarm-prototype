@@ -8,7 +8,7 @@ these same names and descriptions.
 from __future__ import annotations
 
 MCP_SERVER_NAME = "Swarm T54 x402"
-MCP_IMPLEMENTATION_VERSION = "1.27.0"
+MCP_IMPLEMENTATION_VERSION = "1.28.0"
 MCP_PROTOCOL_VERSION = "2025-11-25"
 MCP_CARD_SERVER_NAME = "agentic-swarm-marketplace"
 MCP_CARD_TITLE = "Agentic Swarm Marketplace"
@@ -16,9 +16,9 @@ MCP_CARD_DESCRIPTION = (
     "MCP tools for pre-payment counterparty checks (preflight_check), EVM contract triage, "
     "audit and monitoring, XRPL publisher status, and x402/T54 seller operations. "
     "Primary transport: Streamable HTTP at /mcp; SSE at /mcp/sse. "
-    "Paid REST SKUs: /.well-known/x402.json. New: XRPL Intelligence Feed (AMM pool rankings, DEX depth and "
-    "slippage, issuer risk) over x402 on Base USDC; free preview at /xrpl/v1/preview, docs at "
-    "https://www.agentic-swarm-marketplace.com/xrpl-intel/."
+    "Paid REST SKUs: /.well-known/x402.json. XRPL Intelligence Feed (AMM pool rankings, DEX depth and "
+    "slippage, issuer risk) is pay-per-call on Base USDC and, at the same USD prices, in XRP on T54. "
+    "Free preview at /xrpl/v1/preview. Docs: https://www.agentic-swarm-marketplace.com/xrpl-intel/."
 )
 
 PUBLIC_TOOLS: list[dict[str, str]] = [
@@ -74,6 +74,48 @@ PUBLIC_TOOLS: list[dict[str, str]] = [
             "Execute any T54 seller operation by operationId with an optional query map. "
             "Prefer per-operation t54_* tools when available for clearer arguments. "
             "On HTTP 402, x402_broker_client pays then retries."
+        ),
+    },
+    {
+        "name": "xrpl_amm_pools",
+        "description": (
+            "XRPL AMM pool rankings: reserves, estimated TVL, fee, LP auction slot, freeze state. "
+            "Optional pair (XRP/RLUSD and the tracked USD pools). "
+            "Calls the paid HTTP endpoint on the selected rail and does not read the engine directly. "
+            "rail=xrp (default) is T54 at /x402/v1/xrpl/amm-pools for 10000 drops "
+            "(same $0.025 as Base, at the preflight rate of $2.50/XRP). "
+            "rail=usdc is Base USDC at $0.025. Unpaid calls come back as HTTP 402. "
+            "Invalid pair is a free 400 from the seller. Free snapshot: xrpl_intel_preview."
+        ),
+    },
+    {
+        "name": "xrpl_depth",
+        "description": (
+            "XRPL DEX depth and slippage quotes for XRP/RLUSD, XRP/USD.BS, or XRP/USD.GH: "
+            "mid, spread, depth within 0.5/1/2%, and CLOB vs AMM slippage. Optional size_usd. "
+            "Calls the paid HTTP endpoint and does not read the engine directly. "
+            "rail=xrp (default) is T54 at /x402/v1/xrpl/depth for 14000 drops "
+            "(same $0.035 as Base). rail=usdc is Base USDC at $0.035. "
+            "Unpaid calls come back as HTTP 402. Unsupported pair is a free 400."
+        ),
+    },
+    {
+        "name": "xrpl_intel_preview",
+        "description": (
+            "Free XRPL Intelligence Feed preview: top AMM pools by estimated TVL and the paid SKU "
+            "list with USD prices. GET /xrpl/v1/preview with no payment header. "
+            "Does not call the paid AMM, depth, or issuer-risk endpoints and does not settle a 402."
+        ),
+    },
+    {
+        "name": "xrpl_issuer_risk",
+        "description": (
+            "XRPL issuer risk flags for a classic r-address or RLUSD / USD.BS / USD.GH: "
+            "freeze, clawback, transfer fee, domain, blackhole, obligations, and a LOW/MEDIUM/HIGH score. "
+            "Calls the paid HTTP endpoint and does not read the engine directly. "
+            "rail=xrp (default) is T54 at /x402/v1/xrpl/issuer-risk for 18000 drops "
+            "(same $0.045 as Base). rail=usdc is Base USDC at $0.045. "
+            "Unpaid calls come back as HTTP 402. Invalid issuer is a free 400."
         ),
     },
     {
