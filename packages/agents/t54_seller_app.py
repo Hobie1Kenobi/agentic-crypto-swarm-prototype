@@ -42,6 +42,71 @@ def t54_resource_url(path: str) -> str:
     return f"{t54_public_base_url()}/{path.lstrip('/')}"
 
 
+def _dynamic_xrp_payment(sku: dict[str, Any], *, pay_to: str, facilitator_url: str, network: str, output_schema: Any) -> Any:
+    """402 whose drop amount is computed when the challenge is issued.
+
+    x402_xrpl freezes the amount onto the middleware options. Those options are
+    read again on each unpaid request, so replacing amount just before the
+    inner middleware runs is the quote.
+    """
+    from x402_xrpl.server.fastapi import RequireX402Options, require_x402
+
+    from t54_xrp_quote import quote_drops
+
+    options = RequireX402Options(
+        pay_to=pay_to,
+        amount=str(1000),
+        scheme="exact",
+        network=network,  # type: ignore[arg-type]
+        asset="XRP",
+        facilitator_url=facilitator_url,
+        resource=t54_resource_url(sku["path"]),
+        description=sku["description"],
+        output_schema=dict(output_schema) if output_schema is not None else None,
+        path=sku["path"],
+    )
+    inner = require_x402(options)
+
+    async def middleware(request: Any, call_next: Any) -> Any:
+        if request.url.path == sku["path"]:
+            drops, rate, source = quote_drops(sku["price_usd"])
+            object.__setattr__(options, "amount", str(drops))
+            object.__setattr__(
+                options,
+                "extra",
+                {
+                    "priceUsd": sku["price_usd"],
+                    "xrpUsd": format(rate, "f"),
+                    "xrpUsdSource": source,
+                    "drops": "dynamic",
+                },
+            )
+        return await inner(request, call_next)
+
+    return middleware
+
+
+def _health_sku(sku: dict[str, Any]) -> dict[str, Any]:
+    row: dict[str, Any] = {
+        "sku_id": sku["sku_id"],
+        "path": sku["path"],
+        "description": sku["description"],
+    }
+    if sku.get("price_usd"):
+        from t54_xrp_quote import quote_drops
+
+        drops, rate, source = quote_drops(sku["price_usd"])
+        row["price_usd"] = sku["price_usd"]
+        row["price_drops"] = drops
+        row["xrp_usd_ref"] = format(rate, "f")
+        row["xrp_usd_ref_source"] = source
+        row["drops"] = "dynamic"
+    else:
+        row["price_drops"] = sku["price_drops"]
+        row["drops"] = "fixed"
+    return row
+
+
 def _ensure_repo_on_path() -> None:
     import sys
     from pathlib import Path
@@ -135,19 +200,30 @@ def create_t54_seller_app() -> Any:
             raise RuntimeError(f"Unknown handler {hid!r} for sku {sku.get('sku_id')}")
         model_cls = model_for_handler[hid]
         output_schema = xrpl_output_schema.get(_XRPL_INTEL_HANDLERS.get(hid, ""), model_cls.model_json_schema())
-        app.middleware("http")(
-            require_payment(
-                path=sku["path"],
-                price=str(sku["price_drops"]),
-                pay_to_address=pay_to,
-                facilitator_url=fac,
-                network=network,
-                asset="XRP",
-                description=sku["description"],
-                resource=t54_resource_url(sku["path"]),
-                output_schema=output_schema,
+        if sku.get("price_usd"):
+            app.middleware("http")(
+                _dynamic_xrp_payment(
+                    sku,
+                    pay_to=pay_to,
+                    facilitator_url=fac,
+                    network=network,
+                    output_schema=output_schema,
+                )
             )
-        )
+        else:
+            app.middleware("http")(
+                require_payment(
+                    path=sku["path"],
+                    price=str(sku["price_drops"]),
+                    pay_to_address=pay_to,
+                    facilitator_url=fac,
+                    network=network,
+                    asset="XRP",
+                    description=sku["description"],
+                    resource=t54_resource_url(sku["path"]),
+                    output_schema=output_schema,
+                )
+            )
 
     from fastapi.responses import JSONResponse
 
@@ -372,15 +448,7 @@ def create_t54_seller_app() -> Any:
             "pay_to": pay_to[:9] + "...",
             "network": network,
             "facilitator": fac,
-            "skus": [
-                {
-                    "sku_id": s["sku_id"],
-                    "path": s["path"],
-                    "price_drops": s["price_drops"],
-                    "description": s["description"],
-                }
-                for s in skus
-            ],
+            "skus": [_health_sku(s) for s in skus],
         }
 
     return app

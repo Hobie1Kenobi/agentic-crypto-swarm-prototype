@@ -71,25 +71,31 @@ def test_catalog_prices_unique_and_paths():
     assert [r["price_default"] for r in rows] == ["0.025", "0.035", "0.045"]
 
 
-def test_t54_drops_match_usdc_prices():
-    assert x.t54_drop_prices() == {
-        "xrpl-amm-pool-rankings": 10000,
-        "xrpl-depth-slippage": 14000,
-        "xrpl-issuer-risk": 18000,
-    }
-    assert x.usd_to_drops("0.01") == 4000
+def test_preview_is_free_and_quotes_drops_from_the_amm_mid():
+    import sys
+    from pathlib import Path
 
-
-def test_preview_is_free_and_lists_usdc_prices():
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
 
+    agents = Path(__file__).resolve().parents[2] / "packages" / "agents"
+    if str(agents) not in sys.path:
+        sys.path.insert(0, str(agents))
+    from t54_xrp_quote import drops_for_usd, reset_rate_cache
+
+    reset_rate_cache()
     app = FastAPI()
     x.register_routes(app)
-    client = TestClient(app)
-    preview = client.get("/xrpl/v1/preview")
+    preview = TestClient(app).get("/xrpl/v1/preview")
     assert preview.status_code == 200
     body = preview.json()
     assert body["free"] is True
+    assert body["xrp_usd_ref"] == 0.8
+    assert body["xrp_usd_ref_source"] == "live"
     assert [s["price_usd"] for s in body["paid_skus"]] == [0.025, 0.035, 0.045]
+    assert [s["price_drops"] for s in body["paid_skus"]] == [
+        drops_for_usd("0.025", "0.8"),
+        drops_for_usd("0.035", "0.8"),
+        drops_for_usd("0.045", "0.8"),
+    ]
     assert "payment" not in {k.lower() for k in preview.headers}

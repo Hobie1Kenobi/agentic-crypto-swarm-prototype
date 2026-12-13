@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import os
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -48,17 +49,46 @@ def load_t54_seller_skus() -> list[dict[str, Any]]:
         path = str(row.get("path", "")).strip()
         handler = str(row.get("handler", "")).strip()
         desc = str(row.get("description", sid)).strip()
-        try:
-            price = int(row.get("price_drops", 0))
-        except (TypeError, ValueError):
-            price = 0
-        if not sid or not path.startswith("/") or not handler or price <= 0:
+        price_usd = _price_usd(row.get("price_usd"))
+        price_drops = _price_drops(row.get("price_drops"))
+        if not sid or not path.startswith("/") or not handler:
             raise ValueError(f"invalid SKU row: {row!r}")
-        out.append({
+        if price_usd is None and price_drops is None:
+            raise ValueError(f"SKU {sid} needs price_usd or price_drops")
+        item = {
             "sku_id": sid,
             "path": path,
-            "price_drops": price,
             "description": desc,
             "handler": handler,
-        })
+        }
+        if price_usd is not None:
+            item["price_usd"] = price_usd
+            item["drops_dynamic"] = True
+        if price_drops is not None:
+            item["price_drops"] = price_drops
+        out.append(item)
     return out
+
+
+def _price_usd(raw: Any) -> str | None:
+    if raw is None or str(raw).strip() == "":
+        return None
+    try:
+        usd = Decimal(str(raw).strip())
+    except Exception as exc:
+        raise ValueError(f"invalid price_usd {raw!r}") from exc
+    if usd <= 0:
+        raise ValueError(f"invalid price_usd {raw!r}")
+    return format(usd, "f")
+
+
+def _price_drops(raw: Any) -> int | None:
+    if raw is None or str(raw).strip() == "":
+        return None
+    try:
+        drops = int(raw)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"invalid price_drops {raw!r}") from exc
+    if drops <= 0:
+        raise ValueError(f"invalid price_drops {raw!r}")
+    return drops

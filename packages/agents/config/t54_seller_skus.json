@@ -1,11 +1,12 @@
 {
-  "version": 6,
+  "version": 7,
+  "drops_note": "SKUs with price_usd are the list price. The seller quotes price_drops at request time from the live XRP/USD reference (XRP/RLUSD AMM mid, same as the intel preview), caches that rate for about 60 seconds, rounds up to whole drops, and enforces a minimum of 1000 drops. If the live fetch fails it reuses the last good rate. If there has never been a good rate it uses a static floor of $0.50 per XRP and logs that. SKUs with only price_drops keep that fixed drop amount.",
   "skus": [
     {
       "sku_id": "hello",
       "path": "/hello",
-      "price_drops": 1000,
-      "description": "XRPL mainnet micropayment ping \u2014 confirms HTTP 402 + T54 facilitator path",
+      "price_usd": "0.001",
+      "description": "XRPL mainnet micropayment ping \u2014 confirms HTTP 402 + T54 facilitator path. List price $0.001 USD. XRP drops are quoted from the live XRP/USD rate.",
       "handler": "hello"
     },
     {
@@ -53,22 +54,22 @@
     {
       "sku_id": "xrpl-amm-pool-rankings",
       "path": "/x402/v1/xrpl/amm-pools",
-      "price_drops": 10000,
-      "description": "XRPL mainnet AMM pool rankings (reserves, TVL, fee, auction slot). Optional ?pair=. Same read-only engine as the Base USDC SKU at $0.025; this rail settles 10000 drops (preflight rate, $2.50/XRP). Invalid pair is a free 400. Free preview stays unpaid at /xrpl/v1/preview on the Base seller.",
+      "price_usd": "0.025",
+      "description": "XRPL mainnet AMM pool rankings (reserves, TVL, fee, auction slot). Optional ?pair=. Same read-only engine as the Base USDC SKU. List price $0.025 USD. XRP drops are quoted from the live XRP/USD rate. Invalid pair is a free 400. Free preview stays unpaid at /xrpl/v1/preview.",
       "handler": "xrpl_amm_pools"
     },
     {
       "sku_id": "xrpl-depth-slippage",
       "path": "/x402/v1/xrpl/depth",
-      "price_drops": 14000,
-      "description": "XRPL mainnet DEX depth and slippage quotes for XRP/RLUSD, XRP/USD.BS, or XRP/USD.GH. Same engine as the Base USDC SKU at $0.035; this rail settles 14000 drops. Unsupported pair is a free 400.",
+      "price_usd": "0.035",
+      "description": "XRPL mainnet DEX depth and slippage quotes for XRP/RLUSD, XRP/USD.BS, or XRP/USD.GH. Same engine as the Base USDC SKU. List price $0.035 USD. XRP drops are quoted from the live XRP/USD rate. Unsupported pair is a free 400.",
       "handler": "xrpl_depth"
     },
     {
       "sku_id": "xrpl-issuer-risk",
       "path": "/x402/v1/xrpl/issuer-risk",
-      "price_drops": 18000,
-      "description": "XRPL issuer risk flags (?issuer=r-address or RLUSD / USD.BS / USD.GH). Same engine as the Base USDC SKU at $0.045; this rail settles 18000 drops. Invalid issuer is a free 400.",
+      "price_usd": "0.045",
+      "description": "XRPL issuer risk flags (?issuer=r-address or RLUSD / USD.BS / USD.GH). Same engine as the Base USDC SKU. List price $0.045 USD. XRP drops are quoted from the live XRP/USD rate. Invalid issuer is a free 400.",
       "handler": "xrpl_issuer_risk"
     }
   ]
