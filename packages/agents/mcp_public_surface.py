@@ -85,7 +85,8 @@ PUBLIC_TOOLS: list[dict[str, str]] = [
             "Calls the paid HTTP endpoint on the selected rail and does not read the engine directly. "
             "List price $0.025 USD. rail=usdc settles that on Base. rail=xrp (default) settles T54 drops "
             "quoted from the live XRP/USD rate when the 402 is issued (cached about 60 seconds, rounded up). "
-            "Unpaid calls come back as HTTP 402. Invalid pair is a free 400. Free snapshot: xrpl_intel_preview."
+            "Unpaid calls return that HTTP 402 challenge (accepts, amount, payTo, network). "
+            "This server does not sign or settle it. Invalid pair is a free 400. Free snapshot: xrpl_intel_preview."
         ),
     },
     {
@@ -96,7 +97,8 @@ PUBLIC_TOOLS: list[dict[str, str]] = [
             "Calls the paid HTTP endpoint and does not read the engine directly. "
             "List price $0.035 USD. rail=usdc settles that on Base. rail=xrp (default) settles T54 drops "
             "quoted from the live XRP/USD rate when the 402 is issued (cached about 60 seconds, rounded up). "
-            "Unpaid calls come back as HTTP 402. Unsupported pair is a free 400."
+            "Unpaid calls return that HTTP 402 challenge (accepts, amount, payTo, network). "
+            "This server does not sign or settle it. Unsupported pair is a free 400."
         ),
     },
     {
@@ -115,7 +117,8 @@ PUBLIC_TOOLS: list[dict[str, str]] = [
             "Calls the paid HTTP endpoint and does not read the engine directly. "
             "List price $0.045 USD. rail=usdc settles that on Base. rail=xrp (default) settles T54 drops "
             "quoted from the live XRP/USD rate when the 402 is issued (cached about 60 seconds, rounded up). "
-            "Unpaid calls come back as HTTP 402. Invalid issuer is a free 400."
+            "Unpaid calls return that HTTP 402 challenge (accepts, amount, payTo, network). "
+            "This server does not sign or settle it. Invalid issuer is a free 400."
         ),
     },
     {
