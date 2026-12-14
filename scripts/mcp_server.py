@@ -397,29 +397,113 @@ def _normalize_rail(rail: str | None) -> str:
     return ""
 
 
-def _execute_paid_get(url: str, params: dict[str, str]) -> dict[str, Any]:
-    """GET a priced route through the x402 broker. Never calls the SKU engine in-process."""
+def _challenge_terms(challenge: dict[str, Any]) -> dict[str, Any] | None:
+    accepts = challenge.get("accepts")
+    if not isinstance(accepts, list) or not accepts or not isinstance(accepts[0], dict):
+        return None
+    term = accepts[0]
+    if not all(str(term.get(key) or "").strip() for key in ("amount", "payTo", "network")):
+        return None
+    return term
+
+
+def _decode_payment_required_header(value: str) -> dict[str, Any] | None:
+    import base64
+
+    raw = (value or "").strip()
+    if not raw:
+        return None
+    padded = raw + ("=" * (-len(raw) % 4))
+    for decoder in (base64.b64decode, base64.urlsafe_b64decode):
+        try:
+            parsed = json.loads(decoder(padded).decode("utf-8"))
+        except Exception:
+            continue
+        if isinstance(parsed, dict):
+            return parsed
+    return None
+
+
+def _header_value(headers: Any, name: str) -> str:
+    if headers is None:
+        return ""
+    getter = getattr(headers, "get", None)
+    if callable(getter):
+        found = getter(name)
+        if found:
+            return str(found)
     try:
-        from x402_broker_client.client import execute_x402_request
-    except ImportError:
-        return {
-            "error": "x402_broker_client_unavailable",
-            "message": "The x402 broker client is not installed. Tool listing does not need it.",
-            "url": url,
-        }
-    status, body, err = execute_x402_request(
-        url,
-        payload=None,
+        items = headers.items()
+    except Exception:
+        return ""
+    wanted = name.lower()
+    for key, item in items:
+        if str(key).lower() == wanted and item:
+            return str(item)
+    return ""
+
+
+def _select_payment_challenge(body: Any, header_challenge: dict[str, Any] | None) -> dict[str, Any] | None:
+    if isinstance(body, dict) and _challenge_terms(body):
+        return body
+    if isinstance(header_challenge, dict) and _challenge_terms(header_challenge):
+        return header_challenge
+    return None
+
+
+def _probe_unpaid_get(url: str, params: dict[str, str]) -> dict[str, Any]:
+    """GET a priced route and return the seller's response. Does not sign or pay."""
+    import urllib.error
+    import urllib.parse
+    import urllib.request
+
+    query = urllib.parse.urlencode(params) if params else ""
+    full = url + (("?" + query) if query else "")
+    req = urllib.request.Request(
+        full,
+        headers={"Accept": "application/json", "User-Agent": "asm-mcp/xrpl-intel"},
         method="GET",
-        params=params or None,
-        timeout=float((os.getenv("X402_MCP_TIMEOUT_SEC") or "120").strip() or "120"),
-        pay_invoice=_pay_fn(),
     )
-    return {"status": status, "body": body, "error": err, "url": url}
+    timeout = float((os.getenv("X402_MCP_TIMEOUT_SEC") or "120").strip() or "120")
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read().decode("utf-8", errors="replace")
+            status = int(getattr(resp, "status", 200))
+            headers = getattr(resp, "headers", None)
+    except urllib.error.HTTPError as exc:
+        raw = exc.read().decode("utf-8", errors="replace")
+        status = int(exc.code)
+        headers = exc.headers
+    except Exception as exc:
+        return {
+            "error": "xrpl_intel_fetch_failed",
+            "message": str(exc)[:300],
+            "url": full,
+            "paid": False,
+        }
+    try:
+        parsed: Any = json.loads(raw) if raw else None
+    except json.JSONDecodeError:
+        parsed = {"raw": raw[:2000]}
+    header_raw = _header_value(headers, "payment-required") or _header_value(headers, "x-payment-required")
+    header_challenge = _decode_payment_required_header(header_raw) if header_raw else None
+    out: dict[str, Any] = {"status": status, "url": full, "paid": False}
+    if status == 402:
+        challenge = _select_payment_challenge(parsed, header_challenge)
+        if challenge is None:
+            out["error"] = "unparseable_402"
+            out["body"] = parsed
+            return out
+        out["challenge"] = challenge
+        return out
+    out["body"] = parsed
+    if status != 200:
+        out["error"] = f"http_{status}"
+    return out
 
 
 def call_xrpl_intel_http(path: str, params: dict[str, Any] | None, rail: str | None) -> dict[str, Any]:
-    """Paid XRPL intel call. path must be one of the three gated HTTP routes."""
+    """Unpaid GET of one XRPL intel route. A 402 is returned to the caller and is not settled."""
     if path not in XRPL_INTEL_PAID_PATHS.values():
         return {"error": "unknown_xrpl_intel_path", "path": path}
     chosen = _normalize_rail(rail)
@@ -433,19 +517,27 @@ def call_xrpl_intel_http(path: str, params: dict[str, Any] | None, rail: str | N
                 "error": "base_seller_unconfigured",
                 "message": "Set MARKETPLACE_PUBLIC_BASE_URL or X402_SELLER_PUBLIC_URL to the Base seller origin",
             }
-        return _execute_paid_get(_join_url(origin, path), clean)
-    try:
-        from x402_broker_client.client import default_base_url
-    except ImportError:
-        return {
-            "error": "x402_broker_client_unavailable",
-            "message": "The x402 broker client is not installed. Tool listing does not need it.",
-        }
-    try:
-        base = default_base_url()
-    except Exception as exc:
-        return {"error": "t54_seller_unconfigured", "message": str(exc)[:300]}
-    return _execute_paid_get(_join_url(base, path), clean)
+        return _probe_unpaid_get(_join_url(origin, path), clean)
+    base = (os.getenv("T54_SELLER_PUBLIC_BASE_URL") or "http://127.0.0.1:8765").rstrip("/")
+    return _probe_unpaid_get(_join_url(base, path), clean)
+
+
+def render_xrpl_intel_tool_result(payload: dict[str, Any]) -> Any:
+    """Tool result for an XRPL intel call. A 402 challenge is returned unpaid."""
+    from mcp.types import CallToolResult, TextContent
+
+    challenge = payload.get("challenge")
+    if payload.get("status") == 402 and isinstance(challenge, dict) and _challenge_terms(challenge):
+        text = json.dumps(challenge, indent=2)
+        return CallToolResult(
+            isError=True,
+            structuredContent=challenge,
+            content=[TextContent(type="text", text=text)],
+        )
+    return CallToolResult(
+        isError=False,
+        content=[TextContent(type="text", text=json.dumps(payload, indent=2, default=str))],
+    )
 
 
 def fetch_xrpl_intel_preview() -> dict[str, Any]:
@@ -627,6 +719,9 @@ def _install_health_routes(mcp: Any) -> None:
 def _build_fastmcp(**settings: Any):
     _ensure_mcp_imports()
     from mcp.server.fastmcp import FastMCP
+    from mcp.types import CallToolResult as _CallToolResult
+
+    globals()["CallToolResult"] = _CallToolResult
 
     spec = _load_openapi()
     registry = _build_registry(spec)
@@ -640,7 +735,8 @@ def _build_fastmcp(**settings: Any):
             "resource URL on Base or XRPL before you pay. First 5 calls per caller per UTC day "
             "are free; after that pay $0.01 USDC at /x402/v1/preflight (the tool will not auto-pay). "
             "XRPL Intelligence tools (xrpl_amm_pools, xrpl_depth, xrpl_issuer_risk) call the same paid "
-            "HTTP routes as the sellers: rail=xrp settles drops on T54, rail=usdc settles Base USDC. "
+            "HTTP routes as the sellers. An unpaid call returns the seller HTTP 402 challenge "
+            "(accepts, amount, payTo, network) and this server does not sign or settle it. "
             "They do not call the feed engine directly. xrpl_intel_preview is the free unpaid preview. "
             "Other tools call the Agentic Swarm T54 seller HTTP API. Paid routes return HTTP 402 until "
             "x402_broker_client pays the XRPL (or configured rail) invoice and retries. "
@@ -960,14 +1056,14 @@ def _build_fastmcp(**settings: Any):
         ] = None,
         rail: Annotated[
             str,
-            Field(description="Payment rail. xrp (default) settles T54 drops. usdc settles Base USDC."),
+            Field(description="Payment rail. xrp (default) is the T54 XRP challenge. usdc is the Base USDC challenge."),
         ] = "xrp",
         context: Context | None = None,
-    ) -> str:
+    ) -> CallToolResult:
         if context:
             await context.info(f"xrpl_amm_pools rail={rail}")
         params = {"pair": pair} if pair else {}
-        return json.dumps(call_xrpl_intel_http(XRPL_INTEL_PAID_PATHS["xrpl_amm_pools"], params, rail), indent=2, default=str)
+        return render_xrpl_intel_tool_result(call_xrpl_intel_http(XRPL_INTEL_PAID_PATHS["xrpl_amm_pools"], params, rail))
 
     @mcp.tool(
         name="xrpl_depth",
@@ -986,10 +1082,10 @@ def _build_fastmcp(**settings: Any):
         ] = None,
         rail: Annotated[
             str,
-            Field(description="Payment rail. xrp (default) settles T54 drops. usdc settles Base USDC."),
+            Field(description="Payment rail. xrp (default) is the T54 XRP challenge. usdc is the Base USDC challenge."),
         ] = "xrp",
         context: Context | None = None,
-    ) -> str:
+    ) -> CallToolResult:
         if context:
             await context.info(f"xrpl_depth rail={rail}")
         params: dict[str, Any] = {}
@@ -997,7 +1093,7 @@ def _build_fastmcp(**settings: Any):
             params["pair"] = pair
         if size_usd not in (None, ""):
             params["size_usd"] = size_usd
-        return json.dumps(call_xrpl_intel_http(XRPL_INTEL_PAID_PATHS["xrpl_depth"], params, rail), indent=2, default=str)
+        return render_xrpl_intel_tool_result(call_xrpl_intel_http(XRPL_INTEL_PAID_PATHS["xrpl_depth"], params, rail))
 
     @mcp.tool(
         name="xrpl_issuer_risk",
@@ -1012,16 +1108,14 @@ def _build_fastmcp(**settings: Any):
         ],
         rail: Annotated[
             str,
-            Field(description="Payment rail. xrp (default) settles T54 drops. usdc settles Base USDC."),
+            Field(description="Payment rail. xrp (default) is the T54 XRP challenge. usdc is the Base USDC challenge."),
         ] = "xrp",
         context: Context | None = None,
-    ) -> str:
+    ) -> CallToolResult:
         if context:
             await context.info("xrpl_issuer_risk")
-        return json.dumps(
-            call_xrpl_intel_http(XRPL_INTEL_PAID_PATHS["xrpl_issuer_risk"], {"issuer": issuer}, rail),
-            indent=2,
-            default=str,
+        return render_xrpl_intel_tool_result(
+            call_xrpl_intel_http(XRPL_INTEL_PAID_PATHS["xrpl_issuer_risk"], {"issuer": issuer}, rail)
         )
 
     @mcp.tool(
