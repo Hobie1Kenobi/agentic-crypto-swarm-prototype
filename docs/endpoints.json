@@ -1,7 +1,7 @@
 {
   "schema_note": "Canonical public URLs for agents and buyers. Regenerate: npm run docs:sync-endpoints (reads repo-root .env). Commit result for GitHub Pages. Stable HTTPS + mainnet alignment: documentation/PUBLIC_MAINNET_OPERATIONS.md",
   "portal_url": "https://www.agentic-swarm-marketplace.com/",
-  "updated_at": "2026-12-13T17:10:00Z",
+  "updated_at": "2026-12-15T17:00:00Z",
   "endpoints": [
     {
       "id": "settlement_proof",
@@ -86,6 +86,17 @@
       "health_url": "https://api.agentic-swarm-marketplace.com/t54/health",
       "method": "GET",
       "price": "0.045 USD (XRP drops quoted live)",
+      "asset": "XRP"
+    },
+    {
+      "id": "t54_x402_seller_quality",
+      "label": "T54 XRPL — x402 seller quality score",
+      "description": "GET /t54/x402/v1/xrpl/seller-quality?url=<x402 endpoint>. List price $0.020 USD. XRP drops are quoted from the live XRP/USD rate. Missing or invalid url is a free 400.",
+      "url": "https://api.agentic-swarm-marketplace.com/t54/x402/v1/xrpl/seller-quality",
+      "network": "xrpl:0",
+      "health_url": "https://api.agentic-swarm-marketplace.com/t54/health",
+      "method": "GET",
+      "price": "0.020 USD (XRP drops quoted live)",
       "asset": "XRP"
     },
     {
@@ -279,6 +290,29 @@
       "price": "0.045 USDC",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "payTo": "0x408f39B19266022FeC03076091e59D1f4f163658"
+    },
+    {
+      "id": "base_x402_xrpl_seller_quality",
+      "label": "Base USDC — x402 seller quality score",
+      "description": "GET /x402/v1/xrpl/seller-quality?url=<x402 endpoint> (or listing=<JSON>, optional payTo). Unpaid probe of the seller (never pays or signs): valid 402 challenge, HTTPS/TLS, payTo format and listing match, schema and latency, 0-100 score with reasons. Missing or invalid url returns a free 400. Free preview: /xrpl/v1/seller-quality/preview.",
+      "url": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/seller-quality",
+      "network": "eip155:8453",
+      "health_url": "https://api.agentic-swarm-marketplace.com/health",
+      "method": "GET",
+      "price": "0.020 USDC",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "payTo": "0x408f39B19266022FeC03076091e59D1f4f163658"
+    },
+    {
+      "id": "x402_seller_quality_preview",
+      "label": "x402 seller quality — free preview",
+      "description": "GET /xrpl/v1/seller-quality/preview. Free (no payment): methodology, weights, verdict bands and price. Does not probe any seller.",
+      "url": "https://api.agentic-swarm-marketplace.com/xrpl/v1/seller-quality/preview",
+      "network": "eip155:8453",
+      "health_url": "https://api.agentic-swarm-marketplace.com/health",
+      "method": "GET",
+      "price": "free",
+      "asset": "none"
     },
     {
       "id": "xrpl_intel_preview",

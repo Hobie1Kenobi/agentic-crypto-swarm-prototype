@@ -122,6 +122,28 @@ PUBLIC_TOOLS: list[dict[str, str]] = [
         ),
     },
     {
+        "name": "xrpl_seller_quality",
+        "description": (
+            "x402 seller quality score: given an x402 endpoint URL (or a listing JSON), returns a 0-100 score "
+            "with verdict PASS, CAUTION, FAIL or INCONCLUSIVE and reasons, from an unpaid GET probe of the seller. "
+            "Checks a valid 402 challenge with accepts (scheme, network, asset, payTo, amount), HTTPS/TLS, payTo "
+            "format for its chain, payTo matches the listing or expected payTo when given, challenge schema and "
+            "latency, and flags suspicious patterns. Never pays or signs the seller. Probe failures are INCONCLUSIVE. "
+            "Calls the paid HTTP endpoint on the selected rail. List price $0.020 USD. rail=usdc settles that on Base. "
+            "rail=xrp (default) settles T54 drops quoted from the live XRP/USD rate. Unpaid calls return that HTTP 402 "
+            "challenge (accepts, amount, payTo, network). This server does not sign or settle it. Missing or invalid "
+            "url is a free 400. Free methodology preview: xrpl_seller_quality_preview."
+        ),
+    },
+    {
+        "name": "xrpl_seller_quality_preview",
+        "description": (
+            "Free x402 seller quality preview: what the score checks, component weights, verdict bands, and the "
+            "paid endpoint and price. GET /xrpl/v1/seller-quality/preview with no payment header. Does not probe "
+            "sellers and does not settle a 402."
+        ),
+    },
+    {
         "name": "xrpl_publisher_status",
         "description": (
             "Bound Agentic Swarm Marketplace XRPL record: identity vs payTo, Domain, catalog SHA3-512, "

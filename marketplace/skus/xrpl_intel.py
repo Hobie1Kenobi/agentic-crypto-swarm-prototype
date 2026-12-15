@@ -507,6 +507,10 @@ def catalog_rows() -> list[dict[str, Any]]:
 
 def prepay_validate(path: str, query: Any) -> dict[str, Any] | None:
     """Free 400 before settlement for bad input."""
+    if path.endswith("/seller-quality"):
+        from marketplace.skus.seller_quality import prepay_validate as _sq_prepay
+
+        return _sq_prepay(query)
     if path.endswith("/issuer-risk"):
         _, err = parse_issuer(query)
         return err

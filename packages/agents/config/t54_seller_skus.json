@@ -71,6 +71,13 @@
       "price_usd": "0.045",
       "description": "XRPL issuer risk flags (?issuer=r-address or RLUSD / USD.BS / USD.GH). Same engine as the Base USDC SKU. List price $0.045 USD. XRP drops are quoted from the live XRP/USD rate. Invalid issuer is a free 400.",
       "handler": "xrpl_issuer_risk"
+    },
+    {
+      "sku_id": "x402-seller-quality",
+      "path": "/x402/v1/xrpl/seller-quality",
+      "price_usd": "0.020",
+      "description": "x402 seller quality score 0-100 for ?url=<x402 endpoint> (optional ?listing=<JSON> or ?payTo=<expected>). Unpaid GET probe of the seller only; never pays or signs. Same engine as the Base USDC SKU. List price $0.020 USD. XRP drops are quoted from the live XRP/USD rate. Missing or invalid url is a free 400. Free preview stays unpaid at /xrpl/v1/seller-quality/preview.",
+      "handler": "seller_quality"
     }
   ]
 }
