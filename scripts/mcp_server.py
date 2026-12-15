@@ -379,6 +379,8 @@ XRPL_INTEL_PAID_PATHS = {
     "xrpl_issuer_risk": "/x402/v1/xrpl/issuer-risk",
 }
 XRPL_INTEL_PREVIEW_PATH = "/xrpl/v1/preview"
+SELLER_QUALITY_PATH = "/x402/v1/xrpl/seller-quality"
+SELLER_QUALITY_PREVIEW_PATH = "/xrpl/v1/seller-quality/preview"
 
 
 def _base_seller_origin() -> str:
@@ -502,9 +504,14 @@ def _probe_unpaid_get(url: str, params: dict[str, str]) -> dict[str, Any]:
     return out
 
 
-def call_xrpl_intel_http(path: str, params: dict[str, Any] | None, rail: str | None) -> dict[str, Any]:
+def call_xrpl_intel_http(
+    path: str,
+    params: dict[str, Any] | None,
+    rail: str | None,
+    extra_paths: tuple[str, ...] = (),
+) -> dict[str, Any]:
     """Unpaid GET of one XRPL intel route. A 402 is returned to the caller and is not settled."""
-    if path not in XRPL_INTEL_PAID_PATHS.values():
+    if path not in XRPL_INTEL_PAID_PATHS.values() and path not in extra_paths:
         return {"error": "unknown_xrpl_intel_path", "path": path}
     chosen = _normalize_rail(rail)
     if not chosen:
@@ -540,8 +547,13 @@ def render_xrpl_intel_tool_result(payload: dict[str, Any]) -> Any:
     )
 
 
-def fetch_xrpl_intel_preview() -> dict[str, Any]:
-    """Unpaid GET of /xrpl/v1/preview. A 402 is returned as-is and is not settled."""
+def call_seller_quality_http(params: dict[str, Any] | None, rail: str | None) -> dict[str, Any]:
+    """Unpaid GET of /x402/v1/xrpl/seller-quality. A 402 is returned to the caller and is not settled."""
+    return call_xrpl_intel_http(SELLER_QUALITY_PATH, params, rail, extra_paths=(SELLER_QUALITY_PATH,))
+
+
+def fetch_xrpl_intel_preview(path: str = XRPL_INTEL_PREVIEW_PATH) -> dict[str, Any]:
+    """Unpaid GET of /xrpl/v1/preview (or the seller-quality preview). A 402 is returned as-is and is not settled."""
     import urllib.error
     import urllib.request
 
@@ -551,7 +563,7 @@ def fetch_xrpl_intel_preview() -> dict[str, Any]:
             "error": "base_seller_unconfigured",
             "message": "Set MARKETPLACE_PUBLIC_BASE_URL or X402_SELLER_PUBLIC_URL. The preview is not fetched from a default host.",
         }
-    url = _join_url(origin, XRPL_INTEL_PREVIEW_PATH)
+    url = _join_url(origin, path)
     req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "asm-mcp/xrpl-intel-preview"})
     try:
         with urllib.request.urlopen(req, timeout=float((os.getenv("X402_MCP_TIMEOUT_SEC") or "30").strip() or "30")) as resp:
@@ -1128,6 +1140,53 @@ def _build_fastmcp(**settings: Any):
         if context:
             await context.info("xrpl_intel_preview unpaid")
         return json.dumps(fetch_xrpl_intel_preview(), indent=2, default=str)
+
+    @mcp.tool(
+        name="xrpl_seller_quality",
+        title="x402 seller quality score (x402)",
+        description=tool_description("xrpl_seller_quality"),
+        annotations=_annotations_t54_network(),
+    )
+    async def xrpl_seller_quality(
+        url: Annotated[
+            str | None,
+            Field(default=None, description="x402 endpoint URL to score, for example https://seller.example/api/resource."),
+        ] = None,
+        listing: Annotated[
+            str | None,
+            Field(default=None, description="Optional listing as a JSON object string (url, payTo, network, amount)."),
+        ] = None,
+        pay_to: Annotated[
+            str | None,
+            Field(default=None, description="Optional expected payTo from the listing; checked against the challenge payTo."),
+        ] = None,
+        rail: Annotated[
+            str,
+            Field(description="Payment rail. xrp (default) is the T54 XRP challenge. usdc is the Base USDC challenge."),
+        ] = "xrp",
+        context: Context | None = None,
+    ) -> CallToolResult:
+        if context:
+            await context.info(f"xrpl_seller_quality rail={rail}")
+        params: dict[str, Any] = {}
+        if url:
+            params["url"] = url
+        if listing:
+            params["listing"] = listing
+        if pay_to:
+            params["payTo"] = pay_to
+        return render_xrpl_intel_tool_result(call_seller_quality_http(params, rail))
+
+    @mcp.tool(
+        name="xrpl_seller_quality_preview",
+        title="x402 seller quality preview (free)",
+        description=tool_description("xrpl_seller_quality_preview"),
+        annotations=_annotations_t54_local(),
+    )
+    async def xrpl_seller_quality_preview(context: Context | None = None) -> str:
+        if context:
+            await context.info("xrpl_seller_quality_preview unpaid")
+        return json.dumps(fetch_xrpl_intel_preview(SELLER_QUALITY_PREVIEW_PATH), indent=2, default=str)
 
     @mcp.tool(
         name="xrpl_publisher_status",

@@ -25,6 +25,7 @@ _XRPL_INTEL_HANDLERS = {
     "xrpl_amm_pools": "xrpl-amm-pool-rankings",
     "xrpl_depth": "xrpl-depth-slippage",
     "xrpl_issuer_risk": "xrpl-issuer-risk",
+    "seller_quality": "x402-seller-quality",
 }
 
 
@@ -180,16 +181,23 @@ def create_t54_seller_app() -> Any:
         "xrpl_amm_pools": XrplIntelResponse,
         "xrpl_depth": XrplIntelResponse,
         "xrpl_issuer_risk": XrplIntelResponse,
+        "seller_quality": XrplIntelResponse,
     }
+    from marketplace.skus.seller_quality import (
+        catalog_rows as sq_catalog_rows,
+        run_seller_quality,
+    )
+
     xrpl_output_schema = {
         row["id"]: row["output_schema"]
-        for row in xrpl_catalog_rows()
+        for row in list(xrpl_catalog_rows()) + list(sq_catalog_rows())
         if row["id"] in set(_XRPL_INTEL_HANDLERS.values())
     }
     xrpl_fns = {
         "xrpl_amm_pools": run_amm_pools,
         "xrpl_depth": run_depth,
         "xrpl_issuer_risk": run_issuer_risk,
+        "seller_quality": run_seller_quality,
     }
 
     app = FastAPI(title="T54 XRPL x402 Seller", version="1.1.0")

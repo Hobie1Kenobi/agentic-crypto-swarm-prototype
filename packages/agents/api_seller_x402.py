@@ -358,6 +358,21 @@ def create_app():
     except Exception as _exc:  # noqa: BLE001
         logging.getLogger("api_seller_x402").warning("xrpl intel SKUs not loaded: %s", _exc)
 
+    # x402 seller quality score (marketplace/skus/seller_quality.py)
+    try:
+        from marketplace.skus.seller_quality import catalog_rows as _sq_catalog_rows
+
+        for _row in _sq_catalog_rows():
+            _px = _usd(_row["price_env"], "$" + _row["price_default"])
+            _xr = {
+                "accepts": {"scheme": "exact", "payTo": pay_to, "price": _px, "network": network},
+                "description": _row["description"],
+            }
+            routes[f"GET {_row['path']}"] = _xr
+            routes[f"HEAD {_row['path']}"] = _xr
+    except Exception as _exc:  # noqa: BLE001
+        logging.getLogger("api_seller_x402").warning("seller quality SKU not loaded: %s", _exc)
+
     fac = HTTPFacilitatorClient(FacilitatorConfig(url=facilitator_url))
     server = x402ResourceServer(fac)
     register_exact_evm_server(server, networks=[network])
@@ -470,6 +485,13 @@ def create_app():
     from marketplace.skus.xrpl_intel import register_routes as _xrpl_register_routes
 
     _xrpl_register_routes(app)
+
+    try:
+        from marketplace.skus.seller_quality import register_routes as _sq_register_routes
+
+        _sq_register_routes(app)
+    except Exception as _exc:  # noqa: BLE001
+        logging.getLogger("api_seller_x402").warning("seller quality SKU routes not loaded: %s", _exc)
 
     @app.get("/x402/v1/preflight")
     async def paid_preflight(
