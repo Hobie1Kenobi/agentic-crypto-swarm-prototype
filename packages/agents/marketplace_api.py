@@ -672,9 +672,31 @@ def create_app():
                 [q("issuer", True, {"type": "string"}, "XRPL classic address or RLUSD / USD.BS / USD.GH. Alias query param: account.")],
                 {"type": "object", "required": ["schema", "issuer", "verdict", "riskScore", "flags", "timestamp"], "properties": {"schema": {"type": "string", "const": "asm.xrpl.issuer-risk.v1"}, "verdict": {"type": "string", "enum": ["LOW", "MEDIUM", "HIGH"]}}},
             ),
+            "/x402/v1/xrpl/seller-quality": paid(
+                "x402_seller_quality",
+                "x402 Seller Quality Score",
+                "Score an x402 seller 0-100 before you pay it. ASM makes one unpaid GET of the endpoint (never pays or signs) and checks the 402 challenge (scheme, network, asset, payTo, amount), HTTPS/TLS, payTo format and listing match, schema and latency, and flags suspicious patterns. ?url= or ?listing=<JSON>, optional ?payTo= expected. Probe failures are INCONCLUSIVE. Missing or invalid url returns a free 400. Free preview at /xrpl/v1/seller-quality/preview.",
+                "0.020000",
+                [
+                    q("url", True, {"type": "string"}, "x402 endpoint URL to score (https). Alias: resource, endpoint."),
+                    q("listing", False, {"type": "string"}, "Optional listing as a JSON object string (url, payTo, network, amount)."),
+                    q("payTo", False, {"type": "string"}, "Optional expected payTo from the listing."),
+                ],
+                {"type": "object", "required": ["schema", "url", "score", "verdict", "reasons", "timestamp"], "properties": {"schema": {"type": "string", "const": "asm.x402.seller-quality.v1"}, "score": {"type": ["integer", "null"]}, "verdict": {"type": "string", "enum": ["PASS", "CAUTION", "FAIL", "INCONCLUSIVE"]}}},
+            ),
         }
         for path, op in entries.items():
             paths.setdefault(path, {}).setdefault("get", op)
+        paths.setdefault("/xrpl/v1/seller-quality/preview", {}).setdefault(
+            "get",
+            {
+                "operationId": "x402_seller_quality_preview",
+                "summary": "x402 seller quality score preview (free)",
+                "description": "Free methodology preview of the x402 seller quality score: checks, weights, verdict bands, price. Does not probe any seller. No payment.",
+                "tags": ["xrpl-intel"],
+                "responses": {"200": {"description": "Successful response", "content": {"application/json": {"schema": {"type": "object"}}}}},
+            },
+        )
         paths.setdefault("/xrpl/v1/preview", {}).setdefault(
             "get",
             {

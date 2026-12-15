@@ -381,6 +381,18 @@
         "issuer",
         "risk"
       ]
+    },
+    {
+      "sku_id": "x402-seller-quality",
+      "name": "x402 Seller Quality Score",
+      "price_usd": 0.02,
+      "method": "GET",
+      "url": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/seller-quality",
+      "tags": [
+        "x402",
+        "seller-quality",
+        "trust"
+      ]
     }
   ],
   "mcp": {

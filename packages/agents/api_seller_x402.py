@@ -347,11 +347,14 @@ def create_app():
     try:
         from marketplace.skus.xrpl_intel import catalog_rows as _xrpl_catalog_rows
 
+        from marketplace.skus.seller_quality import public_resource_url as _public_resource_url
+
         for _row in _xrpl_catalog_rows():
             _px = _usd(_row["price_env"], "$" + _row["price_default"])
             _xr = {
                 "accepts": {"scheme": "exact", "payTo": pay_to, "price": _px, "network": network},
                 "description": _row["description"],
+                "resource": _public_resource_url(_row["path"]),
             }
             routes[f"GET {_row['path']}"] = _xr
             routes[f"HEAD {_row['path']}"] = _xr
@@ -361,12 +364,14 @@ def create_app():
     # x402 seller quality score (marketplace/skus/seller_quality.py)
     try:
         from marketplace.skus.seller_quality import catalog_rows as _sq_catalog_rows
+        from marketplace.skus.seller_quality import public_resource_url as _public_resource_url
 
         for _row in _sq_catalog_rows():
             _px = _usd(_row["price_env"], "$" + _row["price_default"])
             _xr = {
                 "accepts": {"scheme": "exact", "payTo": pay_to, "price": _px, "network": network},
                 "description": _row["description"],
+                "resource": _public_resource_url(_row["path"]),
             }
             routes[f"GET {_row['path']}"] = _xr
             routes[f"HEAD {_row['path']}"] = _xr

@@ -196,3 +196,11 @@ def test_score_bounds():
     r = run(probe(body=challenge()))
     assert 0 <= r["score"] <= 100
     assert sum(sq.WEIGHTS.values()) == 100
+
+
+def test_public_resource_url_is_https():
+    assert sq.public_resource_url("/x402/v1/xrpl/depth", {}) == "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/depth"
+    env = {"X402_SELLER_PUBLIC_URL": "https://seller.example/x402/v1/query"}
+    assert sq.public_resource_url("/x402/v1/xrpl/depth", env) == "https://seller.example/x402/v1/xrpl/depth"
+    env = {"MARKETPLACE_PUBLIC_BASE_URL": "http://127.0.0.1:8043"}
+    assert sq.public_resource_url("x402/v1/xrpl/depth", env).startswith("https://")

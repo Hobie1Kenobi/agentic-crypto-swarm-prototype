@@ -846,6 +846,24 @@ def catalog_rows() -> list[dict[str, Any]]:
     ]
 
 
+DEFAULT_PUBLIC_ORIGIN = "https://api.agentic-swarm-marketplace.com"
+
+
+def public_resource_url(path: str, env: Mapping[str, str] | None = None) -> str:
+    """Public https URL a buyer should see as the 402 resource for a Base seller route.
+
+    The Base seller sits behind Caddy and a Cloudflare tunnel, so the x402 middleware
+    otherwise copies request.url (http://). Origin comes from MARKETPLACE_PUBLIC_BASE_URL or
+    X402_SELLER_PUBLIC_URL (anything after /x402 is dropped); non-https values are ignored.
+    """
+    e = os.environ if env is None else env
+    origin = (e.get("MARKETPLACE_PUBLIC_BASE_URL") or e.get("X402_SELLER_PUBLIC_URL") or "").strip()
+    origin = origin.rstrip("/").split("/x402")[0].rstrip("/")
+    if not origin.startswith("https://"):
+        origin = DEFAULT_PUBLIC_ORIGIN
+    return origin + "/" + path.lstrip("/")
+
+
 def register_routes(app: Any) -> None:
     def _serve(request: Request):
         body = run_seller_quality(dict(request.query_params))

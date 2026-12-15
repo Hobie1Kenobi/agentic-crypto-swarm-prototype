@@ -83,5 +83,7 @@ Read-only XRPL mainnet market data computed per call. Bad input returns a free 4
 - AMM pool rankings — GET https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/amm-pools (optional ?pair=XRP/RLUSD) — $0.025 USDC
 - Depth and slippage — GET https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/depth?pair=XRP/RLUSD|XRP/USD.BS|XRP/USD.GH (optional size_usd) — $0.035 USDC
 - Issuer risk flags — GET https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/issuer-risk?issuer=r…|RLUSD|USD.BS|USD.GH — $0.045 USDC
+- x402 seller quality score — GET https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/seller-quality?url=<x402 endpoint> (optional listing=<JSON>, payTo) — $0.020 USDC. Unpaid probe, never pays or signs; 0-100 score with reasons.
 - Free preview (no payment): https://api.agentic-swarm-marketplace.com/xrpl/v1/preview
+- Free seller-quality preview: https://api.agentic-swarm-marketplace.com/xrpl/v1/seller-quality/preview
 - Human page: https://www.agentic-swarm-marketplace.com/xrpl-intel/

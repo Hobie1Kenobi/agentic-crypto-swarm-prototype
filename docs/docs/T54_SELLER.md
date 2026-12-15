@@ -27,8 +27,9 @@ SKUs with **`price_usd`** do not store a drop amount. When a 402 is issued, drop
 | `GET /x402/v1/xrpl/amm-pools` | $0.025 USD, drops quoted live | XRPL AMM pool rankings. Invalid `pair` is a free 400. |
 | `GET /x402/v1/xrpl/depth` | $0.035 USD, drops quoted live | XRPL depth and slippage. Unsupported `pair` is a free 400. |
 | `GET /x402/v1/xrpl/issuer-risk` | $0.045 USD, drops quoted live | XRPL issuer risk flags. Invalid `issuer` is a free 400. |
+| `GET /x402/v1/xrpl/seller-quality` | $0.020 USD, drops quoted live | x402 seller quality score 0-100 (unpaid probe of `?url=`; never pays or signs). Missing or invalid `url` is a free 400. |
 
-`GET /xrpl/v1/preview` (Base seller, no payment) lists those USD prices and the drop quote from the same rate. The intel routes do not sign and do not use a house wallet seed; they read public XRPL JSON-RPC. The 402 `accepts[0].extra` includes `priceUsd`, `xrpUsd`, and `xrpUsdSource` (`live`, `cache`, `last_good`, or `floor`).
+`GET /xrpl/v1/preview` and `GET /xrpl/v1/seller-quality/preview` (Base seller, no payment) lists those USD prices and the drop quote from the same rate. The intel routes do not sign and do not use a house wallet seed; they read public XRPL JSON-RPC. The 402 `accepts[0].extra` includes `priceUsd`, `xrpUsd`, and `xrpUsdSource` (`live`, `cache`, `last_good`, or `floor`).
 
 **Standalone scan (no seller):** `npm run airdrop:scout` or `python scripts/run-airdrop-scout.py` — appends JSON lines to `external_commerce_data/airdrop-scans.jsonl`; safe to cron separately from `t54:seller`.
 

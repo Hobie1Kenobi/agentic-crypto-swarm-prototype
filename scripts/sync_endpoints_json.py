@@ -128,6 +128,17 @@ def _t54_catalog_endpoints(t54_base: str) -> list[dict]:
             "price": "0.045 USD (XRP drops quoted live)",
             "asset": "XRP",
         },
+        {
+            "id": "t54_x402_seller_quality",
+            "label": "T54 XRPL — x402 seller quality score",
+            "description": "GET /x402/v1/xrpl/seller-quality?url=<x402 endpoint>. List price $0.020 USD. XRP drops are quoted from the live XRP/USD rate. Missing or invalid url is a free 400.",
+            "url": f"{base}/x402/v1/xrpl/seller-quality",
+            "network": "xrpl:0",
+            "health_url": health,
+            "method": "GET",
+            "price": "0.020 USD (XRP drops quoted live)",
+            "asset": "XRP",
+        },
     ]
 
 
@@ -256,6 +267,13 @@ BASE_USDC_SKUS = [
         "label": "Base USDC — XRPL issuer risk flags",
         "description": "GET /x402/v1/xrpl/issuer-risk?issuer=r…|RLUSD|USD.BS|USD.GH (required). Freeze, clawback, transfer fee, DefaultRipple, domain + xrp-ledger.toml check, blackhole and obligations with a LOW/MEDIUM/HIGH score. Invalid issuer returns a free 400.",
         "price_usd": "0.045",
+    },
+    {
+        "id": "base_x402_xrpl_seller_quality",
+        "path": "/x402/v1/xrpl/seller-quality",
+        "label": "Base USDC — x402 seller quality score",
+        "description": "GET /x402/v1/xrpl/seller-quality?url=<x402 endpoint> (or listing=<JSON>, optional payTo). Unpaid probe of the seller (never pays or signs): valid 402 challenge, HTTPS/TLS, payTo format and listing match, schema and latency, 0-100 score with reasons. Missing or invalid url returns a free 400. Free preview: /xrpl/v1/seller-quality/preview.",
+        "price_usd": "0.020",
     },
 ]
 
