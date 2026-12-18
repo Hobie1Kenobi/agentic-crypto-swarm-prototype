@@ -66,9 +66,9 @@
       --accent-purple: #8b5cf6;
       --accent-amber: #f59e0b;
       --gradient-1: linear-gradient(135deg, #00d4aa 0%, #06b6d4 100%);
-      --gradient-2: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
       --radius: 12px;
       --radius-lg: 20px;
+      --nav-h: 72px;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -90,955 +90,678 @@
       pointer-events: none;
       z-index: 0;
     }
+    img, svg, video { max-width: 100%; height: auto; }
+    [id] { scroll-margin-top: 88px; }
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: -48px;
+      z-index: 200;
+      background: var(--accent-cyan);
+      color: #0a0b0f;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip:focus { top: 12px; }
     .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
     .nav {
       position: sticky;
       top: 0;
       z-index: 100;
-      padding: 20px 0;
       border-bottom: 1px solid var(--border);
-      background: rgba(10,11,15,0.9);
+      background: rgba(10,11,15,0.92);
       backdrop-filter: blur(12px);
     }
-    .nav-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-    .nav-brand { font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }
-    .nav-links { display: flex; gap: 24px; align-items: center; }
-    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--accent-cyan); }
-    .hero {
-      padding: 80px 0 100px;
-      text-align: center;
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: var(--nav-h);
+      min-width: 0;
+      position: relative;
     }
-    .badge {
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+      min-width: 0;
+    }
+    .nav-brand:hover { color: var(--accent-cyan); }
+    .nav-toggle {
+      display: none;
+      margin-left: auto;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 44px;
+    }
+    .nav-toggle:focus-visible, .nav-more-btn:focus-visible, .nav-links a:focus-visible, .btn:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+    .burger, .burger::before, .burger::after {
+      display: block;
+      width: 16px;
+      height: 1.5px;
+      background: var(--text);
+      position: relative;
+      border-radius: 2px;
+    }
+    .burger::before, .burger::after {
+      content: '';
+      position: absolute;
+      left: 0;
+    }
+    .burger::before { top: -5px; }
+    .burger::after { top: 5px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: auto;
+      min-width: 0;
+    }
+    .nav-links > a, .nav-more-btn {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: none;
+      border: 0;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+    .nav-links > a:hover, .nav-more-btn:hover { color: var(--accent-cyan); }
+    .nav-more { position: relative; }
+    .nav-more-btn { display: inline-flex; align-items: center; gap: 6px; }
+    .caret {
+      width: 0;
+      height: 0;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid currentColor;
+      opacity: 0.7;
+    }
+    .nav-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 196px;
+      padding: 6px;
+      background: #12151c;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+      z-index: 120;
+    }
+    .nav-menu a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+    .nav-menu a:hover { background: rgba(0,212,170,0.08); color: var(--accent-cyan); }
+    @media (min-width: 1041px) {
+      .nav-more:hover .nav-menu,
+      .nav-more:focus-within .nav-menu,
+      .nav-more.is-open .nav-menu { display: block; }
+    }
+    .nav-github {
+      margin-left: 8px;
+      border: 1px solid var(--border) !important;
+      border-radius: 999px !important;
+      padding: 7px 14px !important;
+      color: var(--text-muted) !important;
+      font-size: 0.85rem !important;
+    }
+    .nav-github:hover { border-color: var(--accent-cyan) !important; color: var(--accent-cyan) !important; }
+    .hero { padding: 72px 0 56px; text-align: center; }
+    .status-pill {
       display: inline-block;
-      padding: 6px 14px;
-      background: rgba(0,212,170,0.15);
-      color: var(--accent-cyan);
+      max-width: 100%;
+      margin-bottom: 22px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      border: 1px solid rgba(0,212,170,0.35);
+      background: rgba(0,212,170,0.12);
+      color: var(--accent-cyan);
+      font-size: 0.75rem;
       font-weight: 600;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 28px;
+      line-height: 1.45;
     }
     .hero h1 {
-      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-size: clamp(2.1rem, 5vw, 3.25rem);
       font-weight: 700;
       letter-spacing: -0.03em;
-      margin-bottom: 20px;
+      line-height: 1.1;
+      margin-bottom: 18px;
       background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
-    .hero p {
-      font-size: 1.2rem;
+    .hero-lead {
+      font-size: 1.12rem;
       color: var(--text-muted);
-      max-width: 560px;
-      margin: 0 auto 40px;
+      max-width: 640px;
+      margin: 0 auto 28px;
     }
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      justify-content: center;
-    }
+    .hero-lead strong { color: #e2e8f0; font-weight: 600; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 14px 24px;
+      padding: 12px 20px;
       border-radius: var(--radius);
       font-weight: 600;
       font-size: 0.95rem;
       text-decoration: none;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
     .btn:hover { transform: translateY(-2px); }
-    .btn-primary {
-      background: var(--gradient-1);
-      color: #0a0b0f;
-    }
+    .btn-primary { background: var(--gradient-1); color: #0a0b0f; }
     .btn-primary:hover { box-shadow: 0 8px 24px rgba(0,212,170,0.35); }
-    .btn-secondary {
-      background: var(--bg-card);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-secondary:hover { border-color: var(--accent-cyan); box-shadow: 0 4px 16px rgba(0,212,170,0.15); }
-    section {
-      padding: 64px 0;
-      border-top: 1px solid var(--border);
-    }
-    .section-title {
-      font-size: 1.5rem;
+    .btn-secondary { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent-cyan); }
+    .band { padding: 56px 0; border-top: 1px solid var(--border); }
+    .band-head { margin-bottom: 24px; max-width: 680px; }
+    .band-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
       font-weight: 600;
-      margin-bottom: 28px;
-      color: var(--text);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
     }
-    .section-sub { color: var(--text-muted); font-size: 1rem; margin-bottom: 40px; max-width: 640px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
-    .card {
+    .band h2 { font-size: clamp(1.45rem, 3vw, 1.85rem); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .band-head p { color: var(--text-muted); }
+    .rail-grid, .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .rail-card, .product-card, .proof-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 28px;
-      transition: border-color 0.2s, background 0.2s;
+      padding: 22px 22px 18px;
+      min-width: 0;
     }
-    .card:hover { border-color: rgba(0,212,170,0.3); background: var(--bg-card-hover); }
-    .card-icon { font-size: 2rem; margin-bottom: 16px; }
-    .card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 10px; }
-    .card p { color: var(--text-muted); font-size: 0.95rem; }
-    .metrics-row {
+    .rail-card { border-top: 3px solid var(--accent-cyan); display: flex; flex-direction: column; gap: 14px; }
+    .rail-card.xrpl { border-top-color: #818cf8; }
+    .rail-card.base { border-top-color: var(--accent-cyan); }
+    .rail-card.celo { border-top-color: var(--accent-amber); }
+    .rail-card.stellar { border-top-color: #c4b5fd; }
+    .rail-card:hover, .product-card:hover { border-color: rgba(0,212,170,0.35); background: var(--bg-card-hover); }
+    .rail-card h3, .product-card h3 { font-size: 1.15rem; letter-spacing: -0.02em; }
+    .rail-card p, .product-card p { color: var(--text-muted); font-size: 0.95rem; }
+    .rail-meta {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      list-style: none;
+    }
+    .rail-meta li {
+      background: rgba(10,11,15,0.45);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      min-width: 0;
+    }
+    .rail-meta span {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .rail-meta strong, code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #dbe4ff;
+      word-break: break-word;
+    }
+    .card-links { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: auto; }
+    .card-links a { color: var(--accent-cyan); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
+    .card-links a:hover { text-decoration: underline; }
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-card); }
+    .ep-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .ep-table th, .ep-table td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .ep-table th {
+      font-size: 0.72rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .ep-table tr:last-child td { border-bottom: 0; }
+    .ep-name { font-weight: 600; }
+    .ep-desc {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-top: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .ep-url { margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; line-height: 1.45; }
+    .ep-table a { color: var(--accent-cyan); }
+    .ep-table { table-layout: fixed; }
+    .ep-table th:nth-child(2), .ep-table td:nth-child(2) { width: 148px; }
+    .ep-table th:nth-child(3), .ep-table td:nth-child(3) { width: 128px; }
+    .net {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(139,92,246,0.16);
+      color: #c4b5fd;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+    .ep-meta { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 14px; }
+    .ep-meta a { color: var(--accent-cyan); }
+    .quickstart {
+      margin-top: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+    }
+    .quickstart h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .quickstart p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 12px; }
+    pre {
+      background: #0a0b0f;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      max-width: 100%;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: #c7d2fe;
+      margin-bottom: 12px;
+    }
+    .inline-links { display: flex; flex-wrap: wrap; gap: 8px 14px; }
+    .inline-links a { color: var(--accent-cyan); font-size: 0.88rem; font-weight: 600; text-decoration: none; }
+    .inline-links a:hover { text-decoration: underline; }
+    .product-card { display: flex; flex-direction: column; gap: 12px; }
+    .product-shot {
+      width: 100%;
+      height: 148px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0a0b0f;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
     }
     .metric {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 16px 12px;
       text-align: center;
+      min-width: 0;
     }
-    .metric-value { font-family: 'JetBrains Mono', monospace; font-size: 1.75rem; font-weight: 600; color: var(--accent-cyan); }
-    .metric-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 6px; }
-    .address-row {
+    .metric b {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+      color: var(--accent-cyan);
+      font-weight: 600;
+    }
+    .metric span { color: var(--text-muted); font-size: 0.8rem; }
+    .proof-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; }
+    .proof-card h3 { font-size: 1rem; margin-bottom: 10px; }
+    .proof-card p, .proof-card li { color: var(--text-muted); font-size: 0.92rem; }
+    .proof-card ul { margin: 0 0 12px 1.1rem; }
+    .proof-card li { margin-bottom: 6px; }
+    .proof-card a { color: var(--accent-cyan); }
+    .addr { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; word-break: break-all; }
+    .footer { padding: 48px 0 32px; border-top: 1px solid var(--border); }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px 32px;
+      margin-bottom: 28px;
+    }
+    .footer h3 {
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .footer a { color: var(--text); text-decoration: none; }
+    .footer a:hover { color: var(--accent-cyan); }
+    .footer ul { list-style: none; }
+    .footer li { margin-bottom: 8px; font-size: 0.92rem; }
+    .footer details summary { cursor: pointer; color: var(--text); font-size: 0.92rem; }
+    .footer details ul { margin-top: 10px; }
+    .footer details li { color: var(--text-muted); font-size: 0.85rem; }
+    .trust {
       display: flex;
       flex-wrap: wrap;
+      gap: 16px 24px;
       align-items: center;
-      gap: 12px;
-      padding: 16px 20px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 12px;
-    }
-    .address-label { font-weight: 500; min-width: 140px; color: var(--text-muted); }
-    .address-val { font-family: 'JetBrains Mono', font-size: 0.9rem; color: var(--text); word-break: break-all; }
-    .address-row a {
-      color: var(--accent-cyan);
-      text-decoration: none;
-      font-size: 0.85rem;
-      margin-left: auto;
-    }
-    .address-row a:hover { text-decoration: underline; }
-    .roadmap-list { list-style: none; }
-    .roadmap-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .roadmap-list li:last-child { border-bottom: none; }
-    .roadmap-badge { flex-shrink: 0; padding: 6px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
-    .roadmap-badge.done { background: rgba(0,212,170,0.2); color: var(--accent-cyan); }
-    .roadmap-badge.next { background: rgba(139,92,246,0.2); color: var(--accent-purple); }
-    .roadmap-badge.planned { background: rgba(139,149,168,0.2); color: var(--text-muted); }
-    .footer {
-      padding: 48px 0 32px;
+      padding-top: 8px;
       border-top: 1px solid var(--border);
-      text-align: center;
     }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; margin-bottom: 20px; }
-    .footer-links a { color: var(--text-muted); text-decoration: none; font-size: 0.9rem; }
-    .footer-links a:hover { color: var(--accent-cyan); }
-    .footer-note { font-size: 0.85rem; color: var(--text-muted); }
-    .t54-spotlight {
-      position: relative;
-      border-radius: var(--radius-lg);
-      padding: 32px 32px 28px;
-      margin-bottom: 40px;
-      border: 1px solid rgba(99, 102, 241, 0.45);
-      background: linear-gradient(145deg, rgba(99, 102, 241, 0.14) 0%, rgba(0, 212, 170, 0.09) 45%, rgba(18, 21, 28, 0.95) 100%);
-      box-shadow: 0 0 0 1px rgba(0, 212, 170, 0.08), 0 24px 48px rgba(0, 0, 0, 0.35);
-      overflow: hidden;
+    .trust img { display: block; }
+    .footer-note { width: 100%; color: var(--text-muted); font-size: 0.82rem; }
+    .ep-warn { color: var(--accent-amber); font-size: 0.9rem; padding: 16px; }
+    @media (max-width: 1040px) {
+      .nav-brand { max-width: calc(100% - 60px); overflow: hidden; text-overflow: ellipsis; }
+      .nav-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 100%;
+        margin-left: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 8px 0 16px;
+        background: #0a0b0f;
+        border-bottom: 1px solid var(--border);
+        z-index: 110;
+      }
+      .nav-links.is-open { display: flex; }
+      .nav-links > a, .nav-more-btn {
+        padding: 12px 4px;
+        font-size: 1rem;
+        text-align: left;
+        width: 100%;
+      }
+      .nav-github { margin-left: 0; text-align: center; }
+      .nav-menu {
+        position: static;
+        min-width: 0;
+        box-shadow: none;
+        border: 0;
+        background: transparent;
+        padding: 0 0 4px 12px;
+      }
+      .nav-more.is-open .nav-menu { display: block; }
+      .nav-menu a { padding: 8px 4px; white-space: normal; }
     }
-    .t54-spotlight::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #6366f1 0%, #22d3ee 40%, #00d4aa 70%, #94a3b8 100%);
-    }
-    /* Solid heading — gradient text can render invisible in some browsers */
-    #t54-x402 .section-title { font-size: clamp(1.4rem, 4vw, 1.85rem); color: #f8fafc; }
-    .t54-spotlight h3 {
-      font-size: 1.15rem;
-      font-weight: 600;
-      margin-bottom: 12px;
-      letter-spacing: -0.02em;
-      color: #e2e8f0;
-    }
-    #t54-x402 { scroll-margin-top: 96px; }
-    .t54-spotlight .t54-lead { color: var(--text-muted); font-size: 1rem; margin-bottom: 20px; max-width: 720px; }
-    .t54-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
-    .t54-badge {
-      display: inline-block;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .t54-badge.x402 { background: rgba(99, 102, 241, 0.25); color: #c4b5fd; border: 1px solid rgba(99, 102, 241, 0.35); }
-    .t54-badge.xrpl { background: rgba(35, 41, 47, 0.9); color: #e2e8f0; border: 1px solid #475569; }
-    .t54-badge.caip { background: rgba(0, 212, 170, 0.15); color: var(--accent-cyan); border: 1px solid rgba(0, 212, 170, 0.35); }
-    .t54-badge.fac { background: rgba(34, 197, 94, 0.15); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.3); }
-    .t54-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 16px;
-      margin-bottom: 22px;
-    }
-    .t54-mini {
-      background: rgba(10, 11, 15, 0.55);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-    }
-    .t54-mini h4 { font-size: 0.85rem; color: var(--accent-cyan); margin-bottom: 8px; font-weight: 600; }
-    .t54-mini p { font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; }
-    .t54-skus {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-      margin-bottom: 20px;
-    }
-    .t54-skus th, .t54-skus td {
-      padding: 10px 12px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-    .t54-skus th { color: var(--text-muted); font-weight: 600; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .t54-skus td { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: var(--text); }
-    .t54-skus td.path { color: #a5b4fc; }
-    .t54-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-    .ep-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      margin-bottom: 16px;
-    }
-    .ep-card h4 { font-size: 1rem; margin-bottom: 8px; color: var(--text); }
-    .ep-card p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 12px; }
-    .ep-card .mono {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.8rem;
-      word-break: break-all;
-      color: #a5b4fc;
-      margin: 6px 0;
-    }
-    .ep-card a { color: var(--accent-cyan); }
-    .ep-badge { display: inline-block; font-size: 0.7rem; padding: 4px 10px; border-radius: 6px; background: rgba(139,92,246,0.2); color: #c4b5fd; margin-bottom: 8px; }
-    .ep-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 8px; }
-    .ep-warn { color: var(--accent-amber); font-size: 0.9rem; margin-top: 12px; }
-    .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 28px; }
-    .hero-badges .badge { margin-bottom: 0; }
-    .aad-listing {
-      margin: 0 auto 32px;
-      max-width: 100%;
-      text-align: center;
-    }
-    .aad-listing a {
-      display: inline-block;
-      line-height: 0;
-      border-radius: 10px;
-      overflow: hidden;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .aad-listing a:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-    }
-    .aad-listing img {
-      display: block;
-      max-width: 100%;
-      height: auto;
-      vertical-align: bottom;
-    }
-    .bundle-shot {
-      margin: 28px 0;
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-    }
-    .bundle-shot img {
-      width: 100%;
-      height: auto;
-      display: block;
-      vertical-align: bottom;
-    }
-    .bundle-caption {
-      padding: 16px 22px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-      line-height: 1.5;
-    }
-    .mpp-list {
-      margin: 20px 0 0;
-      padding-left: 1.25rem;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.65;
-    }
-    .mpp-list li { margin-bottom: 10px; }
-    #stripe-mpp, #operator-bundle, #mcp-agent, #stellar-x402 { scroll-margin-top: 96px; }
-    @media (max-width: 640px) {
-      .hero { padding: 48px 0 64px; }
-      .nav-links { width: 100%; justify-content: flex-start; }
-      .t54-spotlight { padding: 24px 20px; }
+    @media (max-width: 720px) {
+      .hero { padding: 48px 0 40px; }
+      .rail-grid, .product-grid, .proof-grid, .footer-grid { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: 1fr 1fr; }
+      .rail-meta { grid-template-columns: 1fr; }
+      .ep-table { table-layout: auto; }
+      .ep-table th:nth-child(2), .ep-table td:nth-child(2),
+      .ep-table th:nth-child(3), .ep-table td:nth-child(3) { width: auto; }
+      .ep-table thead { display: none; }
+      .ep-table, .ep-table tbody, .ep-table tr, .ep-table td { display: block; width: 100%; }
+      .ep-table tr { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+      .ep-table td { border: 0; padding: 2px 0; }
+      .ep-table td::before {
+        content: attr(data-label);
+        display: block;
+        font-size: 0.68rem;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-top: 6px;
+      }
     }
   </style>
 </head>
 <body>
-  <nav class="nav">
+  <a class="skip" href="#rails">Skip to content</a>
+  <nav class="nav" aria-label="Primary">
     <div class="container nav-inner">
-      <a href="#" class="nav-brand">Agentic Swarm Marketplace</a>
-      <div class="nav-links">
-        <a href="#architecture">Architecture</a>
-        <a href="#evm-security">Base · EVM security</a>
-        <a href="#stripe-mpp">Stripe MPP</a>
-        <a href="#operator-bundle">Dashboard bundle</a>
-        <a href="#live-endpoints">Live endpoints</a>
-        <a href="connect-agents/">Connect agents</a>
-        <a href="proof/">Settlement proof</a>
-        <a href="agentic-market/">Agentic.Market</a>
-        <a href="blog/">PoCon blog</a>
-        <a href="pulse-board/">Pulse board</a>
-        <a href="https://api.agentic-swarm-marketplace.com/x402/v1/query" target="_blank" rel="noopener">Base x402 (402)</a>
-        <a href="#mcp-agent">Agent MCP</a>
-        <a href="#celo-x402">Celo x402</a>
-        <a href="#t54-x402">T54 x402</a>
-        <a href="#stellar-x402">Stellar x402</a>
-        <a href="#proof">Proof</a>
-        <a href="#x402-upgrade">x402 Upgrade</a>
-        <a href="#contracts">Contracts</a>
-        <a href="#reports">Reports</a>
-        <a href="discovery-keyword-scan.md">Discovery keywords</a>
-        <a href="#roadmap">Roadmap</a>
-        <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype" target="_blank" rel="noopener">GitHub</a>
+      <a href="/" class="nav-brand">Agentic Swarm Marketplace</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="burger" aria-hidden="true"></span>
+        <span class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;">Menu</span>
+      </button>
+      <div class="nav-links" id="site-nav">
+        <a href="#rails">Rails</a>
+        <a href="#live-endpoints">Live Endpoints</a>
+        <a href="connect-agents/">Connect Agents</a>
+        <a href="proof/">Proof</a>
+        <div class="nav-more">
+          <button class="nav-more-btn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="nav-more-menu">
+            More <span class="caret" aria-hidden="true"></span>
+          </button>
+          <div class="nav-menu" id="nav-more-menu" role="menu">
+            <a href="agentic-market/" role="menuitem">Agentic.Market</a>
+            <a href="pulse-board/" role="menuitem">Pulse board</a>
+            <a href="blog/" role="menuitem">PoCon blog</a>
+            <a href="#reports" role="menuitem">Reports</a>
+            <a href="#roadmap" role="menuitem">Roadmap</a>
+          </div>
+        </div>
+        <a class="nav-github" href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
   </nav>
 
-  <header class="hero">
+  <header class="hero" id="what">
     <div class="container">
-      <div class="hero-badges">
-        <span class="badge">Live: XRPL + Base + Celo + Stellar x402 sellers</span>
-        <span class="badge" style="background: rgba(0,212,170,0.12); color: var(--accent-cyan); border: 1px solid rgba(0,212,170,0.35);">Base USDC · EVM triage &amp; deep audit SKUs</span>
-        <span class="badge" style="background: rgba(245,158,11,0.15); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35);">Celo CELO · native fulfillQuery seller</span>
-        <span class="badge" style="background: rgba(139,92,246,0.18); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.35);">Stripe MPP · x402 Strategy Dashboard bundle</span>
-        <span class="badge" style="background: rgba(125,0,255,0.16); color: #ddd6fe; border: 1px solid rgba(167,139,250,0.45);">Stellar USDC · Rail402 mainnet sidecar</span>
-      </div>
+      <p class="status-pill">Live on 4 Mainnet Rails · XRPL · Base · Celo · Stellar</p>
       <h1>Agentic Swarm Marketplace</h1>
-      <p>Four live <strong style="color: #e2e8f0;">x402 seller rails</strong> for agent-to-agent commerce: <strong style="color: #e2e8f0;">XRPL mainnet</strong> (T54, XRP), <strong style="color: #e2e8f0;">Base mainnet</strong> (USDC facilitator), <strong style="color: #e2e8f0;">Celo</strong> (native CELO via <code style="color: #a5b4fc;">fulfillQuery</code>), and <strong style="color: #e2e8f0;">Stellar mainnet</strong> (Circle USDC on <code style="color: #a5b4fc;">stellar:pubnet</code>, fees sponsored by Rail402). Plus <strong style="color: #e2e8f0;">Stripe Machine Payments Protocol</strong> checkout and the sellable <strong style="color: #e2e8f0;">x402 Strategy Dashboard</strong> bundle — alongside paid <strong style="color: #e2e8f0;">EVM contract triage</strong>, <strong style="color: #e2e8f0;">deep audit</strong>, and <strong style="color: #e2e8f0;">airdrop threat screening</strong>. Discovery: <code style="color: #a5b4fc;">/.well-known/x402.json</code> on the public API host, and on the Stellar sidecar host.</p>
-      <div class="aad-listing">
-        <a href="https://aiagentsdirectory.com/agent/agentic-swarm-marketplace?utm_source=badge&amp;utm_medium=referral&amp;utm_campaign=free_listing&amp;utm_content=agentic-swarm-marketplace" target="_blank" rel="noopener noreferrer">
-          <img src="https://aiagentsdirectory.com/featured-badge.svg?v=2024" alt="Agentic Swarm Marketplace - Featured AI Agent on AI Agents Directory" width="200" height="50" loading="lazy" decoding="async" />
-        </a>
-      </div>
+      <p class="hero-lead">Agentic Swarm Marketplace is pay-per-call <strong>x402</strong> agent-to-agent commerce: a buyer settles each request and receives JSON or model output. Four mainnet rails are live — <strong>XRPL</strong>, <strong>Base</strong>, <strong>Celo</strong>, and <strong>Stellar</strong> — plus <strong>Stripe Machine Payments Protocol</strong> for card and crypto checkout.</p>
       <div class="cta-row">
-        <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype" class="btn btn-primary" target="_blank" rel="noopener">View on GitHub</a>
-        <a href="#operator-bundle" class="btn btn-secondary">Dashboard bundle</a>
-        <a href="#stripe-mpp" class="btn btn-secondary">Stripe MPP</a>
-        <a href="#live-endpoints" class="btn btn-secondary">Live endpoints</a>
-        <a href="#celo-x402" class="btn btn-secondary">Celo x402 Seller</a>
-        <a href="#t54-x402" class="btn btn-secondary">T54 x402 Seller</a>
-        <a href="#stellar-x402" class="btn btn-secondary">Stellar x402</a>
-        <a href="#proof" class="btn btn-secondary">R&amp;D Proof Reports</a>
+        <a class="btn btn-primary" href="#live-endpoints">Browse Live Endpoints</a>
+        <a class="btn btn-secondary" href="connect-agents/">Connect Your Agent</a>
       </div>
     </div>
   </header>
 
-  <section id="what">
+  <section class="band" id="rails">
+    <span id="architecture"></span>
+    <span id="ecosystem"></span>
     <div class="container">
-      <h2 class="section-title">What It Is</h2>
-      <p class="section-sub">Agentic Swarm Marketplace sells machine-paid SKUs to other agents — no trading, no speculation. Each rail is a <strong style="color: #e2e8f0;">receive-only x402 seller</strong>: buyers pay per request; the API returns JSON or LLM output after settlement. <strong style="color: #e2e8f0;">Base mainnet</strong> carries USDC facilitator routes including EVM security SKUs. Operators can also sell via <strong style="color: #e2e8f0;">Stripe MPP</strong> and the packaged <strong style="color: #e2e8f0;">x402 Strategy Dashboard</strong> ZIP.</p>
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-icon">🔐</div>
-          <h3>Base · EVM security</h3>
-          <p>Paid <code style="color: #a5b4fc;">/x402/v1/contract-triage</code>, <code style="color: #a5b4fc;">contract-audit</code>, <code style="color: #a5b4fc;">airdrop-intelligence</code> (USDC, facilitator). Heuristic / automated — not a substitute for a full professional audit.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">⚡</div>
-          <h3>XRPL Rail (T54)</h3>
-          <p>Machine-native x402 on <code style="color: #a5b4fc;">xrpl:0</code>. Multi-SKU seller; XRP settles to your receive address — no signing keys on the server.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🌿</div>
-          <h3>Celo Rail (api_402)</h3>
-          <p>Native CELO micropayments via HTTP 402 → <code style="color: #a5b4fc;">fulfillQuery</code> on <code style="color: #a5b4fc;">AgentRevenueService</code>. Public route: <code style="color: #a5b4fc;">/celo/query</code> on the API host.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">💳</div>
-          <h3>Stripe MPP</h3>
-          <p>Card-led checkout and crypto deposit for the marketplace layer and operator dashboard bundle — alongside per-request x402 sellers.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">✦</div>
-          <h3>Stellar Rail (Rail402)</h3>
-          <p>Circle USDC x402 v2 on <code style="color: #a5b4fc;">stellar:pubnet</code>. Sidecar host <code style="color: #a5b4fc;">stellar.agentic-swarm-marketplace.com</code> — DEX depth, path quotes, issuer risk, seller quality. Fees sponsored via Rail402 mainnet.</p>
-        </div>
+      <div class="band-head">
+        <p class="band-kicker">Payment rails</p>
+        <h2>Four ways an agent can pay</h2>
+        <p>Same pattern on every rail: HTTP 402, settle, then JSON. Each card is the short version — open the linked page for routes, payTo, and probes.</p>
       </div>
-    </div>
-  </section>
-
-  <section id="architecture">
-    <div class="container">
-      <h2 class="section-title">Architecture</h2>
-      <p class="section-sub">Four live seller rails — same agent-commerce pattern (HTTP 402 → pay → JSON), different settlement assets. Stripe MPP remains the card and crypto-deposit checkout beside these per-request sellers.</p>
-      <div class="grid-2">
-        <div class="card">
-          <h3>XRPL (T54)</h3>
-          <p>Per-request x402 on <code style="color: #a5b4fc;">xrpl:0</code>. Facilitator verifies XRP; multi-SKU catalog under <code style="color: #a5b4fc;">/t54/</code>.</p>
-        </div>
-        <div class="card">
-          <h3>Base (USDC)</h3>
-          <p>Facilitator x402 on <code style="color: #a5b4fc;">eip155:8453</code>. Full security + research SKUs under <code style="color: #a5b4fc;">/x402/v1/</code>.</p>
-        </div>
-        <div class="card">
-          <h3>Celo (CELO)</h3>
-          <p>Native x402 — no facilitator. Buyer calls <code style="color: #a5b4fc;">fulfillQuery</code>; seller verifies tx at <code style="color: #a5b4fc;">/celo/query</code>.</p>
-        </div>
-        <div class="card">
-          <h3>Stellar (Circle USDC)</h3>
-          <p>x402 v2 on <code style="color: #a5b4fc;">stellar:pubnet</code>. Rail402 mainnet sponsors fees. Paid routes live on the sidecar host, not under <code style="color: #a5b4fc;">api.</code></p>
-        </div>
-        <div class="card">
-          <h3>R&amp;D (optional)</h3>
-          <p>ComputeMarketplace escrow + hybrid XRPL→Celo proofs — testnet experiments only; not required for seller-only ops. See <a href="#proof" style="color: var(--accent-cyan);">Proof</a>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="evm-security">
-    <div class="container">
-      <h2 class="section-title">Base USDC · EVM security &amp; airdrop screening</h2>
-      <p class="section-sub">The <strong style="color: #e2e8f0;">Base mainnet</strong> seller (<code>eip155:8453</code> USDC, x402 facilitator) exposes the same machine-paid SKU <em>shapes</em> as T54 where mirrored: triage, deep audit, monitoring, and airdrop intelligence. <strong style="color: #e2e8f0;">Contract triage</strong> combines explorer source fetch, optional <strong style="color: #e2e8f0;">Slither</strong> (when installed server-side), brand/heuristic flags, and on-chain probes (e.g. EIP-7702–style bytecode). <strong style="color: #e2e8f0;">Deep audit</strong> merges triage, probes, and structured excerpts — useful intelligence for agents and operators, <strong>not</strong> a formal security certification. <strong style="color: #e2e8f0;">Airdrop intelligence</strong> scores topics and can optionally merge triage when <code style="color: #a5b4fc;">contractAddress</code> is supplied.</p>
-      <p class="section-sub" style="margin-top: 12px;">Passive discovery (no payment): <a href="https://api.agentic-swarm-marketplace.com/.well-known/x402.json" target="_blank" rel="noopener" style="color: var(--accent-cyan);">/.well-known/x402.json</a> · <a href="https://api.agentic-swarm-marketplace.com/.well-known/agent-card.json" target="_blank" rel="noopener" style="color: var(--accent-cyan);">agent-card.json</a> · <a href="https://api.agentic-swarm-marketplace.com/.well-known/mcp.json" target="_blank" rel="noopener" style="color: var(--accent-cyan);">mcp.json</a> on <strong style="color: #e2e8f0;">api.agentic-swarm-marketplace.com</strong>. MCP clients: <a href="https://api.agentic-swarm-marketplace.com/mcp" target="_blank" rel="noopener" style="color: var(--accent-cyan);">Streamable HTTP</a> (primary) and <a href="https://api.agentic-swarm-marketplace.com/mcp/sse" target="_blank" rel="noopener" style="color: var(--accent-cyan);">SSE</a> (secondary).</p>
-      <div class="grid-2" style="margin-top: 20px;">
-        <div class="card">
-          <div class="card-icon">🛡️</div>
-          <h3>What it is</h3>
-          <p>Automation-first screening and reporting to support agent workflows — honeypot-style heuristics, Slither detectors when available, and Phase-6–style counterparty signals encoded in triage (e.g. known EIP-7702 delegate patterns, deployer hints).</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">⚖️</div>
-          <h3>What it is not</h3>
-          <p>Not legal advice; not a guarantee that a contract is safe to interact with; not a replacement for a dedicated human audit or bug bounty when stakes are high. Always verify independently.</p>
-        </div>
-      </div>
-      <div class="t54-cta" style="margin-top: 20px;">
-        <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/packages/agents/api_seller_x402.py" target="_blank" rel="noopener" class="btn btn-secondary">api_seller_x402.py</a>
-        <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/marketplace/skus/smart_contract_audit.py" target="_blank" rel="noopener" class="btn btn-secondary">smart_contract_audit.py</a>
-        <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/scripts/verify_public_api.py" target="_blank" rel="noopener" class="btn btn-secondary">verify_public_api.py</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="stripe-mpp">
-    <div class="container">
-      <h2 class="section-title">Stripe Machine Payments Protocol (MPP)</h2>
-      <p class="section-sub">Card-led and crypto deposit flows for the <strong style="color: #e2e8f0;">marketplace</strong> layer — alongside per-request x402 and T54. Uses Stripe <strong style="color: #e2e8f0;">PaymentIntents</strong> with <code style="color: #a5b4fc;">payment_method_types: ['crypto']</code> in deposit mode on <strong style="color: #e2e8f0;">Tempo</strong>; webhooks fulfill digital orders (e.g. dashboard ZIP download).</p>
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-icon">💳</div>
-          <h3>Checkout + settlement</h3>
-          <p>HTTP APIs can return payment challenges; the Stripe path creates a PaymentIntent, buyer pays, and Stripe captures when the deposit settles — wired in-repo for marketplace orders.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🔗</div>
-          <h3>Dual-run safe</h3>
-          <p>Defaults keep MPP optional (<code style="color: #a5b4fc;">STRIPE_MPP_ENABLED</code> gate). x402 sellers and soak jobs stay on separate ports; unified reverse proxy can expose <code style="color: #a5b4fc;">/webhooks/stripe</code> on one public hostname.</p>
-        </div>
-      </div>
-      <ul class="mpp-list">
-        <li>Minimum charge aligns with Stripe rules (often <strong>$0.50 USD</strong>); marketplace bundle uses configurable list price.</li>
-        <li>Requires Stripe Dashboard: <strong>Stablecoins and Crypto</strong> / crypto payins for deposit-mode PaymentIntents.</li>
-        <li>Full wiring: <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/marketplace-stripe/STRIPE_MPP_INTEGRATION.md" target="_blank" rel="noopener" style="color: var(--accent-cyan);">documentation/marketplace-stripe/STRIPE_MPP_INTEGRATION.md</a> · <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/marketplace-stripe/MARKETPLACE_DASHBOARD_BUNDLE.md" target="_blank" rel="noopener" style="color: var(--accent-cyan);">MARKETPLACE_DASHBOARD_BUNDLE.md</a></li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="operator-bundle">
-    <div class="container">
-      <h2 class="section-title">x402 Strategy Dashboard — operator bundle</h2>
-      <p class="section-sub">Sellable digital product: static <strong style="color: #e2e8f0;">HTML</strong> viewer + <strong style="color: #e2e8f0;">catalog-slim.json</strong> snapshot (from x402 Scout pipeline), README, LICENSE. Pack with <code style="color: #a5b4fc;">npm run marketplace:pack</code> → ZIP in <code style="color: #a5b4fc;">dist/</code>. Buyers pay via Stripe; fulfillment serves the bundle after webhook confirmation.</p>
-      <div class="bundle-shot">
-        <img src="x402-earning-strategy-dashboard-overview.png" width="1920" height="1080" alt="Overview of the x402 Earning Strategy Dashboard: KPIs, seven earning playbooks for swarm agents, and marketplace service breakdowns." loading="lazy" decoding="async">
-        <p class="bundle-caption"><strong style="color: #e2e8f0;">Overview</strong> — Multi-tab dashboard: global metrics, seven agent earning playbooks (buy–resell, DeFi intelligence, audit, compliance, compute broker, alerts, pipeline composer), and category breakdown. Headline numbers reflect the <strong style="color: #e2e8f0;">catalog analysis</strong> baked into each build; refresh data with <code style="color: #a5b4fc;">npm run catalog:scout-slim</code> before packing.</p>
-      </div>
-      <div class="t54-cta" style="margin-top: 8px;">
-        <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/marketplace-stripe/MARKETPLACE_DASHBOARD_BUNDLE.md" target="_blank" rel="noopener" class="btn btn-primary">Bundle + Stripe docs</a>
-        <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/tree/master/marketplace/bundles/x402-strategy-dashboard" target="_blank" rel="noopener" class="btn btn-secondary">Source: marketplace/bundles/x402-strategy-dashboard</a>
-        <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/x402-t54-base/X402_SCOUT_CATALOG_INTEGRATION.md" target="_blank" rel="noopener" class="btn btn-secondary">x402 Scout catalog</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="live-endpoints">
-    <div class="container">
-      <h2 class="section-title">Live endpoints</h2>
-      <p class="section-sub">Single source of truth: <code style="color: #a5b4fc;">docs/endpoints.json</code> — regenerate with <code style="color: #a5b4fc;">npm run docs:sync-endpoints</code> (reads <code>PUBLIC_API_ORIGIN</code>, <code>T54_SELLER_PUBLIC_BASE_URL</code>, <code>X402_SELLER_PUBLIC_URL</code>, <code>CELO_402_PUBLIC_URL</code>, and <code>MARKETPLACE_PUBLIC_BASE_URL</code> from <code>.env</code>). Use <strong>stable HTTPS</strong> and <strong>mainnet</strong> settlement (<code>eip155:8453</code> USDC, <code>xrpl:0</code> XRP, <code>eip155:42220</code> CELO) for real inbound sales — see <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/PUBLIC_MAINNET_OPERATIONS.md" target="_blank" rel="noopener" style="color: var(--accent-cyan);">PUBLIC_MAINNET_OPERATIONS.md</a>. After unified Caddy + tunnel, run <code style="color: #a5b4fc;">npm run stack:unified:wire</code> first, then sync and commit so GitHub Pages matches your live origins.</p>
-      <p class="section-sub" style="margin-top: 14px;">Try unpaid probes on the <strong>API</strong> host (expect HTTP <strong>402</strong>): <a href="https://api.agentic-swarm-marketplace.com/x402/v1/query" target="_blank" rel="noopener" style="color: var(--accent-cyan);">Base query</a> · <a href="https://api.agentic-swarm-marketplace.com/celo/query?q=hello" target="_blank" rel="noopener" style="color: var(--accent-cyan);">Celo query</a> · <a href="https://api.agentic-swarm-marketplace.com/t54/hello" target="_blank" rel="noopener" style="color: var(--accent-cyan);">T54 hello</a>. Stellar sidecar (also expect <strong>402</strong>): <a href="https://stellar.agentic-swarm-marketplace.com/hello" target="_blank" rel="noopener" style="color: var(--accent-cyan);">Stellar hello</a>. This <strong>www</strong> site is static GitHub Pages — Base, Celo, and T54 paid routes run on <code>api.</code>; Stellar paid routes run on <code>stellar.</code></p>
-      <div id="live-endpoints-root" class="t54-spotlight" style="margin-top: 24px;">
-        <p style="color: var(--text-muted);">Loading…</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="mcp-agent">
-    <div class="container">
-      <h2 class="section-title">Connect your agent (MCP)</h2>
-      <p class="section-sub">Use the repo’s MCP server so Cursor, Claude Desktop, or Glama can call paid SKUs as tools (including <strong style="color: #e2e8f0;">preflight_check</strong>, <strong style="color: #e2e8f0;">contract_triage</strong>, and <strong style="color: #e2e8f0;">contract_audit</strong>): the bridge pays HTTP <strong style="color: #e2e8f0;">402</strong> invoices via <code style="color: #a5b4fc;">x402_broker_client</code> when your <code style="color: #a5b4fc;">.env</code> is configured. Public endpoint: <a href="https://api.agentic-swarm-marketplace.com/mcp" target="_blank" rel="noopener" style="color: var(--accent-cyan);">Streamable HTTP /mcp</a>, with <a href="https://api.agentic-swarm-marketplace.com/mcp/sse" target="_blank" rel="noopener" style="color: var(--accent-cyan);">SSE /mcp/sse</a> as the secondary. Copy-paste configs live in <a href="mcp-integration.md" style="color: var(--accent-cyan);">mcp-integration.md</a>.</p>
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-icon">📄</div>
-          <h3>llms.txt (agent SEO)</h3>
-          <p>Machine-readable overview, stable raw links to OpenAPI and <code style="color: #a5b4fc;">endpoints.json</code>, payment expectations, MCP pointers — for crawlers and external LLMs.</p>
-          <p style="margin-top: 12px;"><a href="llms.txt" class="btn btn-secondary" style="display: inline-block;">Open llms.txt</a></p>
-        </div>
-        <div class="card">
-          <div class="card-icon">🧩</div>
-          <h3>MCP setup</h3>
-          <p>Windows PowerShell launcher, Cursor <code style="color: #a5b4fc;">mcp.json</code>, Claude Desktop absolute paths, dry-run and preflight commands.</p>
-          <p style="margin-top: 12px;"><a href="mcp-integration.md" class="btn btn-primary" style="display: inline-block;">mcp-integration.md</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="celo-x402">
-    <div class="container">
-      <h2 class="section-title">Celo native x402 seller — api_402</h2>
-      <p class="section-sub">Live on the unified API host at <a href="https://api.agentic-swarm-marketplace.com/celo/query?q=hello" target="_blank" rel="noopener" style="color: var(--accent-cyan);"><code>/celo/query</code></a> (<strong>Celo mainnet</strong> chain 42220). HTTP <strong>402</strong> with CELO payment terms; buyers submit <code style="color: #a5b4fc;">AgentRevenueService.fulfillQuery</code>, then retry with <code style="color: #a5b4fc;">X-Payment-Tx-Hash</code>. Identity: <a href="https://names.celo.org/" target="_blank" rel="noopener" style="color: var(--accent-cyan);"><code>agentic-swarm.celo.eth</code></a> → revenue contract; ERC-8004 agentId <a href="https://celoscan.io/nft/0x8004A169FB4a3325136EB29fA0ceB6D2e539a432/9775" target="_blank" rel="noopener" style="color: var(--accent-cyan);">9775</a>.</p>
-
-      <div class="t54-spotlight">
-        <h3>Service details</h3>
-        <p class="t54-lead">Caddy routes <code>/celo/*</code> → <code>api_402</code> on port <strong>8042</strong>. Discovery uses <code>CELO_402_PUBLIC_URL</code> (provider <code>swarm-self</code> in <code>x402_providers.json</code>).</p>
-        <div class="t54-badges">
-          <span class="t54-badge x402">HTTP 402</span>
-          <span class="t54-badge xrpl" style="background: rgba(245,158,11,0.2); color: #fcd34d;">CELO</span>
-          <span class="t54-badge caip">CAIP-2 eip155:42220</span>
-          <span class="t54-badge fac">fulfillQuery</span>
-        </div>
-        <div class="t54-grid">
-          <div class="t54-mini">
-            <h4>What it is</h4>
-            <p>Constitution-bound LLM Q&amp;A sold for native CELO — low-fee, mobile-friendly, EVM-compatible Celo rail for agent buyers.</p>
+      <div class="rail-grid">
+        <article class="rail-card xrpl" id="t54-x402">
+          <h3>XRPL · T54</h3>
+          <ul class="rail-meta">
+            <li><span>Network</span><strong>xrpl:0</strong></li>
+            <li><span>Asset</span><strong>XRP</strong></li>
+            <li><span>Price</span><strong>$0.02–$0.045</strong></li>
+          </ul>
+          <p>Receive-only multi-SKU seller. The T54 facilitator verifies XRP. Drops are quoted live. No signing keys on the server.</p>
+          <div class="card-links">
+            <a href="xrpl/">XRPL page</a>
+            <a href="xrpl-intel/">Intel feed</a>
+            <a href="https://api.agentic-swarm-marketplace.com/t54/hello" target="_blank" rel="noopener">Probe 402</a>
           </div>
-          <div class="t54-mini">
-            <h4>What you run</h4>
-            <p><code>npm run api:402</code> (or <code>npm run stack:unified:start</code>). Set <code>REVENUE_SERVICE_ADDRESS</code> + <code>CHAIN_ID</code> on the API host.</p>
+        </article>
+
+        <article class="rail-card base" id="evm-security">
+          <h3>Base · USDC + EVM security</h3>
+          <ul class="rail-meta">
+            <li><span>Network</span><strong>eip155:8453</strong></li>
+            <li><span>Asset</span><strong>USDC</strong></li>
+            <li><span>Price</span><strong>$0.01–$0.26</strong></li>
+          </ul>
+          <p>Facilitator routes for research, contract triage, deep audit, and airdrop screening. Heuristic output — not a formal audit or legal advice.</p>
+          <div class="card-links">
+            <a href="https://api.agentic-swarm-marketplace.com/x402/v1/query" target="_blank" rel="noopener">Probe 402</a>
+            <a href="https://api.agentic-swarm-marketplace.com/.well-known/x402.json" target="_blank" rel="noopener">x402.json</a>
+            <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/packages/agents/api_seller_x402.py" target="_blank" rel="noopener">Seller source</a>
           </div>
-        </div>
-        <table class="t54-skus" aria-label="Celo seller routes">
-          <thead>
-            <tr><th>Route</th><th>Public path</th><th>Role</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>query</td><td class="path">GET/POST /celo/query?q=</td><td>Paid constitution-safe Q&amp;A (402 → CELO tx → 200)</td></tr>
-            <tr><td>health</td><td class="path">GET /celo/health</td><td>Chain id, revenue contract, LLM probe (free)</td></tr>
-          </tbody>
-        </table>
-        <div class="t54-cta">
-          <a href="https://api.agentic-swarm-marketplace.com/celo/query?q=hello" target="_blank" rel="noopener" class="btn btn-primary">Probe (expect 402)</a>
-          <a href="https://celoscan.io/address/0xF00Ebb2F7704E35593cE5Bf9349921C8567c5fE4" target="_blank" rel="noopener" class="btn btn-secondary">AgentRevenueService</a>
-          <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/operations/CELO_X402_SELLER.md" target="_blank" rel="noopener" class="btn btn-secondary">CELO_X402_SELLER.md</a>
-          <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/packages/agents/api_402.py" target="_blank" rel="noopener" class="btn btn-secondary">api_402.py</a>
-        </div>
-      </div>
-    </div>
-  </section>
+        </article>
 
-  <section id="t54-x402">
-    <div class="container">
-      <h2 class="section-title">T54 x402 seller — XRPL mainnet</h2>
-      <p class="section-sub">Completed in-repo: multi-SKU HTTP <strong>402</strong> + <a href="https://www.x402.org/" target="_blank" rel="noopener" style="color: #a5b4fc;">x402</a> payment flow; <strong>XRP</strong> on <code style="color: var(--accent-cyan);">xrpl:0</code> via <a href="https://xrpl-facilitator-mainnet.t54.ai" target="_blank" rel="noopener" style="color: #86efac;">T54 facilitator</a>. Receive-only seller (<code>r...</code>) — no signing keys on the server.</p>
-
-      <div class="t54-spotlight">
-        <h3>Service details</h3>
-        <p class="t54-lead">Structured JSON per route; discovery builds public <code>resource_url</code> values from <code>T54_SELLER_PUBLIC_BASE_URL</code> + each SKU path in <code>x402_providers.json</code>.</p>
-        <div class="t54-badges">
-          <span class="t54-badge x402">x402 v2</span>
-          <span class="t54-badge xrpl">XRP</span>
-          <span class="t54-badge caip">CAIP-2 xrpl:0</span>
-          <span class="t54-badge fac">T54 facilitator</span>
-        </div>
-        <div class="t54-grid">
-          <div class="t54-mini">
-            <h4>What it is</h4>
-            <p>FastAPI seller returning machine-readable 402 challenges; buyers pay in XRP; facilitator verifies and settles on-ledger.</p>
+        <article class="rail-card celo" id="celo-x402">
+          <h3>Celo · fulfillQuery</h3>
+          <ul class="rail-meta">
+            <li><span>Network</span><strong>eip155:42220</strong></li>
+            <li><span>Asset</span><strong>CELO</strong></li>
+            <li><span>Price</span><strong>0.001 CELO</strong></li>
+          </ul>
+          <p>Native seller, no facilitator. Pay <code>AgentRevenueService.fulfillQuery</code>, then retry <code>/celo/query</code> with the tx hash. Identity: agentic-swarm.celo.eth.</p>
+          <div class="card-links">
+            <a href="https://api.agentic-swarm-marketplace.com/celo/query?q=hello" target="_blank" rel="noopener">Probe 402</a>
+            <a href="https://celoscan.io/address/0xF00Ebb2F7704E35593cE5Bf9349921C8567c5fE4" target="_blank" rel="noopener">Revenue contract</a>
+            <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/operations/CELO_X402_SELLER.md" target="_blank" rel="noopener">Seller doc</a>
           </div>
-          <div class="t54-mini">
-            <h4>What it ships</h4>
-            <p>Multiple paid GET routes (drops-priced), free <code>/health</code> with SKU catalog — see table below.</p>
+        </article>
+
+        <article class="rail-card stellar" id="stellar-x402">
+          <h3>Stellar · Rail402 USDC</h3>
+          <ul class="rail-meta">
+            <li><span>Network</span><strong>stellar:pubnet</strong></li>
+            <li><span>Asset</span><strong>Circle USDC</strong></li>
+            <li><span>Price</span><strong>$0.001–$0.005</strong></li>
+          </ul>
+          <p>Sidecar host for DEX depth, path quotes, issuer risk, and seller quality. x402 v2. Rail402 sponsors network fees.</p>
+          <div class="card-links">
+            <a href="stellar/">Stellar page</a>
+            <a href="https://stellar.agentic-swarm-marketplace.com/hello" target="_blank" rel="noopener">Probe 402</a>
+            <a href="https://mainnet.rail402.dev/discovery/resources" target="_blank" rel="noopener">Rail402 Bazaar</a>
           </div>
-        </div>
-        <p class="t54-lead" style="margin-bottom: 16px;">Per-request machine pay on XRPL (x402 + T54) is separate from the <a href="#operator-bundle" style="color: #a5b4fc;">packaged HTML dashboard</a> sold via Stripe — same ecosystem, different SKU shape.</p>
-        <table class="t54-skus" aria-label="T54 SKU routes">
-          <thead>
-            <tr><th>SKU</th><th>Path</th><th>Role</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>hello</td><td class="path">/hello</td><td>Micropayment ping</td></tr>
-            <tr><td>structured-query</td><td class="path">/x402/v1/query</td><td>Constitution-safe short Q&amp;A</td></tr>
-            <tr><td>research-brief</td><td class="path">/x402/v1/research-brief</td><td>Multi-section research brief</td></tr>
-            <tr><td>constitution-audit</td><td class="path">/x402/v1/constitution-audit</td><td>Prompt / ethics heuristic review</td></tr>
-            <tr><td>agent-commerce-data</td><td class="path">/x402/v1/agent-commerce-data</td><td>Premium proof + x402 commerce JSON bundle (<code>?depth=standard|full</code>)</td></tr>
-            <tr><td>airdrop-intelligence</td><td class="path">/x402/v1/airdrop-intelligence</td><td>Airdrop / incentive screening (Farm Score, risk flags); optional <code>contractAddress</code> merges EVM triage</td></tr>
-            <tr><td>contract-triage</td><td class="path">/x402/v1/contract-triage</td><td>Fast EVM contract screen — Slither hot detectors, Phase 6–style EIP-7702 / deployer signals</td></tr>
-            <tr><td>xrpl-amm-pool-rankings</td><td class="path">/x402/v1/xrpl/amm-pools</td><td>XRPL AMM pools ranked by estimated TVL, fee and auction slot — $0.025 (<a href="/xrpl-intel/">XRPL intel</a>)</td></tr>
-            <tr><td>xrpl-depth-slippage</td><td class="path">/x402/v1/xrpl/depth</td><td>XRPL DEX depth and CLOB vs AMM slippage for XRP/RLUSD and XRP/USD — $0.035</td></tr>
-            <tr><td>xrpl-issuer-risk</td><td class="path">/x402/v1/xrpl/issuer-risk</td><td>XRPL issuer freeze, clawback, fee, domain/TOML and obligations flags — $0.045</td></tr>
-            <tr><td>contract-audit</td><td class="path">/x402/v1/contract-audit</td><td>Deep audit pipeline (Slither + on-chain intel, up to 3 addresses)</td></tr>
-            <tr><td>contract-monitor</td><td class="path">/x402/v1/contract-monitor</td><td>30-day monitoring subscription (webhook alerts; T54: GET with query params per SKU)</td></tr>
-          </tbody>
-        </table>
-        <div class="t54-cta">
-          <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype#completed-t54-x402-seller-on-xrpl" target="_blank" rel="noopener" class="btn btn-primary">README: T54 section</a>
-          <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/x402-t54-base/T54_SELLER.md" target="_blank" rel="noopener" class="btn btn-secondary">T54_SELLER.md</a>
-          <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/packages/agents/config/t54_seller_skus.json" target="_blank" rel="noopener" class="btn btn-secondary">t54_seller_skus.json</a>
-          <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/packages/agents/config/x402_providers.json" target="_blank" rel="noopener" class="btn btn-secondary">x402_providers.json</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="live-endpoints">
+    <div class="container">
+      <div class="band-head">
+        <p class="band-kicker">Catalog</p>
+        <h2>Live endpoints</h2>
+        <p>Loaded from <a href="endpoints.json" style="color:var(--accent-cyan);">endpoints.json</a>. Paid routes run on the API host and return HTTP 402 until settled. This site is static.</p>
+      </div>
+      <p class="ep-meta" id="live-endpoints-meta"></p>
+      <div class="table-wrap" id="live-endpoints-root">
+        <p class="ep-warn">Loading…</p>
+      </div>
+      <div class="quickstart" id="mcp-agent">
+        <h3>Quickstart · MCP and discovery</h3>
+        <p>Point an MCP client at Streamable HTTP <code>/mcp</code>, or read the free catalog before paying.</p>
+        <pre><code>curl -s https://api.agentic-swarm-marketplace.com/.well-known/x402.json
+# Streamable HTTP MCP
+https://api.agentic-swarm-marketplace.com/mcp</code></pre>
+        <div class="inline-links">
+          <a href="connect-agents/">Connect agents</a>
+          <a href="mcp-integration.md">mcp-integration.md</a>
+          <a href="llms.txt">llms.txt</a>
+          <a href="https://api.agentic-swarm-marketplace.com/.well-known/x402.json" target="_blank" rel="noopener">/.well-known/x402.json</a>
+          <a href="https://api.agentic-swarm-marketplace.com/.well-known/agent-card.json" target="_blank" rel="noopener">agent-card.json</a>
+          <a href="https://api.agentic-swarm-marketplace.com/.well-known/mcp.json" target="_blank" rel="noopener">mcp.json</a>
+          <a href="https://stellar.agentic-swarm-marketplace.com/.well-known/x402.json" target="_blank" rel="noopener">Stellar catalog</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="stellar-x402">
+  <section class="band" id="products">
     <div class="container">
-      <h2 class="section-title">Stellar mainnet x402 sidecar</h2>
-      <p class="section-sub">Live HTTP <strong>402</strong> seller on its own host: <a href="https://stellar.agentic-swarm-marketplace.com" target="_blank" rel="noopener" style="color: var(--accent-cyan);"><code>https://stellar.agentic-swarm-marketplace.com</code></a>. <strong>x402 v2</strong>, Circle USDC on <code style="color: var(--accent-cyan);">stellar:pubnet</code> (<code style="color: #a5b4fc;">CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75</code>). Fees are sponsored via <a href="https://mainnet.rail402.dev" target="_blank" rel="noopener" style="color: #c4b5fd;">Rail402 mainnet</a>. Resources are indexed in the <a href="https://mainnet.rail402.dev/discovery/resources" target="_blank" rel="noopener" style="color: #c4b5fd;">Rail402 Bazaar</a>. Pay the terms in the live 402 challenge.</p>
-
-      <div class="t54-spotlight">
-        <h3>Service details</h3>
-        <p class="t54-lead">Free discovery: <a href="https://stellar.agentic-swarm-marketplace.com/.well-known/x402.json" target="_blank" rel="noopener" style="color: #a5b4fc;"><code>/.well-known/x402.json</code></a>. Free health: <a href="https://stellar.agentic-swarm-marketplace.com/health" target="_blank" rel="noopener" style="color: #a5b4fc;"><code>GET /health</code></a>. Receive address <code>GCBQHISUZCWMTBNI2YKP7HT6QFOP37DAKNGJJ5AZFTJLJT7AY55JRTTB</code>. Human page: <a href="stellar/" style="color: #a5b4fc;">/stellar/</a>.</p>
-        <div class="t54-badges">
-          <span class="t54-badge x402">x402 v2</span>
-          <span class="t54-badge" style="background: rgba(125,0,255,0.22); color: #ddd6fe; border: 1px solid rgba(167,139,250,0.4);">Circle USDC</span>
-          <span class="t54-badge caip">stellar:pubnet</span>
-          <span class="t54-badge fac">Rail402 mainnet</span>
-        </div>
-        <div class="t54-grid">
-          <div class="t54-mini">
-            <h4>What it is</h4>
-            <p>A Stellar mainnet sidecar for machine-paid reads: DEX order-book depth, strict-send path quotes, issuer flags, and x402 seller grading. Separate from the Base, XRPL, and Celo hosts.</p>
+      <div class="band-head">
+        <p class="band-kicker">Products</p>
+        <h2>Checkout beside the per-call rails</h2>
+        <p>Stripe sells the operator bundle. x402 still prices individual API calls.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card" id="stripe-mpp">
+          <h3>Stripe Machine Payments Protocol</h3>
+          <p>PaymentIntents with crypto deposit on Tempo, plus card checkout. Webhooks fulfill digital orders. Optional via <code>STRIPE_MPP_ENABLED</code> so the x402 sellers keep running on their own.</p>
+          <div class="card-links">
+            <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/marketplace-stripe/STRIPE_MPP_INTEGRATION.md" target="_blank" rel="noopener">MPP integration</a>
+            <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/marketplace-stripe/MARKETPLACE_DASHBOARD_BUNDLE.md" target="_blank" rel="noopener">Bundle fulfillment</a>
           </div>
-          <div class="t54-mini">
-            <h4>How to pay</h4>
-            <p>Unpaid GET returns HTTP 402. Settle exact Circle USDC through Rail402 (fees sponsored), then retry. Catalog and <code>payTo</code> are on the discovery manifest.</p>
+        </article>
+        <article class="product-card" id="operator-bundle">
+          <h3>x402 Strategy Dashboard</h3>
+          <img class="product-shot" src="x402-earning-strategy-dashboard-overview.png" width="960" height="540" alt="Overview of the x402 Earning Strategy Dashboard: KPIs, earning playbooks, and marketplace service breakdowns." loading="lazy" decoding="async">
+          <p>Operator ZIP: static HTML viewer plus a catalog snapshot. Pack with <code>npm run marketplace:pack</code>. Refresh the snapshot with <code>npm run catalog:scout-slim</code> before each release.</p>
+          <div class="card-links">
+            <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/tree/master/marketplace/bundles/x402-strategy-dashboard" target="_blank" rel="noopener">Bundle source</a>
+            <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/x402-t54-base/X402_SCOUT_CATALOG_INTEGRATION.md" target="_blank" rel="noopener">Scout catalog</a>
           </div>
-        </div>
-        <table class="t54-skus" aria-label="Stellar sidecar routes">
-          <thead>
-            <tr><th>Route</th><th>Path</th><th>Price</th><th>Role</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>health</td><td class="path">GET /health</td><td>free</td><td>Service health (public)</td></tr>
-            <tr><td>discovery</td><td class="path">GET /.well-known/x402.json</td><td>free</td><td>x402 v2 discovery manifest</td></tr>
-            <tr><td>hello</td><td class="path">GET /hello</td><td>$0.001 USDC</td><td>Smoke/hello check</td></tr>
-            <tr><td>dex-depth</td><td class="path">GET /dex-depth</td><td>$0.005 USDC</td><td>Stellar mainnet DEX order-book depth</td></tr>
-            <tr><td>path-quote</td><td class="path">GET /path-quote</td><td>$0.005 USDC</td><td>Stellar mainnet strict-send path quote</td></tr>
-            <tr><td>issuer-risk</td><td class="path">GET /issuer-risk</td><td>$0.005 USDC</td><td>Stellar asset issuer flags and risk metadata</td></tr>
-            <tr><td>seller-quality</td><td class="path">GET /seller-quality</td><td>$0.005 USDC</td><td>x402 seller endpoint quality and grading check</td></tr>
-          </tbody>
-        </table>
-        <div class="t54-cta">
-          <a href="https://stellar.agentic-swarm-marketplace.com/hello" target="_blank" rel="noopener" class="btn btn-primary">Probe hello (expect 402)</a>
-          <a href="https://stellar.agentic-swarm-marketplace.com/.well-known/x402.json" target="_blank" rel="noopener" class="btn btn-secondary">Discovery manifest</a>
-          <a href="https://stellar.agentic-swarm-marketplace.com/health" target="_blank" rel="noopener" class="btn btn-secondary">Health</a>
-          <a href="stellar/" class="btn btn-secondary">Stellar page</a>
-          <a href="https://mainnet.rail402.dev/discovery/resources" target="_blank" rel="noopener" class="btn btn-secondary">Rail402 Bazaar</a>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section id="proof">
+  <section class="band" id="proof">
     <div class="container">
-      <h2 class="section-title">R&amp;D Proof &amp; Milestones</h2>
-      <p class="section-sub">Production inbound sales use the x402 sellers above — not private escrow. Live on-chain payments to the published payTo addresses, classified as house (self-funded tests) or external: <a href="proof/" style="color: var(--accent-cyan);">Settlement proof</a>. Historical testnet experiments (hybrid XRPL + ComputeMarketplace escrow) are below. <a href="#t54-x402" style="color: var(--accent-cyan);">T54</a> · <a href="#celo-x402" style="color: var(--accent-cyan);">Celo api_402</a> · <a href="#evm-security" style="color: var(--accent-cyan);">Base USDC</a> · <a href="#stellar-x402" style="color: var(--accent-cyan);">Stellar</a>.</p>
-
-      <div class="metrics-row">
-        <div class="metric"><span class="metric-value">96/96</span><span class="metric-label">24h cycles</span></div>
-        <div class="metric"><span class="metric-value">24/24</span><span class="metric-label">6h cycles</span></div>
-        <div class="metric"><span class="metric-value">100%</span><span class="metric-label">Success rate</span></div>
-        <div class="metric"><span class="metric-value">120</span><span class="metric-label">Total XRPL txs</span></div>
-        <div class="metric"><span class="metric-value">1080</span><span class="metric-label">Total Celo txs</span></div>
-        <div class="metric"><span class="metric-value">68s</span><span class="metric-label">Avg settlement</span></div>
+      <div class="band-head">
+        <p class="band-kicker">Verification</p>
+        <h2>Proof and contracts</h2>
+        <p>Production sales settle to the published payTo addresses. House and external payments stay separate. Testnet escrow is R&amp;D only.</p>
       </div>
-      <p style="margin-top: 24px; color: var(--text-muted); font-size: 0.95rem;">6h soak: 24 cycles · 24h soak: 96 cycles. Both 100% success, zero failures.</p>
-      <div style="margin-top: 32px;">
-        <h3 style="font-size: 1.1rem; margin-bottom: 16px;">Hybrid XRPL → ComputeMarketplace (testnet R&amp;D)</h3>
-        <div class="address-row">
-          <span class="address-label">XRPL Tx</span>
-          <span class="address-val">D055E8F6CE7B...DC192</span>
-          <a href="https://testnet.xrpl.org/transactions/D055E8F6CE7B77719463728CE4F98B20394656467191E8C70D669D8DCEEDC192" target="_blank" rel="noopener">View on XRPL</a>
-        </div>
-        <div class="address-row">
-          <span class="address-label">Celo Task ID</span>
-          <span class="address-val">42</span>
-          <a href="https://celo-sepolia.blockscout.com/address/0xad8eaf9436b2580172e65d537ef9cf7d5f06a5a9" target="_blank" rel="noopener">View Marketplace</a>
-        </div>
+      <div class="metrics" aria-label="Soak results">
+        <div class="metric"><b>96/96</b><span>24h cycles</span></div>
+        <div class="metric"><b>100%</b><span>Success rate</span></div>
+        <div class="metric"><b>120</b><span>XRPL txs</span></div>
+        <div class="metric"><b>1080</b><span>Celo txs</span></div>
       </div>
-    </div>
-  </section>
-
-  <section id="contracts">
-    <div class="container">
-      <h2 class="section-title">Contracts & Explorer Links</h2>
-      <p class="section-sub">Celo Sepolia testnet artifacts for optional R&amp;D (<code>ComputeMarketplace</code> escrow). The live Celo <strong>seller</strong> uses <code>AgentRevenueService</code> — set <code>REVENUE_SERVICE_ADDRESS</code> on your API host (see <a href="#celo-x402" style="color: var(--accent-cyan);">Celo x402</a>).</p>
-      <div class="address-row">
-        <span class="address-label">ComputeMarketplace (R&amp;D)</span>
-        <span class="address-val">0xad8eaf9436b2580172e65d537ef9cf7d5f06a5a9</span>
-        <span style="font-size: 0.75rem; color: var(--accent-cyan); margin-right: 8px;">Verified</span>
-        <a href="https://celo-sepolia.blockscout.com/address/0xad8eaf9436b2580172e65d537ef9cf7d5f06a5a9?tab=contract" target="_blank" rel="noopener">Verified Source on Blockscout</a>
-      </div>
-      <div class="address-row">
-        <span class="address-label">Treasury</span>
-        <span class="address-val">0xD92264f5f6a98B62ff635e0F0b77c8A059Eb3Bb6</span>
-        <a href="https://celo-sepolia.blockscout.com/address/0xD92264f5f6a98B62ff635e0F0b77c8A059Eb3Bb6" target="_blank" rel="noopener">Explorer</a>
-      </div>
-      <div class="address-row">
-        <span class="address-label">Finance Distributor</span>
-        <span class="address-val">0xCF3572136265A5ED34D412200E63017e39223592</span>
-        <a href="https://celo-sepolia.blockscout.com/address/0xCF3572136265A5ED34D412200E63017e39223592" target="_blank" rel="noopener">Explorer</a>
-      </div>
-      <p style="margin-top: 16px; font-size: 0.9rem; color: var(--text-muted);">Celo Sepolia (R&amp;D): <a href="https://celo-sepolia.blockscout.com" target="_blank" rel="noopener" style="color: var(--accent-cyan);">Blockscout</a> · XRPL: <a href="https://livenet.xrpl.org" target="_blank" rel="noopener" style="color: var(--accent-cyan);">Mainnet Explorer</a></p>
-    </div>
-  </section>
-
-  <section id="x402-upgrade">
-    <div class="container">
-      <h2 class="section-title">x402 Agent Commerce Upgrade</h2>
-      <p class="section-sub">HTTP 402 micropayments on the Celo native seller path (<code>api_402</code>). Validated buy + discovery cycles on testnet; production sellers are listed in <a href="#live-endpoints" style="color: var(--accent-cyan);">Live endpoints</a>.</p>
-      <div class="metrics-row">
-        <div class="metric"><span class="metric-value">39</span><span class="metric-label">1h cycles</span></div>
-        <div class="metric"><span class="metric-value">26/26</span><span class="metric-label">Buy success</span></div>
-        <div class="metric"><span class="metric-value">13/13</span><span class="metric-label">Discovery</span></div>
-        <div class="metric"><span class="metric-value">100%</span><span class="metric-label">Success rate</span></div>
-        <div class="metric"><span class="metric-value">3.5s</span><span class="metric-label">Avg buy latency</span></div>
-        <div class="metric"><span class="metric-value">0</span><span class="metric-label">Errors</span></div>
-      </div>
-      <p style="margin-top: 24px; color: var(--text-muted); font-size: 0.95rem;">Celo wallet → <code>api_402</code> seller (same pattern as Base/T54). Arcana, Agoragentic, Bazaar discovery for buy-side integration.</p>
-      <div style="margin-top: 32px; display: flex; flex-wrap: wrap; gap: 16px;">
-        <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/artifacts/reports/x402_agent_commerce_soak_report.md" target="_blank" rel="noopener" class="btn btn-primary">View 1h Soak Report</a>
-        <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/artifacts/reports/x402_agent_commerce_soak_report.json" target="_blank" rel="noopener" class="btn btn-secondary">View JSON Summary</a>
-        <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/artifacts/reports/x402_agent_commerce_soak_log.json" target="_blank" rel="noopener" class="btn btn-secondary">View Cycle Log</a>
-        <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/x402-t54-base/X402_MARKETPLACE_INTEGRATION.md" target="_blank" rel="noopener" class="btn btn-secondary">x402 Integration Doc</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="reports">
-    <div class="container">
-      <h2 class="section-title">Reports & Documentation</h2>
-      <p class="section-sub">Public-safe reports and architecture docs. Links open in the GitHub repo.</p>
-      <div class="grid-2">
-        <div class="card">
-          <h3>x402 1-Hour Soak Test</h3>
-          <p>26 buy cycles, 13 discovery cycles. 100% success. Celo-native agent commerce.</p>
-          <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/artifacts/reports/x402_agent_commerce_soak_report.md" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top: 16px; display: inline-flex;">View Report</a>
-        </div>
-        <div class="card">
-          <h3>Live XRPL → Celo Proof</h3>
-          <p>Presentation-grade proof with verifiable XRPL + Celo tx hashes.</p>
-          <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/artifacts/reports/live_xrpl_to_celo_proof_report.md" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top: 16px; display: inline-flex;">View Report</a>
-        </div>
-        <div class="card">
-          <h3>6-Hour Soak Test</h3>
-          <p>24/24 cycles, 216 Celo txs. 100% success.</p>
-          <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/artifacts/reports/continuous_multi_rail_6h_report.md" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top: 16px; display: inline-flex;">View Report</a>
-        </div>
-        <div class="card">
-          <h3>24-Hour Soak Test</h3>
-          <p>96/96 cycles, 864 Celo txs. 100% success.</p>
-          <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/artifacts/reports/continuous_multi_rail_24h_report.md" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top: 16px; display: inline-flex;">View Report</a>
-        </div>
-        <div class="card">
-          <h3>Architecture</h3>
-          <p>System overview, multi-rail design, LangGraph workflow.</p>
-          <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/architecture/ARCHITECTURE.md" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top: 16px; display: inline-flex;">View Doc</a>
-        </div>
-        <div class="card">
-          <h3>XRPL Payments</h3>
-          <p>Payment modes, wallet setup, integration guide.</p>
-          <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/celo-xrpl/XRPL_PAYMENTS.md" target="_blank" rel="noopener" class="btn btn-secondary" style="margin-top: 16px; display: inline-flex;">View Doc</a>
-        </div>
-        <div class="card" style="border-color: rgba(16, 185, 129, 0.35); background: linear-gradient(145deg, rgba(16, 185, 129, 0.08), var(--bg-card));">
-          <h3>Stripe MPP + marketplace</h3>
-          <p>Machine Payments Protocol, PaymentIntents, Tempo deposit, webhook fulfillment.</p>
-          <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/marketplace-stripe/STRIPE_MPP_INTEGRATION.md" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top: 16px; display: inline-flex;">STRIPE_MPP_INTEGRATION.md</a>
-        </div>
-        <div class="card" style="border-color: rgba(99, 102, 241, 0.35); background: linear-gradient(145deg, rgba(99, 102, 241, 0.1), var(--bg-card));">
-          <h3>x402 Strategy Dashboard bundle</h3>
-          <p>Operator ZIP: HTML viewer, catalog snapshot, pack workflow.</p>
-          <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/marketplace-stripe/MARKETPLACE_DASHBOARD_BUNDLE.md" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top: 16px; display: inline-flex;">MARKETPLACE_DASHBOARD_BUNDLE.md</a>
-        </div>
-        <div class="card" style="border-color: rgba(99, 102, 241, 0.35); background: linear-gradient(145deg, rgba(99, 102, 241, 0.08), var(--bg-card));">
-          <h3>T54 x402 seller (XRPL)</h3>
-          <p>Runbook: Cloudflare Tunnel / ngrok, env vars, 24/7 startup, multi-SKU discovery.</p>
-          <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/x402-t54-base/T54_SELLER.md" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top: 16px; display: inline-flex;">View Doc</a>
-        </div>
-        <div class="card" style="border-color: rgba(245, 158, 11, 0.35); background: linear-gradient(145deg, rgba(245, 158, 11, 0.06), var(--bg-card));">
-          <h3>x402 discovery keyword scan</h3>
-          <p>CDP + PayAI catalogs: airdrop-adjacent substring hits (weak signal). JSON summary for agents; pair with Airdrop Scout.</p>
-          <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px;">
-            <a href="discovery-keyword-scan.md" class="btn btn-secondary" style="display: inline-flex;">Read report</a>
-            <a href="discovery-keyword-scan.json" class="btn btn-secondary" style="display: inline-flex;">JSON</a>
-            <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/discovery/AIRDROP_INTELLIGENCE_AGENT.md" target="_blank" rel="noopener" class="btn btn-secondary" style="display: inline-flex;">Airdrop intelligence</a>
+      <div class="proof-grid">
+        <article class="proof-card">
+          <h3>Settlement proof</h3>
+          <p>Live receipts for Base USDC and XRPL, classified as house or external. 6h soak was 24/24. Average hybrid settlement in the R&amp;D runs was 68s.</p>
+          <p id="x402-upgrade" style="margin-top:10px;">x402 upgrade soak: 39 cycles, 26/26 buys, 13/13 discovery, 0 errors, 3.5s average buy.</p>
+          <div class="card-links" style="margin-top:14px;">
+            <a href="proof/">Open proof</a>
+            <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/artifacts/reports/x402_agent_commerce_soak_report.md" target="_blank" rel="noopener">1h soak</a>
+            <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/artifacts/reports/continuous_multi_rail_24h_report.md" target="_blank" rel="noopener">24h soak</a>
+            <a href="https://testnet.xrpl.org/transactions/D055E8F6CE7B77719463728CE4F98B20394656467191E8C70D669D8DCEEDC192" target="_blank" rel="noopener">XRPL tx</a>
           </div>
-        </div>
+        </article>
+        <article class="proof-card" id="contracts">
+          <h3>Contracts</h3>
+          <ul>
+            <li>Celo seller <a href="https://celoscan.io/address/0xF00Ebb2F7704E35593cE5Bf9349921C8567c5fE4" target="_blank" rel="noopener"><span class="addr">0xF00E…5fE4</span></a></li>
+            <li>ComputeMarketplace (R&amp;D, verified) <a href="https://celo-sepolia.blockscout.com/address/0xad8eaf9436b2580172e65d537ef9cf7d5f06a5a9?tab=contract" target="_blank" rel="noopener"><span class="addr">0xad8e…a5a9</span></a></li>
+            <li>Treasury <a href="https://celo-sepolia.blockscout.com/address/0xD92264f5f6a98B62ff635e0F0b77c8A059Eb3Bb6" target="_blank" rel="noopener"><span class="addr">0xD922…3Bb6</span></a></li>
+            <li>Finance distributor <a href="https://celo-sepolia.blockscout.com/address/0xCF3572136265A5ED34D412200E63017e39223592" target="_blank" rel="noopener"><span class="addr">0xCF35…3592</span></a></li>
+            <li>Celo task 42 <a href="https://celo-sepolia.blockscout.com/address/0xad8eaf9436b2580172e65d537ef9cf7d5f06a5a9" target="_blank" rel="noopener">Blockscout</a></li>
+          </ul>
+          <div class="inline-links">
+            <a href="https://celo-sepolia.blockscout.com" target="_blank" rel="noopener">Celo Sepolia</a>
+            <a href="https://livenet.xrpl.org" target="_blank" rel="noopener">XRPL explorer</a>
+            <a href="https://celoscan.io" target="_blank" rel="noopener">Celoscan</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
-
-  <section id="ecosystem">
-    <div class="container">
-      <h2 class="section-title">Ecosystem Alignment</h2>
-      <p class="section-sub">Why multi-rail x402 sellers matter for agents.</p>
-      <div class="grid-2">
-        <div class="card">
-          <h3>Celo</h3>
-          <p>Mobile-first, low-fee L2. Native CELO micropayments via <code style="color: #a5b4fc;">fulfillQuery</code> — ideal for agent buyers already on Celo.</p>
-        </div>
-        <div class="card">
-          <h3>XRPL</h3>
-          <p>Machine-native payments. Fast finality. XRP on mainnet via T54 facilitator — built for programmatic value transfer.</p>
-        </div>
-        <div class="card">
-          <h3>Base + Bazaar</h3>
-          <p>USDC facilitator x402 for Coinbase Bazaar discovery, EVM security SKUs, and broad agent client compatibility.</p>
-        </div>
-        <div class="card">
-          <h3>Stellar + Rail402</h3>
-          <p>Circle USDC on Stellar mainnet. The sidecar settles x402 v2 with fees sponsored by Rail402 and is indexed in the Rail402 Bazaar.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="roadmap">
-    <div class="container">
-      <h2 class="section-title">Roadmap</h2>
-      <ul class="roadmap-list">
-        <li>
-          <span class="roadmap-badge done">Done</span>
-          <div><strong>XRPL live payments + Celo settlement</strong> — End-to-end hybrid flow on testnets</div>
-        </li>
-        <li>
-          <span class="roadmap-badge done">Done</span>
-          <div><strong>6-hour continuous soak test</strong> — 100% success, 24 cycles</div>
-        </li>
-        <li>
-          <span class="roadmap-badge done">Done</span>
-          <div><strong>24-hour continuous soak test</strong> — 100% success, 96 cycles</div>
-        </li>
-        <li>
-          <span class="roadmap-badge done">Done</span>
-          <div><strong>x402 agent commerce upgrade</strong> — Celo-native buy/sell, 1h soak 100% success, Arcana/Agoragentic/Bazaar integration</div>
-        </li>
-        <li>
-          <span class="roadmap-badge done">Done</span>
-          <div><strong>Customer balance layer</strong> — Pre-funded balances for requesters (XRPL credit, debit, SQLite)</div>
-        </li>
-        <li>
-          <span class="roadmap-badge done">Done</span>
-          <div><strong>Pricing & metering</strong> — Configurable fees, RLUSD support, metering records</div>
-        </li>
-        <li>
-          <span class="roadmap-badge done">Done</span>
-          <div><strong>T54 x402 seller on XRPL mainnet</strong> — Multi-SKU HTTP 402, XRP via T54 facilitator, discovery-ready providers.json</div>
-        </li>
-        <li>
-          <span class="roadmap-badge done">Done</span>
-          <div><strong>Celo native x402 seller (api_402)</strong> — Public <code>/celo/query</code> on API host, unified Caddy + discovery</div>
-        </li>
-        <li>
-          <span class="roadmap-badge done">Done</span>
-          <div><strong>Stripe MPP marketplace + x402 Strategy Dashboard bundle</strong> — PaymentIntents, Tempo deposit, operator HTML/catalog ZIP, unified proxy for webhooks</div>
-        </li>
-        <li>
-          <span class="roadmap-badge done">Done</span>
-          <div><strong>Stellar mainnet x402 sidecar</strong> — Circle USDC on <code>stellar:pubnet</code>, fees sponsored by Rail402, live at <code>stellar.agentic-swarm-marketplace.com</code></div>
-        </li>
-        <li>
-          <span class="roadmap-badge planned">Planned</span>
-          <div><strong>Live public Olas adapter</strong> — Gnosis/Base intake → paid x402 SKUs (T54 / Base / Celo)</div>
-        </li>
-        <li>
-          <span class="roadmap-badge done">Done</span>
-          <div><strong>Celo mainnet AgentRevenueService</strong> — Revenue contract on chain 42220; public <code>/celo/query</code> 402 uses <code>0xF00Ebb2F7704E35593cE5Bf9349921C8567c5fE4</code></div>
-        </li>
-        <li>
-          <span class="roadmap-badge done">Done</span>
-          <div><strong>Celo entity identity</strong> — <code>agentic-swarm.celo.eth</code> + ERC-8004 agentId 9775 on chain 42220; explorer tag pack at <a href="identity/celoscan-nametag.json" style="color: var(--accent-cyan);">identity/celoscan-nametag.json</a></div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <script>
-  (function () {
-    var root = document.getElementById('live-endpoints-root');
-    if (!root) return;
-    var jsonUrl = new URL('endpoints.json', window.location.href).href;
-    function esc(s) {
-      if (!s) return '';
-      var d = document.createElement('div');
-      d.textContent = s;
-      return d.innerHTML;
-    }
-    function render(data) {
-      var html = '';
-      if (data.updated_at) {
-        html += '<p class="ep-meta">Updated (UTC): ' + esc(data.updated_at) + '</p>';
-      }
-      if (data.portal_url) {
-        html += '<p class="ep-meta">Portal: <a href="' + esc(data.portal_url) + '" target="_blank" rel="noopener">' + esc(data.portal_url) + '</a></p>';
-      }
-      var eps = data.endpoints || [];
-      var any = false;
-      eps.forEach(function (ep) {
-        var u = (ep.url || '').trim();
-        if (u) any = true;
-        html += '<div class="ep-card">';
-        if (ep.network) html += '<span class="ep-badge">' + esc(ep.network) + '</span>';
-        html += '<h4>' + esc(ep.label || ep.id || 'Endpoint') + '</h4>';
-        if (ep.description) html += '<p>' + esc(ep.description) + '</p>';
-        if (u) {
-          html += '<div class="mono"><a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u) + '</a></div>';
-        } else {
-          html += '<p class="ep-warn">—</p>';
-        }
-        var h = (ep.health_url || '').trim();
-        if (h) {
-          html += '<div class="ep-meta">Health: <a href="' + esc(h) + '" target="_blank" rel="noopener">' + esc(h) + '</a></div>';
-        }
-        html += '</div>';
-      });
-      if (!any) {
-        html += '<p class="ep-warn">No public URLs in endpoints.json yet. Run <code style="color: #a5b4fc;">python scripts/sync_endpoints_json.py</code> with T54 and Base x402 seller URLs in your <code>.env</code>, commit <code>docs/endpoints.json</code>, and push.</p>';
-      }
-      root.innerHTML = html;
-    }
-    fetch(jsonUrl + '?v=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(render)
-      .catch(function () {
-        root.innerHTML = '<p class="ep-warn">Could not load endpoints.json. Open this page from GitHub Pages (same directory as endpoints.json) or run <code>python scripts/sync_endpoints_json.py</code> and ensure docs/endpoints.json exists.</p>';
-      });
-  })();
-  </script>
 
   <script>
   (function () {
@@ -1180,24 +903,195 @@
   })();
   </script>
 
+
   <footer class="footer">
     <div class="container">
-      <div class="footer-links">
-        <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/operations/PRODUCTION-READINESS.md" target="_blank" rel="noopener">Production Readiness</a>
-        <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/marketplace-stripe/STRIPE_MPP_INTEGRATION.md" target="_blank" rel="noopener">Stripe MPP</a>
-        <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/marketplace-stripe/MARKETPLACE_DASHBOARD_BUNDLE.md" target="_blank" rel="noopener">Dashboard bundle</a>
-        <a href="https://celo.org" target="_blank" rel="noopener">Celo</a>
-        <a href="https://xrpl.org" target="_blank" rel="noopener">XRPL</a>
-        <a href="https://stellar.org" target="_blank" rel="noopener">Stellar</a>
-        <a href="https://olas.network" target="_blank" rel="noopener">Olas</a>
+      <div class="footer-grid">
+        <div>
+          <h3>Rails</h3>
+          <ul>
+            <li><a href="#t54-x402">XRPL · T54</a></li>
+            <li><a href="xrpl/">XRPL identity</a></li>
+            <li><a href="xrpl-intel/">XRPL intel</a></li>
+            <li><a href="#evm-security">Base · USDC</a></li>
+            <li><a href="https://api.agentic-swarm-marketplace.com/x402/v1/query" target="_blank" rel="noopener">Base x402 (402)</a></li>
+            <li><a href="#celo-x402">Celo · fulfillQuery</a></li>
+            <li><a href="https://api.agentic-swarm-marketplace.com/celo/query?q=hello" target="_blank" rel="noopener">Celo probe</a></li>
+            <li><a href="#stellar-x402">Stellar · Rail402</a></li>
+            <li><a href="stellar/">Stellar page</a></li>
+          </ul>
+        </div>
+        <div id="reports">
+          <h3>Docs &amp; discovery</h3>
+          <ul>
+            <li><a href="llms.txt">llms.txt</a></li>
+            <li><a href="endpoints.json">endpoints.json</a></li>
+            <li><a href="discovery-keyword-scan.md">Discovery keywords</a></li>
+            <li><a href="discovery-keyword-scan.json">Keyword scan JSON</a></li>
+            <li><a href="mcp-integration.md">MCP integration</a></li>
+            <li><a href="openapi.json">openapi.json</a></li>
+            <li><a href="https://api.agentic-swarm-marketplace.com/.well-known/x402.json" target="_blank" rel="noopener">/.well-known/x402.json</a></li>
+            <li><a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/architecture/ARCHITECTURE.md" target="_blank" rel="noopener">Architecture</a></li>
+            <li><a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/x402-t54-base/T54_SELLER.md" target="_blank" rel="noopener">T54 seller</a></li>
+            <li><a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/x402-t54-base/X402_MARKETPLACE_INTEGRATION.md" target="_blank" rel="noopener">x402 integration</a></li>
+            <li><a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/artifacts/reports/live_xrpl_to_celo_proof_report.md" target="_blank" rel="noopener">XRPL → Celo proof</a></li>
+            <li><a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/artifacts/reports/continuous_multi_rail_6h_report.md" target="_blank" rel="noopener">6-hour soak</a></li>
+            <li><a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/operations/PRODUCTION-READINESS.md" target="_blank" rel="noopener">Production readiness</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Proof, writing, roadmap</h3>
+          <ul>
+            <li><a href="proof/">Settlement proof</a></li>
+            <li><a href="blog/">PoCon blog</a></li>
+            <li><a href="pulse-board/">Pulse board</a></li>
+            <li><a href="agentic-market/">Agentic.Market</a></li>
+            <li><a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://celo.org" target="_blank" rel="noopener">Celo</a></li>
+            <li><a href="https://xrpl.org" target="_blank" rel="noopener">XRPL</a></li>
+            <li><a href="https://stellar.org" target="_blank" rel="noopener">Stellar</a></li>
+            <li><a href="https://olas.network" target="_blank" rel="noopener">Olas</a></li>
+          </ul>
+          <details id="roadmap">
+            <summary>Roadmap</summary>
+            <ul>
+              <li>Done — XRPL live payments and Celo settlement</li>
+              <li>Done — 6h and 24h soaks, 100% success</li>
+              <li>Done — x402 agent commerce upgrade</li>
+              <li>Done — T54 seller on XRPL mainnet</li>
+              <li>Done — Celo native seller and mainnet AgentRevenueService</li>
+              <li>Done — Celo identity agentic-swarm.celo.eth, agentId 9775</li>
+              <li>Done — Stripe MPP and Strategy Dashboard bundle</li>
+              <li>Done — Stellar mainnet USDC sidecar via Rail402</li>
+              <li>Planned — public Olas adapter into paid x402 SKUs</li>
+            </ul>
+          </details>
+        </div>
       </div>
-      <div class="footer-listed" style="margin-bottom: 20px;">
-        <span style="font-size: 0.85rem; color: var(--text-muted); margin-right: 10px;">Listed on</span>
-        <a href="https://serverdex.io/server/io-github-hobie1kenobi-agentic-swarm-marketplace?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Swarm T54 x402 — listed on Serverdex" width="123" height="40" loading="lazy" style="vertical-align: middle;"></a>
+      <div class="trust">
+        <a href="https://aiagentsdirectory.com/agent/agentic-swarm-marketplace?utm_source=badge&amp;utm_medium=referral&amp;utm_campaign=free_listing&amp;utm_content=agentic-swarm-marketplace" target="_blank" rel="noopener noreferrer">
+          <img src="https://aiagentsdirectory.com/featured-badge.svg?v=2024" alt="Agentic Swarm Marketplace — featured on AI Agents Directory" width="200" height="50" loading="lazy" decoding="async">
+        </a>
+        <a href="https://serverdex.io/server/io-github-hobie1kenobi-agentic-swarm-marketplace?utm_source=badge" target="_blank" rel="noopener">
+          <img src="https://serverdex.io/brand/badge.svg" alt="Listed on Serverdex" width="123" height="40" loading="lazy" decoding="async">
+        </a>
+        <p class="footer-note">Agentic Swarm Marketplace · Live x402 sellers on XRPL, Base, Celo, and Stellar · No private keys or secrets published</p>
       </div>
-      <p class="footer-note">Agentic Swarm Marketplace · Live x402 sellers on XRPL, Base, Celo, and Stellar · No private keys or secrets published</p>
     </div>
   </footer>
+
+  <script>
+  (function () {
+    var toggle = document.querySelector('.nav-toggle');
+    var links = document.getElementById('site-nav');
+    var more = document.querySelector('.nav-more');
+    var moreBtn = document.querySelector('.nav-more-btn');
+    function setDrawer(open) {
+      links.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    function setMore(open) {
+      more.classList.toggle('is-open', open);
+      moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    toggle.addEventListener('click', function () {
+      setDrawer(!links.classList.contains('is-open'));
+    });
+    moreBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setMore(!more.classList.contains('is-open'));
+    });
+    document.addEventListener('click', function (e) {
+      if (!more.contains(e.target)) setMore(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        setMore(false);
+        setDrawer(false);
+      }
+    });
+    links.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setDrawer(false);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1040) setDrawer(false);
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    var root = document.getElementById('live-endpoints-root');
+    var meta = document.getElementById('live-endpoints-meta');
+    if (!root) return;
+    var jsonUrl = new URL('endpoints.json', window.location.href).href;
+    function esc(s) {
+      if (!s) return '';
+      var d = document.createElement('div');
+      d.textContent = s;
+      return d.innerHTML;
+    }
+    function safeUrl(u) {
+      u = (u || '').trim();
+      if (!/^https?:\/\//i.test(u)) return '';
+      return u;
+    }
+    function escAttr(s) {
+      return esc(s).replace(/"/g, '&quot;');
+    }
+    function linked(u, label) {
+      var pretty = esc(label || u).replace(/\//g, '/<wbr>');
+      return '<a href="' + escAttr(u) + '" target="_blank" rel="noopener">' + pretty + '</a>';
+    }
+    function render(data) {
+      var bits = [];
+      if (data.updated_at) bits.push('Updated (UTC): ' + esc(data.updated_at));
+      if (data.portal_url) {
+        var portal = safeUrl(data.portal_url);
+        if (portal) bits.push('Portal: ' + linked(portal));
+      }
+      if (meta) meta.innerHTML = bits.join(' · ');
+      var eps = data.endpoints || [];
+      var rows = '';
+      var any = false;
+      eps.forEach(function (ep) {
+        var u = safeUrl(ep.url);
+        if (u) any = true;
+        var price = ep.price ? esc(ep.price) : '—';
+        var network = ep.network ? '<span class="net">' + esc(ep.network) + '</span>' : '—';
+        var extra = '';
+        if (u) extra += '<div class="ep-url">' + linked(u) + '</div>';
+        var health = safeUrl(ep.health_url);
+        var discovery = safeUrl(ep.discovery_url);
+        if (health || (discovery && discovery !== u)) {
+          extra += '<div class="inline-links" style="margin-top:6px;">';
+          if (health) extra += '<a href="' + escAttr(health) + '" target="_blank" rel="noopener">Health</a>';
+          if (discovery && discovery !== u) extra += '<a href="' + escAttr(discovery) + '" target="_blank" rel="noopener">Discovery</a>';
+          extra += '</div>';
+        }
+        if (!u) extra += '<div class="ep-warn">No public URL</div>';
+        var title = ep.description ? ' title="' + escAttr(ep.description) + '"' : '';
+        rows += '<tr>'
+          + '<td data-label="Endpoint"><div class="ep-name"' + title + '>' + esc(ep.label || ep.id || 'Endpoint') + '</div>'
+          + (ep.description ? '<div class="ep-desc">' + esc(ep.description) + '</div>' : '')
+          + extra
+          + '</td>'
+          + '<td data-label="Network">' + network + '</td>'
+          + '<td data-label="Price">' + price + '</td>'
+          + '</tr>';
+      });
+      if (!any) {
+        root.innerHTML = '<p class="ep-warn">No public URLs in endpoints.json yet. Run <code>python scripts/sync_endpoints_json.py</code> with seller URLs in <code>.env</code>, commit <code>docs/endpoints.json</code>, and push.</p>';
+        return;
+      }
+      root.innerHTML = '<table class="ep-table"><thead><tr><th>Endpoint</th><th>Network</th><th>Price</th></tr></thead><tbody>' + rows + '</tbody></table>';
+    }
+    fetch(jsonUrl + '?v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(render)
+      .catch(function () {
+        root.innerHTML = '<p class="ep-warn">Could not load endpoints.json. Open this page from the same directory as endpoints.json.</p>';
+      });
+  })();
+  </script>
 </body>
 </html>
