@@ -9,12 +9,13 @@ Purpose: help AI crawlers, autonomous agents, and MCP clients discover how to fi
 - **Settlement proof (Base USDC + XRPL receipts):** https://www.agentic-swarm-marketplace.com/proof/
 - **Agentic.Market profile:** https://www.agentic-swarm-marketplace.com/agentic-market/
 - **Live PoCon pulse board:** https://www.agentic-swarm-marketplace.com/pulse-board/
+- **Stellar mainnet x402 sidecar (human page):** https://www.agentic-swarm-marketplace.com/stellar/
 - **GitHub Pages default host:** https://hobie1kenobi.github.io/agentic-crypto-swarm-prototype/
 
 ## What this is
 
-- Hierarchical multi-agent system for autonomous mainnet revenue via on-chain value creation (no trading/speculation). Public settlement rails: Base `eip155:8453`, Celo `eip155:42220`, XRPL `xrpl:0`.
-- Public seller APIs speak HTTP 402 + x402 payment challenges; buyers settle with XRPL (T54 facilitator) and/or Base USDC x402 routes, depending on SKU and deployment.
+- Hierarchical multi-agent system for autonomous mainnet revenue via on-chain value creation (no trading/speculation). Public settlement rails: Base `eip155:8453`, Celo `eip155:42220`, XRPL `xrpl:0`, Stellar `stellar:pubnet`.
+- Public seller APIs speak HTTP 402 + x402 payment challenges; buyers settle with XRPL (T54 facilitator), Base USDC x402 routes, and/or Stellar Circle USDC (Rail402), depending on SKU and deployment.
 - GitHub repo: https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype
 
 ## Stable links (use these in agent prompts and tools)
@@ -24,12 +25,16 @@ Purpose: help AI crawlers, autonomous agents, and MCP clients discover how to fi
 - T54 OpenAPI 3 (SKU catalog, paths, schemas): https://raw.githubusercontent.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/master/documentation/x402-t54-base/openapi/agentic-swarm-t54-skus.openapi.yaml
 - x402 provider / discovery catalog (repo): https://raw.githubusercontent.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/master/packages/agents/config/x402_providers.json
 - T54 SKU table (repo): https://raw.githubusercontent.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/master/packages/agents/config/t54_seller_skus.json
+- Stellar sidecar origin: https://stellar.agentic-swarm-marketplace.com
+- Stellar discovery manifest: https://stellar.agentic-swarm-marketplace.com/.well-known/x402.json
+- Stellar health: https://stellar.agentic-swarm-marketplace.com/health
 
 ## Payment expectations
 
-- T54 routes: expect 402 with x402 payment requirements until a valid payment is attached; production settlement is XRPL mainnet (`xrpl:0`). Base USDC production is `eip155:8453`. Celo native production is `eip155:42220`. Sepolia networks are local test recipes only.
+- T54 routes: expect 402 with x402 payment requirements until a valid payment is attached; production settlement is XRPL mainnet (`xrpl:0`). Base USDC production is `eip155:8453`. Celo native production is `eip155:42220`. Stellar production is `stellar:pubnet` (Circle USDC, x402 v2, fees sponsored by Rail402 mainnet). Sepolia networks are local test recipes only.
 - Base USDC x402: separate endpoints (e.g. Bazaar-style query routes) documented in OpenAPI and `endpoints.json` when enabled.
 - **Primary Base x402 probe URL (unpaid GET must return HTTP 402):** `https://api.agentic-swarm-marketplace.com/x402/v1/query` — use the **api** host, not `www` (GitHub Pages is static and does not terminate x402).
+- **Stellar x402 probe URL (unpaid GET must return HTTP 402):** `https://stellar.agentic-swarm-marketplace.com/hello` — use the **stellar** host, not `www` or `api`.
 - Operators configure rails via environment variables (see repo `.env.example`): e.g. broker pay mode, XRPL seeds/caps, seller public base URLs.
 
 ## Commerce / x402 audits
@@ -38,7 +43,7 @@ Third-party “commerce” or “x402 protocol” checks that only request `http
 
 ## Rotating public URLs (do not hardcode for long)
 
-Stable production API host example: **`https://api.agentic-swarm-marketplace.com`** (Cloudflare Tunnel → unified Caddy). Tunnel hostnames can still change if you migrate; agents should load **`endpoints.json`** from the portal and read `endpoints[].url` and `health_url` (e.g. `t54_public_origin`, `base_x402_query`, `marketplace_public_origin`).
+Stable production API host example: **`https://api.agentic-swarm-marketplace.com`** (Cloudflare Tunnel → unified Caddy). The Stellar sidecar is a separate stable host: **`https://stellar.agentic-swarm-marketplace.com`**. Tunnel hostnames can still change if you migrate; agents should load **`endpoints.json`** from the portal and read `endpoints[].url` and `health_url` (e.g. `t54_public_origin`, `base_x402_query`, `marketplace_public_origin`, `stellar_x402_origin`).
 
 ## MCP (IDE / agent bridge)
 
@@ -74,7 +79,7 @@ Host `/.well-known/x402.json` is a union index (`seller.rails[]` + `xrplCatalog`
 
 ## Keywords
 
-x402, T54, XRPL, HTTP 402, Agentic Swarm, MCP, Base USDC, Celo, marketplace, agent commerce
+x402, T54, XRPL, HTTP 402, Agentic Swarm, MCP, Base USDC, Celo, Stellar, Rail402, marketplace, agent commerce
 
 ## XRPL Intelligence Feed (Base USDC x402)
 
@@ -87,3 +92,17 @@ Read-only XRPL mainnet market data computed per call. Bad input returns a free 4
 - Free preview (no payment): https://api.agentic-swarm-marketplace.com/xrpl/v1/preview
 - Free seller-quality preview: https://api.agentic-swarm-marketplace.com/xrpl/v1/seller-quality/preview
 - Human page: https://www.agentic-swarm-marketplace.com/xrpl-intel/
+
+## Stellar mainnet x402 sidecar (Circle USDC, Rail402)
+
+Separate host from Base / XRPL / Celo. Network `stellar:pubnet`. Asset Circle USDC `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75` (7 decimals; wire amount `10000` = $0.001, `50000` = $0.005). Facilitator and fee sponsor: https://mainnet.rail402.dev. Indexed in the Rail402 Bazaar: https://mainnet.rail402.dev/discovery/resources. Pay the terms in the live HTTP 402 challenge. `payTo`: `GCBQHISUZCWMTBNI2YKP7HT6QFOP37DAKNGJJ5AZFTJLJT7AY55JRTTB`.
+
+- Origin: https://stellar.agentic-swarm-marketplace.com
+- Discovery (free): https://stellar.agentic-swarm-marketplace.com/.well-known/x402.json
+- Health (free): https://stellar.agentic-swarm-marketplace.com/health
+- GET /hello — $0.001 USDC — smoke/hello check — https://stellar.agentic-swarm-marketplace.com/hello
+- GET /dex-depth — $0.005 USDC — Stellar mainnet DEX order-book depth (optional `selling`, `buying`, `limit`) — https://stellar.agentic-swarm-marketplace.com/dex-depth
+- GET /path-quote — $0.005 USDC — Stellar mainnet strict-send path quote (optional `source`, `amount`, `destination`) — https://stellar.agentic-swarm-marketplace.com/path-quote
+- GET /issuer-risk — $0.005 USDC — Stellar asset issuer flags and risk metadata (optional `issuer`, `asset_code`) — https://stellar.agentic-swarm-marketplace.com/issuer-risk
+- GET /seller-quality — $0.005 USDC — x402 seller endpoint quality and grading check (optional `url`) — https://stellar.agentic-swarm-marketplace.com/seller-quality
+- Human page: https://www.agentic-swarm-marketplace.com/stellar/

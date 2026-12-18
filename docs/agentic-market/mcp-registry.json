@@ -1,7 +1,7 @@
 {
   "name": "agentic-swarm-marketplace",
   "title": "Agentic Swarm Marketplace",
-  "description": "Paid MCP tools for contract triage, airdrop screening, procurement intelligence, and x402 commerce data. Tools settle via HTTP 402 on Base USDC. New: XRPL Intelligence Feed (AMM pool rankings, DEX depth and slippage, issuer risk flags) at https://www.agentic-swarm-marketplace.com/xrpl-intel/.",
+  "description": "Paid MCP tools for contract triage, airdrop screening, procurement intelligence, and x402 commerce data. Tools settle via HTTP 402 on Base USDC. New: XRPL Intelligence Feed (AMM pool rankings, DEX depth and slippage, issuer risk flags) at https://www.agentic-swarm-marketplace.com/xrpl-intel/. Stellar mainnet x402 sidecar (Circle USDC, stellar:pubnet, Rail402): https://www.agentic-swarm-marketplace.com/stellar/.",
   "homepage": "https://www.agentic-swarm-marketplace.com",
   "remote": {
     "type": "streamable-http",
