@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Agentic Swarm Marketplace: live x402 sellers on XRPL (T54), Base (USDC), and Celo (native CELO). EVM contract triage & deep audit, airdrop screening, Stripe MPP, x402 Strategy Dashboard bundle. Agent-to-agent machine commerce.">
-  <meta name="keywords" content="x402, Base mainnet, USDC, XRPL, T54, EVM, smart contract security, Slither, airdrop screening, MCP, agent commerce, Coinbase Bazaar, passive discovery">
+  <meta name="description" content="Agentic Swarm Marketplace: live x402 sellers on XRPL (T54), Base (USDC), Celo (native CELO), and Stellar mainnet (Circle USDC, Rail402). EVM contract triage & deep audit, airdrop screening, Stripe MPP, x402 Strategy Dashboard bundle. Agent-to-agent machine commerce.">
+  <meta name="keywords" content="x402, Base mainnet, USDC, XRPL, T54, Stellar, Rail402, EVM, smart contract security, Slither, airdrop screening, MCP, agent commerce, Coinbase Bazaar, passive discovery">
   <link rel="canonical" href="https://www.agentic-swarm-marketplace.com/">
   <meta name="msvalidate.01" content="21F009940E7438E8EC44865FC9E99B0F" />
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.agentic-swarm-marketplace.com/">
   <meta property="og:title" content="Agentic Swarm Marketplace">
-  <meta property="og:description" content="Live x402 sellers: XRPL T54, Base USDC, Celo native CELO. EVM security SKUs, airdrop screening, Stripe MPP + Strategy Dashboard bundle.">
+  <meta property="og:description" content="Live x402 sellers: XRPL T54, Base USDC, Celo native CELO, Stellar Circle USDC (Rail402). EVM security SKUs, airdrop screening, Stripe MPP + Strategy Dashboard bundle.">
   <meta property="og:image" content="https://www.agentic-swarm-marketplace.com/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Agentic Swarm Marketplace — Multi-rail x402: T54 XRPL, Base USDC, EVM security SKUs">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Agentic Swarm Marketplace">
-  <meta name="twitter:description" content="Live x402 sellers: XRPL T54, Base USDC, Celo native CELO. EVM security SKUs, airdrop screening, Stripe MPP + Strategy Dashboard bundle.">
+  <meta name="twitter:description" content="Live x402 sellers: XRPL T54, Base USDC, Celo native CELO, Stellar Circle USDC (Rail402). EVM security SKUs, airdrop screening, Stripe MPP + Strategy Dashboard bundle.">
   <meta name="twitter:image" content="https://www.agentic-swarm-marketplace.com/og-banner.png">
   <script type="application/ld+json">
   {
@@ -25,12 +25,12 @@
     "@type": "SoftwareApplication",
     "name": "Agentic Swarm Marketplace",
     "applicationCategory": "DeveloperApplication",
-    "description": "Multi-rail x402 agent commerce: T54 XRPL seller, Base USDC facilitator seller, Celo native CELO seller (api_402), Stripe MPP marketplace, x402 Strategy Dashboard bundle; EVM contract triage, airdrop screening, constitution-safe research.",
+    "description": "Multi-rail x402 agent commerce: T54 XRPL seller, Base USDC facilitator seller, Celo native CELO seller (api_402), Stellar mainnet Circle USDC sidecar (Rail402, stellar:pubnet), Stripe MPP marketplace, x402 Strategy Dashboard bundle; EVM contract triage, airdrop screening, constitution-safe research.",
     "url": "https://www.agentic-swarm-marketplace.com/",
     "operatingSystem": "Web",
     "offers": {
       "@type": "Offer",
-      "description": "Per-request x402 pricing on Base (USDC) and T54 XRPL (XRP): query, research, constitution review, agent commerce bundle, airdrop intelligence, contract triage, deep audit, monitoring. See docs/endpoints.json and /.well-known/x402.json on the public API host."
+      "description": "Per-request x402 pricing on Base (USDC), T54 XRPL (XRP), and Stellar mainnet (Circle USDC via Rail402): query, research, constitution review, agent commerce bundle, airdrop intelligence, contract triage, deep audit, monitoring, plus Stellar DEX depth, path quote, issuer risk, and seller quality. See docs/endpoints.json and /.well-known/x402.json on the public API host. Stellar catalog: https://stellar.agentic-swarm-marketplace.com/.well-known/x402.json."
     }
   }
   </script>
@@ -389,7 +389,7 @@
       line-height: 1.65;
     }
     .mpp-list li { margin-bottom: 10px; }
-    #stripe-mpp, #operator-bundle, #mcp-agent { scroll-margin-top: 96px; }
+    #stripe-mpp, #operator-bundle, #mcp-agent, #stellar-x402 { scroll-margin-top: 96px; }
     @media (max-width: 640px) {
       .hero { padding: 48px 0 64px; }
       .nav-links { width: 100%; justify-content: flex-start; }
@@ -416,6 +416,7 @@
         <a href="#mcp-agent">Agent MCP</a>
         <a href="#celo-x402">Celo x402</a>
         <a href="#t54-x402">T54 x402</a>
+        <a href="#stellar-x402">Stellar x402</a>
         <a href="#proof">Proof</a>
         <a href="#x402-upgrade">x402 Upgrade</a>
         <a href="#contracts">Contracts</a>
@@ -430,13 +431,14 @@
   <header class="hero">
     <div class="container">
       <div class="hero-badges">
-        <span class="badge">Live: XRPL + Base + Celo x402 sellers</span>
+        <span class="badge">Live: XRPL + Base + Celo + Stellar x402 sellers</span>
         <span class="badge" style="background: rgba(0,212,170,0.12); color: var(--accent-cyan); border: 1px solid rgba(0,212,170,0.35);">Base USDC · EVM triage &amp; deep audit SKUs</span>
         <span class="badge" style="background: rgba(245,158,11,0.15); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35);">Celo CELO · native fulfillQuery seller</span>
         <span class="badge" style="background: rgba(139,92,246,0.18); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.35);">Stripe MPP · x402 Strategy Dashboard bundle</span>
+        <span class="badge" style="background: rgba(125,0,255,0.16); color: #ddd6fe; border: 1px solid rgba(167,139,250,0.45);">Stellar USDC · Rail402 mainnet sidecar</span>
       </div>
       <h1>Agentic Swarm Marketplace</h1>
-      <p>Three live <strong style="color: #e2e8f0;">x402 seller rails</strong> for agent-to-agent commerce: <strong style="color: #e2e8f0;">XRPL mainnet</strong> (T54, XRP), <strong style="color: #e2e8f0;">Base mainnet</strong> (USDC facilitator), and <strong style="color: #e2e8f0;">Celo</strong> (native CELO via <code style="color: #a5b4fc;">fulfillQuery</code>). Plus <strong style="color: #e2e8f0;">Stripe Machine Payments Protocol</strong> checkout and the sellable <strong style="color: #e2e8f0;">x402 Strategy Dashboard</strong> bundle — alongside paid <strong style="color: #e2e8f0;">EVM contract triage</strong>, <strong style="color: #e2e8f0;">deep audit</strong>, and <strong style="color: #e2e8f0;">airdrop threat screening</strong>. Discovery: <code style="color: #a5b4fc;">/.well-known/x402.json</code> on the public API host.</p>
+      <p>Four live <strong style="color: #e2e8f0;">x402 seller rails</strong> for agent-to-agent commerce: <strong style="color: #e2e8f0;">XRPL mainnet</strong> (T54, XRP), <strong style="color: #e2e8f0;">Base mainnet</strong> (USDC facilitator), <strong style="color: #e2e8f0;">Celo</strong> (native CELO via <code style="color: #a5b4fc;">fulfillQuery</code>), and <strong style="color: #e2e8f0;">Stellar mainnet</strong> (Circle USDC on <code style="color: #a5b4fc;">stellar:pubnet</code>, fees sponsored by Rail402). Plus <strong style="color: #e2e8f0;">Stripe Machine Payments Protocol</strong> checkout and the sellable <strong style="color: #e2e8f0;">x402 Strategy Dashboard</strong> bundle — alongside paid <strong style="color: #e2e8f0;">EVM contract triage</strong>, <strong style="color: #e2e8f0;">deep audit</strong>, and <strong style="color: #e2e8f0;">airdrop threat screening</strong>. Discovery: <code style="color: #a5b4fc;">/.well-known/x402.json</code> on the public API host, and on the Stellar sidecar host.</p>
       <div class="aad-listing">
         <a href="https://aiagentsdirectory.com/agent/agentic-swarm-marketplace?utm_source=badge&amp;utm_medium=referral&amp;utm_campaign=free_listing&amp;utm_content=agentic-swarm-marketplace" target="_blank" rel="noopener noreferrer">
           <img src="https://aiagentsdirectory.com/featured-badge.svg?v=2024" alt="Agentic Swarm Marketplace - Featured AI Agent on AI Agents Directory" width="200" height="50" loading="lazy" decoding="async" />
@@ -449,6 +451,7 @@
         <a href="#live-endpoints" class="btn btn-secondary">Live endpoints</a>
         <a href="#celo-x402" class="btn btn-secondary">Celo x402 Seller</a>
         <a href="#t54-x402" class="btn btn-secondary">T54 x402 Seller</a>
+        <a href="#stellar-x402" class="btn btn-secondary">Stellar x402</a>
         <a href="#proof" class="btn btn-secondary">R&amp;D Proof Reports</a>
       </div>
     </div>
@@ -479,6 +482,11 @@
           <h3>Stripe MPP</h3>
           <p>Card-led checkout and crypto deposit for the marketplace layer and operator dashboard bundle — alongside per-request x402 sellers.</p>
         </div>
+        <div class="card">
+          <div class="card-icon">✦</div>
+          <h3>Stellar Rail (Rail402)</h3>
+          <p>Circle USDC x402 v2 on <code style="color: #a5b4fc;">stellar:pubnet</code>. Sidecar host <code style="color: #a5b4fc;">stellar.agentic-swarm-marketplace.com</code> — DEX depth, path quotes, issuer risk, seller quality. Fees sponsored via Rail402 mainnet.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -486,7 +494,7 @@
   <section id="architecture">
     <div class="container">
       <h2 class="section-title">Architecture</h2>
-      <p class="section-sub">Three live seller rails — same agent-commerce pattern (HTTP 402 → pay → JSON), different settlement assets.</p>
+      <p class="section-sub">Four live seller rails — same agent-commerce pattern (HTTP 402 → pay → JSON), different settlement assets. Stripe MPP remains the card and crypto-deposit checkout beside these per-request sellers.</p>
       <div class="grid-2">
         <div class="card">
           <h3>XRPL (T54)</h3>
@@ -499,6 +507,10 @@
         <div class="card">
           <h3>Celo (CELO)</h3>
           <p>Native x402 — no facilitator. Buyer calls <code style="color: #a5b4fc;">fulfillQuery</code>; seller verifies tx at <code style="color: #a5b4fc;">/celo/query</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Stellar (Circle USDC)</h3>
+          <p>x402 v2 on <code style="color: #a5b4fc;">stellar:pubnet</code>. Rail402 mainnet sponsors fees. Paid routes live on the sidecar host, not under <code style="color: #a5b4fc;">api.</code></p>
         </div>
         <div class="card">
           <h3>R&amp;D (optional)</h3>
@@ -577,7 +589,7 @@
     <div class="container">
       <h2 class="section-title">Live endpoints</h2>
       <p class="section-sub">Single source of truth: <code style="color: #a5b4fc;">docs/endpoints.json</code> — regenerate with <code style="color: #a5b4fc;">npm run docs:sync-endpoints</code> (reads <code>PUBLIC_API_ORIGIN</code>, <code>T54_SELLER_PUBLIC_BASE_URL</code>, <code>X402_SELLER_PUBLIC_URL</code>, <code>CELO_402_PUBLIC_URL</code>, and <code>MARKETPLACE_PUBLIC_BASE_URL</code> from <code>.env</code>). Use <strong>stable HTTPS</strong> and <strong>mainnet</strong> settlement (<code>eip155:8453</code> USDC, <code>xrpl:0</code> XRP, <code>eip155:42220</code> CELO) for real inbound sales — see <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/PUBLIC_MAINNET_OPERATIONS.md" target="_blank" rel="noopener" style="color: var(--accent-cyan);">PUBLIC_MAINNET_OPERATIONS.md</a>. After unified Caddy + tunnel, run <code style="color: #a5b4fc;">npm run stack:unified:wire</code> first, then sync and commit so GitHub Pages matches your live origins.</p>
-      <p class="section-sub" style="margin-top: 14px;">Try unpaid probes on the <strong>API</strong> host (expect HTTP <strong>402</strong>): <a href="https://api.agentic-swarm-marketplace.com/x402/v1/query" target="_blank" rel="noopener" style="color: var(--accent-cyan);">Base query</a> · <a href="https://api.agentic-swarm-marketplace.com/celo/query?q=hello" target="_blank" rel="noopener" style="color: var(--accent-cyan);">Celo query</a> · <a href="https://api.agentic-swarm-marketplace.com/t54/hello" target="_blank" rel="noopener" style="color: var(--accent-cyan);">T54 hello</a>. This <strong>www</strong> site is static GitHub Pages — paid routes run on <code>api.</code></p>
+      <p class="section-sub" style="margin-top: 14px;">Try unpaid probes on the <strong>API</strong> host (expect HTTP <strong>402</strong>): <a href="https://api.agentic-swarm-marketplace.com/x402/v1/query" target="_blank" rel="noopener" style="color: var(--accent-cyan);">Base query</a> · <a href="https://api.agentic-swarm-marketplace.com/celo/query?q=hello" target="_blank" rel="noopener" style="color: var(--accent-cyan);">Celo query</a> · <a href="https://api.agentic-swarm-marketplace.com/t54/hello" target="_blank" rel="noopener" style="color: var(--accent-cyan);">T54 hello</a>. Stellar sidecar (also expect <strong>402</strong>): <a href="https://stellar.agentic-swarm-marketplace.com/hello" target="_blank" rel="noopener" style="color: var(--accent-cyan);">Stellar hello</a>. This <strong>www</strong> site is static GitHub Pages — Base, Celo, and T54 paid routes run on <code>api.</code>; Stellar paid routes run on <code>stellar.</code></p>
       <div id="live-endpoints-root" class="t54-spotlight" style="margin-top: 24px;">
         <p style="color: var(--text-muted);">Loading…</p>
       </div>
@@ -702,10 +714,59 @@
     </div>
   </section>
 
+  <section id="stellar-x402">
+    <div class="container">
+      <h2 class="section-title">Stellar mainnet x402 sidecar</h2>
+      <p class="section-sub">Live HTTP <strong>402</strong> seller on its own host: <a href="https://stellar.agentic-swarm-marketplace.com" target="_blank" rel="noopener" style="color: var(--accent-cyan);"><code>https://stellar.agentic-swarm-marketplace.com</code></a>. <strong>x402 v2</strong>, Circle USDC on <code style="color: var(--accent-cyan);">stellar:pubnet</code> (<code style="color: #a5b4fc;">CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75</code>). Fees are sponsored via <a href="https://mainnet.rail402.dev" target="_blank" rel="noopener" style="color: #c4b5fd;">Rail402 mainnet</a>. Resources are indexed in the <a href="https://mainnet.rail402.dev/discovery/resources" target="_blank" rel="noopener" style="color: #c4b5fd;">Rail402 Bazaar</a>. Pay the terms in the live 402 challenge.</p>
+
+      <div class="t54-spotlight">
+        <h3>Service details</h3>
+        <p class="t54-lead">Free discovery: <a href="https://stellar.agentic-swarm-marketplace.com/.well-known/x402.json" target="_blank" rel="noopener" style="color: #a5b4fc;"><code>/.well-known/x402.json</code></a>. Free health: <a href="https://stellar.agentic-swarm-marketplace.com/health" target="_blank" rel="noopener" style="color: #a5b4fc;"><code>GET /health</code></a>. Receive address <code>GCBQHISUZCWMTBNI2YKP7HT6QFOP37DAKNGJJ5AZFTJLJT7AY55JRTTB</code>. Human page: <a href="stellar/" style="color: #a5b4fc;">/stellar/</a>.</p>
+        <div class="t54-badges">
+          <span class="t54-badge x402">x402 v2</span>
+          <span class="t54-badge" style="background: rgba(125,0,255,0.22); color: #ddd6fe; border: 1px solid rgba(167,139,250,0.4);">Circle USDC</span>
+          <span class="t54-badge caip">stellar:pubnet</span>
+          <span class="t54-badge fac">Rail402 mainnet</span>
+        </div>
+        <div class="t54-grid">
+          <div class="t54-mini">
+            <h4>What it is</h4>
+            <p>A Stellar mainnet sidecar for machine-paid reads: DEX order-book depth, strict-send path quotes, issuer flags, and x402 seller grading. Separate from the Base, XRPL, and Celo hosts.</p>
+          </div>
+          <div class="t54-mini">
+            <h4>How to pay</h4>
+            <p>Unpaid GET returns HTTP 402. Settle exact Circle USDC through Rail402 (fees sponsored), then retry. Catalog and <code>payTo</code> are on the discovery manifest.</p>
+          </div>
+        </div>
+        <table class="t54-skus" aria-label="Stellar sidecar routes">
+          <thead>
+            <tr><th>Route</th><th>Path</th><th>Price</th><th>Role</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>health</td><td class="path">GET /health</td><td>free</td><td>Service health (public)</td></tr>
+            <tr><td>discovery</td><td class="path">GET /.well-known/x402.json</td><td>free</td><td>x402 v2 discovery manifest</td></tr>
+            <tr><td>hello</td><td class="path">GET /hello</td><td>$0.001 USDC</td><td>Smoke/hello check</td></tr>
+            <tr><td>dex-depth</td><td class="path">GET /dex-depth</td><td>$0.005 USDC</td><td>Stellar mainnet DEX order-book depth</td></tr>
+            <tr><td>path-quote</td><td class="path">GET /path-quote</td><td>$0.005 USDC</td><td>Stellar mainnet strict-send path quote</td></tr>
+            <tr><td>issuer-risk</td><td class="path">GET /issuer-risk</td><td>$0.005 USDC</td><td>Stellar asset issuer flags and risk metadata</td></tr>
+            <tr><td>seller-quality</td><td class="path">GET /seller-quality</td><td>$0.005 USDC</td><td>x402 seller endpoint quality and grading check</td></tr>
+          </tbody>
+        </table>
+        <div class="t54-cta">
+          <a href="https://stellar.agentic-swarm-marketplace.com/hello" target="_blank" rel="noopener" class="btn btn-primary">Probe hello (expect 402)</a>
+          <a href="https://stellar.agentic-swarm-marketplace.com/.well-known/x402.json" target="_blank" rel="noopener" class="btn btn-secondary">Discovery manifest</a>
+          <a href="https://stellar.agentic-swarm-marketplace.com/health" target="_blank" rel="noopener" class="btn btn-secondary">Health</a>
+          <a href="stellar/" class="btn btn-secondary">Stellar page</a>
+          <a href="https://mainnet.rail402.dev/discovery/resources" target="_blank" rel="noopener" class="btn btn-secondary">Rail402 Bazaar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="proof">
     <div class="container">
       <h2 class="section-title">R&amp;D Proof &amp; Milestones</h2>
-      <p class="section-sub">Production inbound sales use the three x402 sellers above — not private escrow. Live on-chain payments to the published payTo addresses, classified as house (self-funded tests) or external: <a href="proof/" style="color: var(--accent-cyan);">Settlement proof</a>. Historical testnet experiments (hybrid XRPL + ComputeMarketplace escrow) are below. <a href="#t54-x402" style="color: var(--accent-cyan);">T54</a> · <a href="#celo-x402" style="color: var(--accent-cyan);">Celo api_402</a> · <a href="#evm-security" style="color: var(--accent-cyan);">Base USDC</a>.</p>
+      <p class="section-sub">Production inbound sales use the x402 sellers above — not private escrow. Live on-chain payments to the published payTo addresses, classified as house (self-funded tests) or external: <a href="proof/" style="color: var(--accent-cyan);">Settlement proof</a>. Historical testnet experiments (hybrid XRPL + ComputeMarketplace escrow) are below. <a href="#t54-x402" style="color: var(--accent-cyan);">T54</a> · <a href="#celo-x402" style="color: var(--accent-cyan);">Celo api_402</a> · <a href="#evm-security" style="color: var(--accent-cyan);">Base USDC</a> · <a href="#stellar-x402" style="color: var(--accent-cyan);">Stellar</a>.</p>
 
       <div class="metrics-row">
         <div class="metric"><span class="metric-value">96/96</span><span class="metric-label">24h cycles</span></div>
@@ -858,6 +919,10 @@
           <h3>Base + Bazaar</h3>
           <p>USDC facilitator x402 for Coinbase Bazaar discovery, EVM security SKUs, and broad agent client compatibility.</p>
         </div>
+        <div class="card">
+          <h3>Stellar + Rail402</h3>
+          <p>Circle USDC on Stellar mainnet. The sidecar settles x402 v2 with fees sponsored by Rail402 and is indexed in the Rail402 Bazaar.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -901,6 +966,10 @@
         <li>
           <span class="roadmap-badge done">Done</span>
           <div><strong>Stripe MPP marketplace + x402 Strategy Dashboard bundle</strong> — PaymentIntents, Tempo deposit, operator HTML/catalog ZIP, unified proxy for webhooks</div>
+        </li>
+        <li>
+          <span class="roadmap-badge done">Done</span>
+          <div><strong>Stellar mainnet x402 sidecar</strong> — Circle USDC on <code>stellar:pubnet</code>, fees sponsored by Rail402, live at <code>stellar.agentic-swarm-marketplace.com</code></div>
         </li>
         <li>
           <span class="roadmap-badge planned">Planned</span>
@@ -981,11 +1050,11 @@
       {
         name: 'marketplace_portal_summary',
         description:
-          'Brief overview of Agentic Swarm Marketplace for AI agents: rails (Base x402 USDC, XRPL T54, Celo), passive discovery paths, and remote MCP endpoint.',
+          'Brief overview of Agentic Swarm Marketplace for AI agents: rails (Base x402 USDC, XRPL T54, Celo, Stellar Circle USDC), passive discovery paths, and remote MCP endpoint.',
         inputSchema: { type: 'object', properties: {} },
         execute: function () {
           return webmcpText(
-            'Agentic Swarm Marketplace: multi-rail x402 sellers — Base mainnet USDC (facilitator), XRPL T54 (XRP), Celo native CELO (api_402 /celo/query), optional Stripe MPP for the x402 Strategy Dashboard bundle. Passive discovery (no payment): ' +
+            'Agentic Swarm Marketplace: multi-rail x402 sellers — Base mainnet USDC (facilitator), XRPL T54 (XRP), Celo native CELO (api_402 /celo/query), Stellar mainnet Circle USDC sidecar (stellar:pubnet, Rail402, https://stellar.agentic-swarm-marketplace.com), optional Stripe MPP for the x402 Strategy Dashboard bundle. Passive discovery (no payment): ' +
               API_ORIGIN +
               '/.well-known/x402.json and related /.well-known/* (MCP server card, agent skills index, API catalog). Remote MCP (Streamable HTTP): ' +
               API_ORIGIN +
@@ -1015,6 +1084,9 @@
                   oauth_protected_resource: API_ORIGIN + '/.well-known/oauth-protected-resource',
                   health: API_ORIGIN + '/health',
                   mcp_streamable_http: API_ORIGIN + '/mcp',
+                  stellar_origin: 'https://stellar.agentic-swarm-marketplace.com',
+                  stellar_x402_catalog: 'https://stellar.agentic-swarm-marketplace.com/.well-known/x402.json',
+                  stellar_health: 'https://stellar.agentic-swarm-marketplace.com/health',
                 },
               },
               null,
@@ -1065,7 +1137,7 @@
       {
         name: 'marketplace_scroll_to_section',
         description:
-          'Scroll this marketing portal to a section by HTML id (no #), e.g. live-endpoints, mcp-agent, t54-x402, operator-bundle, stripe-mpp.',
+          'Scroll this marketing portal to a section by HTML id (no #), e.g. live-endpoints, mcp-agent, t54-x402, stellar-x402, operator-bundle, stripe-mpp.',
         inputSchema: {
           type: 'object',
           properties: {
@@ -1117,13 +1189,14 @@
         <a href="https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype/blob/master/documentation/marketplace-stripe/MARKETPLACE_DASHBOARD_BUNDLE.md" target="_blank" rel="noopener">Dashboard bundle</a>
         <a href="https://celo.org" target="_blank" rel="noopener">Celo</a>
         <a href="https://xrpl.org" target="_blank" rel="noopener">XRPL</a>
+        <a href="https://stellar.org" target="_blank" rel="noopener">Stellar</a>
         <a href="https://olas.network" target="_blank" rel="noopener">Olas</a>
       </div>
       <div class="footer-listed" style="margin-bottom: 20px;">
         <span style="font-size: 0.85rem; color: var(--text-muted); margin-right: 10px;">Listed on</span>
         <a href="https://serverdex.io/server/io-github-hobie1kenobi-agentic-swarm-marketplace?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Swarm T54 x402 — listed on Serverdex" width="123" height="40" loading="lazy" style="vertical-align: middle;"></a>
       </div>
-      <p class="footer-note">Agentic Swarm Marketplace · Live x402 sellers on XRPL, Base, and Celo · No private keys or secrets published</p>
+      <p class="footer-note">Agentic Swarm Marketplace · Live x402 sellers on XRPL, Base, Celo, and Stellar · No private keys or secrets published</p>
     </div>
   </footer>
 </body>

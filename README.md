@@ -15,6 +15,7 @@
   <a href="https://www.agentic-swarm-marketplace.com/mcp-integration.md"><img src="https://img.shields.io/badge/MCP-compatible-6366f1?style=flat-square" alt="MCP compatible"></a>
   <a href="https://www.base.org/"><img src="https://img.shields.io/badge/Base-network-0052FF?style=flat-square" alt="Base network"></a>
   <a href="https://xrpl.org/"><img src="https://img.shields.io/badge/XRPL-x402%20T54-23292F?style=flat-square" alt="XRPL x402 T54"></a>
+  <a href="https://stellar.org/"><img src="https://img.shields.io/badge/Stellar-x402%20USDC-7D00FF?style=flat-square" alt="Stellar x402 USDC"></a>
   <a href="https://olas.network/"><img src="https://img.shields.io/badge/Olas-network-8b5cf6?style=flat-square" alt="Olas network"></a>
   <a href="https://www.celo.org/"><img src="https://img.shields.io/badge/Celo-settlement-35D07F?style=flat-square" alt="Celo settlement"></a>
   <a href="https://serverdex.io/server/io-github-hobie1kenobi-agentic-swarm-marketplace?utm_source=badge"><img src="https://serverdex.io/brand/badge.svg" alt="Swarm T54 x402 — listed on Serverdex" width="123" height="40"></a>
@@ -24,7 +25,9 @@
 
 > **New: XRPL Intelligence Feed — pay-per-call XRPL mainnet data over x402 (USDC on Base): AMM pool rankings ($0.025), DEX depth and slippage quotes ($0.035), issuer risk flags ($0.045). Free preview at https://api.agentic-swarm-marketplace.com/xrpl/v1/preview · Docs: https://www.agentic-swarm-marketplace.com/xrpl-intel/**
 
-A hierarchical multi-agent system for **machine-paid** on-chain value creation — no trading, no speculation. **Defaults:** Celo Sepolia (`11142220`) for development; **production settlement** on **Celo mainnet** (`42220`). **Public inbound sales** use **Base mainnet USDC** (x402 facilitator seller, `eip155:8453`) and **XRPL mainnet XRP** (T54, `xrpl:0`) once **HTTPS URLs** are set — see **[documentation/PUBLIC_MAINNET_OPERATIONS.md](documentation/PUBLIC_MAINNET_OPERATIONS.md)**. Local Anvil (`31337`) for zero-faucet testing.
+> **New: Stellar mainnet x402 sidecar — Circle USDC on `stellar:pubnet`, fees sponsored by [Rail402 mainnet](https://mainnet.rail402.dev), indexed in the [Rail402 Bazaar](https://mainnet.rail402.dev/discovery/resources). Live host https://stellar.agentic-swarm-marketplace.com · Discovery https://stellar.agentic-swarm-marketplace.com/.well-known/x402.json · Health https://stellar.agentic-swarm-marketplace.com/health · Docs: https://www.agentic-swarm-marketplace.com/stellar/**
+
+A hierarchical multi-agent system for **machine-paid** on-chain value creation — no trading, no speculation. **Defaults:** Celo Sepolia (`11142220`) for development; **production settlement** on **Celo mainnet** (`42220`). **Public inbound sales** use **Base mainnet USDC** (x402 facilitator seller, `eip155:8453`), **XRPL mainnet XRP** (T54, `xrpl:0`), and **Stellar mainnet Circle USDC** (x402 v2 sidecar, `stellar:pubnet`, fees sponsored by Rail402) once **HTTPS URLs** are set — see **[documentation/PUBLIC_MAINNET_OPERATIONS.md](documentation/PUBLIC_MAINNET_OPERATIONS.md)**. Local Anvil (`31337`) for zero-faucet testing.
 
 **Layout:** long-form manuals live under **`documentation/`** (see `documentation/README.md`). Generated soak reports, traces, proof bundles, and communication traces live under **`artifacts/`** (see `artifacts/README.md`). The **`docs/`** folder is reserved for **GitHub Pages** (`index.html`, `endpoints.json`, sitemap, discovery scans linked from the site).
 
@@ -71,12 +74,31 @@ A hierarchical multi-agent system for **machine-paid** on-chain value creation �
 | **T54 stack** (seller + tunnel helper) | `npm run t54:stack:start` | Same (orchestration script) |
 | **Celo native x402 API** | `npm run api:402` | CELO · on-chain `fulfillQuery` |
 | **Base mainnet USDC x402 seller** (facilitator / Bazaar path) | `npm run x402:seller` → `api_seller_x402` | USDC · `eip155:8453` · [public URL setup](documentation/PUBLIC_MAINNET_OPERATIONS.md) |
+| **Stellar mainnet x402 sidecar** | Live at `https://stellar.agentic-swarm-marketplace.com` ([docs](https://www.agentic-swarm-marketplace.com/stellar/)) | Circle USDC · `stellar:pubnet` · [Rail402 mainnet](https://mainnet.rail402.dev) |
 | **Compute marketplace** | `npm run miner` · `npm run validator` | Celo · escrow / scoring |
 | **Multi-rail hybrid demo** | `npm run demo:multi-rail` | Celo + XRPL composition |
 | **External x402 discovery** | `packages/agents/external_commerce/discovery.py` + [`x402_providers.json`](packages/agents/config/x402_providers.json) | Catalog of providers |
 | **Airdrop intelligence & EVM claims** | `npm run airdrop:intake` · `npm run airdrop:pipeline` · `npm run airdrop:pull-catalog` · `npm run airdrop:catalog:base` · `npm run airdrop:claim:recon` · `npm run airdrop:claim:verify` · `npm run airdrop:claim:spec-from-merkle` · `npm run airdrop:claim` | **`airdrop:intake`** writes `external_commerce_data/airdrop_intake_snapshot.json` (catalog + LLM scout + per-chain filters + recon). Then queue `ClaimSpec` → approve → dry-run → execute; [AIRDROP_CLAIM_EXECUTION.md](documentation/discovery/AIRDROP_CLAIM_EXECUTION.md) |
 | **Sellable dashboard bundle (Stripe MPP)** | `npm run marketplace:pack` (writes `dist/...-latest.zip`) · `npm run marketplace:webhook-dev` · `npm run marketplace:order` · [documentation/marketplace-stripe/MARKETPLACE_DASHBOARD_BUNDLE.md](documentation/marketplace-stripe/MARKETPLACE_DASHBOARD_BUNDLE.md) | USD · Tempo crypto deposit (`npm run marketplace:serve`) |
 | **Unified reverse proxy (one HTTPS host)** | `npm run proxy:unified` → `:9080` · [scripts/reverse-proxy/README.md](scripts/reverse-proxy/README.md) · `npm run ngrok:dual` (three tunnels incl. unified) or `npm run ngrok:unified` | Routes `/x402/*`, `/t54/*`, `/webhooks/*` to Base, T54, marketplace |
+
+## Live: Stellar mainnet x402 sidecar
+
+**Machine-paid Stellar reads — HTTP 402 — Circle USDC via [Rail402 mainnet](https://mainnet.rail402.dev) (`stellar:pubnet`)**
+
+Separate host from the Base, XRPL, and Celo sellers. Unpaid `GET` on a paid route returns **HTTP 402** with **x402 v2** terms. Network fees are sponsored. Resources are indexed in the [Rail402 Bazaar](https://mainnet.rail402.dev/discovery/resources). Pay the terms in the live challenge. `payTo`: `GCBQHISUZCWMTBNI2YKP7HT6QFOP37DAKNGJJ5AZFTJLJT7AY55JRTTB`. Asset: `CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75`.
+
+| Route | Price | Role |
+| :--- | :--- | :--- |
+| `GET /health` | free | Health check |
+| `GET /.well-known/x402.json` | free | Discovery manifest |
+| `GET /hello` | $0.001 USDC | Smoke/hello check |
+| `GET /dex-depth` | $0.005 USDC | Stellar mainnet DEX order-book depth |
+| `GET /path-quote` | $0.005 USDC | Stellar mainnet strict-send path quote |
+| `GET /issuer-risk` | $0.005 USDC | Stellar asset issuer flags and risk metadata |
+| `GET /seller-quality` | $0.005 USDC | x402 seller endpoint quality and grading check |
+
+Human page: [https://www.agentic-swarm-marketplace.com/stellar/](https://www.agentic-swarm-marketplace.com/stellar/).
 
 ---
 

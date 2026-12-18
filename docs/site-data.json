@@ -5,9 +5,9 @@
   },
   "project": {
     "name": "Agentic Swarm Marketplace",
-    "tagline": "Multi-rail x402 sellers: XRPL (T54) + Base (USDC) + Celo (native CELO) + Stripe MPP marketplace",
+    "tagline": "Multi-rail x402 sellers: XRPL (T54) + Base (USDC) + Celo (native CELO) + Stellar (Circle USDC, Rail402) + Stripe MPP marketplace",
     "repo": "https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype",
-    "chain": "Multi-rail (XRPL mainnet, Base mainnet, Celo native x402)",
+    "chain": "Multi-rail (XRPL mainnet, Base mainnet, Celo native x402, Stellar mainnet x402)",
     "chainId": null
   },
   "metrics": {
@@ -80,6 +80,8 @@
   "ecosystem": {
     "celo": "https://celo.org",
     "xrpl": "https://xrpl.org",
+    "stellar": "https://stellar.org",
+    "rail402": "https://mainnet.rail402.dev",
     "olas": "https://olas.network"
   }
 }

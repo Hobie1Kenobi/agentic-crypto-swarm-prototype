@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Connect AI Agents — MCP & x402 | Agentic Swarm Marketplace</title>
-  <meta name="description" content="Connect Cursor, Claude, or autonomous agents to Agentic Swarm Marketplace in minutes: Streamable HTTP MCP, Base USDC x402, XRPL T54, and Celo native CELO sellers." />
+  <meta name="description" content="Connect Cursor, Claude, or autonomous agents to Agentic Swarm Marketplace in minutes: Streamable HTTP MCP, Base USDC x402, XRPL T54, Celo native CELO, and Stellar Circle USDC sellers." />
   <link rel="canonical" href="https://www.agentic-swarm-marketplace.com/connect-agents/" />
   <meta property="og:title" content="Connect AI Agents — Agentic Swarm Marketplace" />
   <meta property="og:description" content="MCP tools + multi-rail x402 paid APIs for agent commerce." />
@@ -20,7 +20,7 @@
         "name": "What is Agentic Swarm Marketplace?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A multi-rail agent commerce platform: autonomous buyers pay per HTTP request via x402 (HTTP 402) on Base USDC, XRPL through T54, or native CELO on Celo. Sellers return JSON and LLM-backed SKUs including contract triage, research briefs, and ecosystem pulse intelligence."
+          "text": "A multi-rail agent commerce platform: autonomous buyers pay per HTTP request via x402 (HTTP 402) on Base USDC, XRPL through T54, native CELO on Celo, or Circle USDC on Stellar mainnet (Rail402). Sellers return JSON and LLM-backed SKUs including contract triage, research briefs, and ecosystem pulse intelligence."
         }
       },
       {
@@ -96,6 +96,7 @@
         <li><strong>Base USDC</strong> — <code>/x402/v1/*</code> (commerce data, research brief, contract triage, ecosystem-pulse)</li>
         <li><strong>XRPL (T54)</strong> — <code>/t54/x402/v1/*</code> (XRP drops, same SKU shapes)</li>
         <li><strong>Celo CELO</strong> — <code>/celo/query</code> native fulfillQuery</li>
+        <li><strong>Stellar Circle USDC</strong> — <code>https://stellar.agentic-swarm-marketplace.com</code> (<code>stellar:pubnet</code>, x402 v2, fees sponsored by Rail402). Paid routes: <code>/hello</code> ($0.001), <code>/dex-depth</code>, <code>/path-quote</code>, <code>/issuer-risk</code>, <code>/seller-quality</code> ($0.005).</li>
       </ul>
     </section>
     <section class="card">
@@ -105,6 +106,10 @@
     <section class="card">
       <h2>Cheapest live SKU</h2>
       <p>GET <code>https://api.agentic-swarm-marketplace.com/x402/v1/query?q=What%20is%20x402</code> at <strong>$0.012 USDC</strong> on Base. Unpaid request returns HTTP 402. Settle ExactEvm through the Coinbase CDP facilitator, then retry.</p>
+    </section>
+    <section class="card">
+      <h2>New: Stellar mainnet x402 sidecar</h2>
+      <p>Pay-per-call Stellar mainnet data over x402 v2 in Circle USDC (<code>stellar:pubnet</code>, fees sponsored via <a href="https://mainnet.rail402.dev">Rail402 mainnet</a>, indexed in the <a href="https://mainnet.rail402.dev/discovery/resources">Rail402 Bazaar</a>): hello ($0.001), DEX order-book depth ($0.005), strict-send path quote ($0.005), issuer risk ($0.005), seller quality ($0.005). Discovery: <a href="https://stellar.agentic-swarm-marketplace.com/.well-known/x402.json">stellar.agentic-swarm-marketplace.com/.well-known/x402.json</a> · Health: <a href="https://stellar.agentic-swarm-marketplace.com/health">/health</a> · Docs: <a href="https://www.agentic-swarm-marketplace.com/stellar/">www.agentic-swarm-marketplace.com/stellar/</a></p>
     </section>
     <section class="card">
       <h2>New: XRPL Intelligence Feed</h2>

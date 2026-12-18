@@ -1,7 +1,7 @@
 {
-  "schema_note": "Canonical public URLs for agents and buyers. Regenerate: npm run docs:sync-endpoints (reads repo-root .env). Commit result for GitHub Pages. Stable HTTPS + mainnet alignment: documentation/PUBLIC_MAINNET_OPERATIONS.md",
+  "schema_note": "Canonical public URLs for agents and buyers. Regenerate: npm run docs:sync-endpoints (reads repo-root .env). Commit result for GitHub Pages. Stable HTTPS + mainnet alignment: documentation/PUBLIC_MAINNET_OPERATIONS.md. Stellar sidecar rows (id prefix stellar_x402_) describe the live host https://stellar.agentic-swarm-marketplace.com and are not produced from .env; re-add them if a sync rewrite drops them.",
   "portal_url": "https://www.agentic-swarm-marketplace.com/",
-  "updated_at": "2026-12-15T17:00:00Z",
+  "updated_at": "2026-12-18T06:45:00Z",
   "endpoints": [
     {
       "id": "settlement_proof",
@@ -365,6 +365,91 @@
       "messages_url": "https://api.agentic-swarm-marketplace.com/mcp/messages/",
       "network": "mcp",
       "health_url": ""
+    },
+    {
+      "id": "stellar_x402_origin",
+      "label": "Stellar mainnet x402 sidecar",
+      "description": "Live Stellar mainnet x402 v2 seller. Network stellar:pubnet. Circle USDC CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75. Fees sponsored via Rail402 mainnet (https://mainnet.rail402.dev). Indexed in the Rail402 Bazaar (https://mainnet.rail402.dev/discovery/resources). Pay the terms in the live HTTP 402 challenge.",
+      "url": "https://stellar.agentic-swarm-marketplace.com",
+      "network": "stellar:pubnet",
+      "health_url": "https://stellar.agentic-swarm-marketplace.com/health",
+      "discovery_url": "https://stellar.agentic-swarm-marketplace.com/.well-known/x402.json",
+      "facilitator": "https://mainnet.rail402.dev",
+      "bazaar": "https://mainnet.rail402.dev/discovery/resources",
+      "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "payTo": "GCBQHISUZCWMTBNI2YKP7HT6QFOP37DAKNGJJ5AZFTJLJT7AY55JRTTB"
+    },
+    {
+      "id": "stellar_x402_well_known",
+      "label": "Stellar mainnet x402 discovery manifest",
+      "description": "Free GET /.well-known/x402.json — x402 v2 catalog (resources, Circle USDC asset, payTo, Rail402 facilitator).",
+      "url": "https://stellar.agentic-swarm-marketplace.com/.well-known/x402.json",
+      "network": "stellar:pubnet",
+      "health_url": "https://stellar.agentic-swarm-marketplace.com/health",
+      "method": "GET",
+      "price": "free",
+      "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "payTo": "GCBQHISUZCWMTBNI2YKP7HT6QFOP37DAKNGJJ5AZFTJLJT7AY55JRTTB"
+    },
+    {
+      "id": "stellar_x402_hello",
+      "label": "Stellar USDC — hello",
+      "description": "GET /hello — smoke/hello check. Unpaid request returns HTTP 402 (x402 v2).",
+      "url": "https://stellar.agentic-swarm-marketplace.com/hello",
+      "network": "stellar:pubnet",
+      "health_url": "https://stellar.agentic-swarm-marketplace.com/health",
+      "method": "GET",
+      "price": "0.001 USDC",
+      "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "payTo": "GCBQHISUZCWMTBNI2YKP7HT6QFOP37DAKNGJJ5AZFTJLJT7AY55JRTTB"
+    },
+    {
+      "id": "stellar_x402_dex_depth",
+      "label": "Stellar USDC — DEX order-book depth",
+      "description": "GET /dex-depth — Stellar mainnet DEX order-book depth. Optional query: selling (default XLM), buying (default network USDC), limit (1-50, default 10). HTTP 402 x402 v2 until paid.",
+      "url": "https://stellar.agentic-swarm-marketplace.com/dex-depth",
+      "network": "stellar:pubnet",
+      "health_url": "https://stellar.agentic-swarm-marketplace.com/health",
+      "method": "GET",
+      "price": "0.005 USDC",
+      "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "payTo": "GCBQHISUZCWMTBNI2YKP7HT6QFOP37DAKNGJJ5AZFTJLJT7AY55JRTTB"
+    },
+    {
+      "id": "stellar_x402_path_quote",
+      "label": "Stellar USDC — strict-send path quote",
+      "description": "GET /path-quote — Stellar mainnet strict-send path quote. Optional query: source (default XLM), amount (default 100), destination (default network USDC). HTTP 402 x402 v2 until paid.",
+      "url": "https://stellar.agentic-swarm-marketplace.com/path-quote",
+      "network": "stellar:pubnet",
+      "health_url": "https://stellar.agentic-swarm-marketplace.com/health",
+      "method": "GET",
+      "price": "0.005 USDC",
+      "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "payTo": "GCBQHISUZCWMTBNI2YKP7HT6QFOP37DAKNGJJ5AZFTJLJT7AY55JRTTB"
+    },
+    {
+      "id": "stellar_x402_issuer_risk",
+      "label": "Stellar USDC — issuer risk",
+      "description": "GET /issuer-risk — Stellar asset issuer flags and risk metadata. Optional query: issuer (default network USDC issuer), asset_code. HTTP 402 x402 v2 until paid.",
+      "url": "https://stellar.agentic-swarm-marketplace.com/issuer-risk",
+      "network": "stellar:pubnet",
+      "health_url": "https://stellar.agentic-swarm-marketplace.com/health",
+      "method": "GET",
+      "price": "0.005 USDC",
+      "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "payTo": "GCBQHISUZCWMTBNI2YKP7HT6QFOP37DAKNGJJ5AZFTJLJT7AY55JRTTB"
+    },
+    {
+      "id": "stellar_x402_seller_quality",
+      "label": "Stellar USDC — seller quality",
+      "description": "GET /seller-quality — x402 seller endpoint quality and grading check (score 0-100). Optional query: url (default https://api.agentic-swarm-marketplace.com/t54/hello). HTTP 402 x402 v2 until paid.",
+      "url": "https://stellar.agentic-swarm-marketplace.com/seller-quality",
+      "network": "stellar:pubnet",
+      "health_url": "https://stellar.agentic-swarm-marketplace.com/health",
+      "method": "GET",
+      "price": "0.005 USDC",
+      "asset": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "payTo": "GCBQHISUZCWMTBNI2YKP7HT6QFOP37DAKNGJJ5AZFTJLJT7AY55JRTTB"
     }
   ]
 }
