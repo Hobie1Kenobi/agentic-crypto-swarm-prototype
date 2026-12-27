@@ -257,3 +257,6 @@ For Celo mainnet launch: deployment, security, operations, secrets, monitoring, 
 ## License
 
 MIT
+
+## Examples
+- [LangGraph Buyer-Agent Quickstart](examples/langgraph-buyer-quickstart/README.md)
