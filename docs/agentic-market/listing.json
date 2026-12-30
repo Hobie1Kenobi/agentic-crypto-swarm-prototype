@@ -430,5 +430,59 @@
       "seller_erc8004_role": "merchant_not_buyer"
     },
     "honest_limit": "Unpaid GET 402 proves a quote. A USDC/XRP transfer proves settlement. This table names who signed that pay when the payer is known. It does not invent third-party agent buyers or bind a buyer ERC-8004 id."
+  },
+  "stellar_sidecar": {
+    "origin": "https://stellar.agentic-swarm-marketplace.com",
+    "human_page": "https://www.agentic-swarm-marketplace.com/stellar/",
+    "network": "stellar:pubnet",
+    "asset": {
+      "symbol": "USDC",
+      "issuer": "Circle",
+      "contract": "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75",
+      "decimals": 7
+    },
+    "pay_to": "GCBQHISUZCWMTBNI2YKP7HT6QFOP37DAKNGJJ5AZFTJLJT7AY55JRTTB",
+    "facilitator": "https://mainnet.rail402.dev",
+    "discovery": "https://stellar.agentic-swarm-marketplace.com/.well-known/x402.json",
+    "health": "https://stellar.agentic-swarm-marketplace.com/health",
+    "rail402_catalog": "https://mainnet.rail402.dev/discovery/resources?network=stellar:pubnet",
+    "note": "Separate host from the CDP/Base and XRPL SKUs above. Settles through Rail402, not the CDP facilitator, so Agentic.Market and the CDP Bazaar do not index it. Not counted in sku_count.",
+    "resources": [
+      {
+        "sku_id": "stellar-hello",
+        "name": "Stellar hello",
+        "price_usd": 0.001,
+        "method": "GET",
+        "url": "https://stellar.agentic-swarm-marketplace.com/hello"
+      },
+      {
+        "sku_id": "stellar-dex-depth",
+        "name": "Stellar DEX order-book depth",
+        "price_usd": 0.005,
+        "method": "GET",
+        "url": "https://stellar.agentic-swarm-marketplace.com/dex-depth"
+      },
+      {
+        "sku_id": "stellar-path-quote",
+        "name": "Stellar strict-send path quote",
+        "price_usd": 0.005,
+        "method": "GET",
+        "url": "https://stellar.agentic-swarm-marketplace.com/path-quote"
+      },
+      {
+        "sku_id": "stellar-issuer-risk",
+        "name": "Stellar issuer risk",
+        "price_usd": 0.005,
+        "method": "GET",
+        "url": "https://stellar.agentic-swarm-marketplace.com/issuer-risk"
+      },
+      {
+        "sku_id": "stellar-seller-quality",
+        "name": "x402 seller quality (Stellar)",
+        "price_usd": 0.005,
+        "method": "GET",
+        "url": "https://stellar.agentic-swarm-marketplace.com/seller-quality"
+      }
+    ]
   }
 }
