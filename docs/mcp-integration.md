@@ -1,5 +1,7 @@
 # Connect your agent (MCP) — T54 x402
 
+English | [עברית](he/mcp-integration.md)
+
 This guide shows how to attach **Cursor**, **Claude Desktop**, or any MCP-capable client to the **Swarm T54 x402** stdio server in this repository. The server exposes OpenAPI-driven tools that call your **T54 seller** HTTP API; on **402**, it uses **`x402_broker_client`** to pay the invoice (mock, XRPL testnet/mainnet, Xaman, or Base USDC — per your `.env`).
 
 The **Stellar mainnet x402 sidecar** is a separate host, not a tool on this MCP server: `https://stellar.agentic-swarm-marketplace.com` (`stellar:pubnet`, Circle USDC, fees sponsored by [Rail402 mainnet](https://mainnet.rail402.dev)). Catalog: `https://stellar.agentic-swarm-marketplace.com/.well-known/x402.json`. Human page: [https://www.agentic-swarm-marketplace.com/stellar/](https://www.agentic-swarm-marketplace.com/stellar/).
