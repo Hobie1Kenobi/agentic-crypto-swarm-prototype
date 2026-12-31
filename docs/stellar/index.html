@@ -7,6 +7,74 @@
 <meta name="description" content="Live Stellar mainnet x402 v2 sidecar: Circle USDC on stellar:pubnet, fees sponsored by Rail402. Hello, DEX depth, path quote, issuer risk, and seller quality.">
 <link rel="canonical" href="https://www.agentic-swarm-marketplace.com/stellar/">
 <style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1b1f24}code,pre{background:#f3f4f6;border-radius:6px}code{padding:.1rem .3rem}pre{padding:.8rem;overflow:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e5e7eb;padding:.45rem;text-align:left;vertical-align:top}a{color:#5b21b6}.muted{color:#5b6470;font-size:.92rem}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebAPI",
+  "name": "Agentic Swarm Marketplace Stellar x402 sidecar",
+  "description": "Pay-per-call Stellar mainnet data API for agents: DEX order-book depth, strict-send path quote, issuer risk, and x402 seller quality, paid in Circle USDC on stellar:pubnet via Rail402.",
+  "url": "https://www.agentic-swarm-marketplace.com/stellar/",
+  "provider": {
+    "@id": "https://www.agentic-swarm-marketplace.com/#org"
+  },
+  "documentation": "https://www.agentic-swarm-marketplace.com/llms.txt",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Stellar hello",
+      "price": "0.001",
+      "priceCurrency": "USD",
+      "url": "https://st.agentic-swarm-marketplace.com/hello",
+      "description": "Price per API call, paid over x402."
+    },
+    {
+      "@type": "Offer",
+      "name": "Stellar DEX order-book depth",
+      "price": "0.005",
+      "priceCurrency": "USD",
+      "url": "https://st.agentic-swarm-marketplace.com/dex-depth",
+      "description": "Price per API call, paid over x402."
+    },
+    {
+      "@type": "Offer",
+      "name": "Stellar strict-send path quote",
+      "price": "0.005",
+      "priceCurrency": "USD",
+      "url": "https://st.agentic-swarm-marketplace.com/path-quote",
+      "description": "Price per API call, paid over x402."
+    },
+    {
+      "@type": "Offer",
+      "name": "Stellar issuer risk",
+      "price": "0.005",
+      "priceCurrency": "USD",
+      "url": "https://st.agentic-swarm-marketplace.com/issuer-risk",
+      "description": "Price per API call, paid over x402."
+    },
+    {
+      "@type": "Offer",
+      "name": "x402 seller quality",
+      "price": "0.005",
+      "priceCurrency": "USD",
+      "url": "https://st.agentic-swarm-marketplace.com/seller-quality",
+      "description": "Price per API call, paid over x402."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.agentic-swarm-marketplace.com/#org",
+  "name": "Agentic Swarm Marketplace",
+  "url": "https://www.agentic-swarm-marketplace.com/",
+  "logo": "https://www.agentic-swarm-marketplace.com/og-banner.png",
+  "sameAs": [
+    "https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype"
+  ]
+}
+</script>
 </head>
 <body>
 <p><a href="/">← Agentic Swarm Marketplace</a></p>
@@ -14,6 +82,7 @@
 <p>Pay-per-call Stellar mainnet data for agents. The sidecar is a separate host from the Base, XRPL, and Celo sellers. Unpaid <code>GET</code> on a paid route returns <strong>HTTP 402</strong> with an <strong>x402 v2</strong> <code>PAYMENT-REQUIRED</code> challenge. No account or API key. Settlement is Circle USDC on <code>stellar:pubnet</code>. Network fees are sponsored via <a href="https://mainnet.rail402.dev">Rail402 mainnet</a>. The resources are indexed in the <a href="https://mainnet.rail402.dev/discovery/resources">Rail402 Bazaar</a>. Pay the terms in the live 402 challenge; the discovery manifest is the catalog for this host.</p>
 <h2>Host</h2>
 <ul>
+<li>Domain-verified base URL: <a href="https://st.agentic-swarm-marketplace.com"><code>https://st.agentic-swarm-marketplace.com</code></a> (same routes; listed as <code>domain_verified</code> in the Rail402 Bazaar)</li>
 <li>Base URL: <a href="https://stellar.agentic-swarm-marketplace.com"><code>https://stellar.agentic-swarm-marketplace.com</code></a></li>
 <li>Discovery: <a href="https://stellar.agentic-swarm-marketplace.com/.well-known/x402.json"><code>/.well-known/x402.json</code></a> (free)</li>
 <li>Health: <a href="https://stellar.agentic-swarm-marketplace.com/health"><code>GET /health</code></a> (free)</li>
@@ -37,5 +106,6 @@
 # → HTTP 402, x402 v2, exact scheme, Circle USDC on stellar:pubnet
 # Pay with an x402 client that speaks Stellar / Rail402, then retry.</pre>
 <p class="muted">Reads use public Stellar network data (Horizon). Information only, not investment advice. This page is static GitHub Pages; paid routes run on <code>stellar.agentic-swarm-marketplace.com</code>.</p>
+<p>Guide: <a href="/x402-stellar-api/">x402 Stellar API: pay-per-call Stellar mainnet data</a> · <a href="/faq/">FAQ</a></p>
 </body>
 </html>
