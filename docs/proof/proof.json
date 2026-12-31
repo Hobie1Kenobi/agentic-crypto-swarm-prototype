@@ -1,7 +1,7 @@
 {
   "schema": "asm.proof.v1",
   "name": "Agentic Swarm Marketplace",
-  "updated_at": "2026-12-31T05:45:24Z",
+  "updated_at": "2026-12-31T14:09:38Z",
   "site": "https://www.agentic-swarm-marketplace.com",
   "api": "https://api.agentic-swarm-marketplace.com",
   "page": "https://www.agentic-swarm-marketplace.com/proof/",
@@ -66,7 +66,7 @@
     "external": {
       "payments": 72,
       "last_7d": 0,
-      "last_30d": 3,
+      "last_30d": 2,
       "last_call_at": "2026-12-12T16:54:17Z",
       "by_rail": {
         "base": 72
@@ -79,7 +79,7 @@
     "external_sku_purchases": {
       "payments": 72,
       "last_7d": 0,
-      "last_30d": 3,
+      "last_30d": 2,
       "last_call_at": "2026-12-12T16:54:17Z",
       "by_rail": {
         "base": 72
@@ -103,12 +103,12 @@
       }
     },
     "dust": {
-      "payments": 42,
+      "payments": 43,
       "last_7d": 6,
-      "last_30d": 14,
-      "last_call_at": "2026-12-30T10:29:30Z",
+      "last_30d": 15,
+      "last_call_at": "2026-12-31T10:30:31Z",
       "by_rail": {
-        "xrpl": 42
+        "xrpl": 43
       },
       "unique_payers": 10,
       "unique_payers_by_rail": {
@@ -152,7 +152,7 @@
       "last_call_at": null,
       "by_rail": {}
     },
-    "total_payments": 258
+    "total_payments": 259
   },
   "per_sku": [
     {
@@ -162,10 +162,10 @@
       "house_calls": 1,
       "operator_identity_calls": 2,
       "automated_probe_calls": 0,
-      "dust_calls": 42,
+      "dust_calls": 43,
       "unique_external_payers": 0,
       "last_external_at": null,
-      "last_any_at": "2026-12-30T10:29:30Z"
+      "last_any_at": "2026-12-31T10:30:31Z"
     },
     {
       "sku_id": "hello",
@@ -589,6 +589,21 @@
     }
   ],
   "payments": [
+    {
+      "rail": "xrpl",
+      "tx": "608F31ED344205268A773CF9431A3691C707F403CF351960CC21816CB61A0217",
+      "explorer": "https://xrpscan.com/tx/608F31ED344205268A773CF9431A3691C707F403CF351960CC21816CB61A0217",
+      "payer": "rM8kmmnz5qPMg7V3r7SHYXgDGvm8PhzLvM",
+      "payer_class": "dust",
+      "receiver": "rHyLmYewCQABAx6MMRBBuYYUUYWve2E1Lf",
+      "asset": "XRP",
+      "amount_atomic": "1319",
+      "block": 109360282,
+      "time": "2026-12-31T10:30:31Z",
+      "source": "xrpl_account_tx",
+      "sku_id": null,
+      "sku_id_source": "unmapped"
+    },
     {
       "rail": "base",
       "tx": "0xd386277ec4ae24a77dc837f1d28bee4c2a22a5a27fa3d54e3d61f07723caef3e",
@@ -4767,48 +4782,48 @@
     }
   ],
   "health": {
-    "probed_at": "2026-12-31T05:47:44Z",
+    "probed_at": "2026-12-31T14:11:51Z",
     "endpoints": [
       {
         "url": "https://api.agentic-swarm-marketplace.com/health",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 224,
+        "latency_ms": 302,
         "id": "base_seller"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/.well-known/x402.json",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 474,
+        "latency_ms": 544,
         "id": "base_well_known"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/t54/health",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 65,
+        "latency_ms": 40,
         "id": "t54_seller"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/t54/.well-known/x402.json",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 453,
+        "latency_ms": 484,
         "id": "t54_well_known"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/celo/health",
         "http_status": 200,
         "ok": true,
-        "latency_ms": 235,
+        "latency_ms": 276,
         "id": "celo_seller"
       },
       {
         "url": "https://api.agentic-swarm-marketplace.com/mcp",
         "http_status": 406,
         "ok": true,
-        "latency_ms": 190,
+        "latency_ms": 227,
         "id": "mcp_origin"
       }
     ]
@@ -4816,7 +4831,7 @@
   "preflight_sample": {
     "source": "engine_snapshot",
     "note": "Produced by the preflight engine in this snapshot job. Not a paid buyer call.",
-    "checked_at": "2026-12-31T05:47:44Z",
+    "checked_at": "2026-12-31T14:11:51Z",
     "request": {
       "contractAddress": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "network": "eip155:8453"
@@ -4840,8 +4855,7 @@
       "prior_settlements_json",
       "prior_proof_json",
       "xrpl_account_tx",
-      "base_roundhouse",
-      "base_rpc_getLogs"
+      "base_roundhouse"
     ],
     "sources_failed": [
       {
@@ -4859,11 +4873,14 @@
       {
         "source": "base_etherscan_v2",
         "error": "no etherscan key in env (optional)"
+      },
+      {
+        "source": "base_rpc_getLogs",
+        "error": "Recent Base USDC transfers near chain head were scanned. Historical backfill last completed block 50086999 of 77679491; some mid-history Base payments may be missing until a later refresh."
       }
     ],
     "notes": [
-      "Roundhouse public index: 37 settlement days, 134 Base USDC transfers, 134 receipts enriched.",
-      "Base RPC scanned a short recent window only. The Roundhouse public index already supplied the full Base USDC history to the payTo address."
+      "Roundhouse public index: 37 settlement days, 134 Base USDC transfers, 134 receipts enriched."
     ]
   }
 }
