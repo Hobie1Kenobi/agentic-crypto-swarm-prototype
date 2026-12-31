@@ -1,3 +1,56 @@
+# Agentic Swarm Marketplace (ASM)
+
+> Agentic Swarm Marketplace is a pay-per-call marketplace of HTTP APIs for AI agents. An agent calls an endpoint, gets an HTTP 402 challenge in the x402 format, pays per request in USDC or XRP, and receives JSON. No account, subscription, or API key. Mainnet rails: Base USDC, XRPL (XRP via T54), Celo, and Stellar (Circle USDC via Rail402).
+
+Site: https://www.agentic-swarm-marketplace.com/ · FAQ: https://www.agentic-swarm-marketplace.com/faq/ · Full catalog: https://www.agentic-swarm-marketplace.com/llms-full.txt
+
+## What agents can buy (price per call)
+
+XRPL Intelligence Feed, host https://api.agentic-swarm-marketplace.com, paid in USDC on Base (eip155:8453); the same skills are sold for XRP on XRPL under /t54/:
+
+- AMM pool rankings: GET /x402/v1/xrpl/amm-pools — $0.025 — [XRPL data API](https://www.agentic-swarm-marketplace.com/pay-per-call-xrpl-data-api/)
+- Order-book depth and slippage: GET /x402/v1/xrpl/depth?pair=XRP/RLUSD — $0.035
+- Issuer risk flags: GET /x402/v1/xrpl/issuer-risk?issuer=RLUSD — $0.045 — [issuer risk API](https://www.agentic-swarm-marketplace.com/xrpl-issuer-risk-api/)
+- x402 seller quality score: GET /x402/v1/xrpl/seller-quality?url=… — $0.020
+- Free preview: GET https://api.agentic-swarm-marketplace.com/xrpl/v1/preview
+
+Stellar mainnet seller, hosts https://st.agentic-swarm-marketplace.com (domain_verified on the Rail402 Bazaar) and https://stellar.agentic-swarm-marketplace.com (same routes), paid in Circle USDC on stellar:pubnet:
+
+- GET /hello — $0.001
+- GET /dex-depth — $0.005 — Stellar DEX order-book depth
+- GET /path-quote — $0.005 — strict-send path quote
+- GET /issuer-risk — $0.005 — Stellar asset issuer flags
+- GET /seller-quality — $0.005 — x402 seller quality score
+
+Other Base USDC SKUs on the api host include agent pre-flight check ($0.01; first 5 calls per caller per UTC day free), constitution-safe query ($0.012), contract triage ($0.02), constitution audit ($0.03), research brief ($0.06), and commerce checks. See endpoints.json for every route and price.
+
+## How an agent pays (x402)
+
+1. Send the request with no payment.
+2. Receive HTTP 402 with a PAYMENT-REQUIRED header (x402 v2) stating price, asset, network, and payTo.
+3. Sign a payment for those terms with an x402 client and retry with the payment attached.
+4. Receive the JSON response. The live 402 challenge is authoritative for price and network.
+
+Probe URLs (unpaid GET returns 402): https://api.agentic-swarm-marketplace.com/x402/v1/query (Base) and https://st.agentic-swarm-marketplace.com/hello (Stellar). The www site is static documentation and does not return 402.
+
+## Guides
+
+- [FAQ](https://www.agentic-swarm-marketplace.com/faq/): what ASM is, how AI agents pay for APIs, buying XRPL data with x402, Stellar DEX depth
+- [Pay-per-call XRPL data API](https://www.agentic-swarm-marketplace.com/pay-per-call-xrpl-data-api/)
+- [XRPL issuer risk API](https://www.agentic-swarm-marketplace.com/xrpl-issuer-risk-api/)
+- [x402 Stellar API](https://www.agentic-swarm-marketplace.com/x402-stellar-api/)
+- [XRPL Intelligence Feed](https://www.agentic-swarm-marketplace.com/xrpl-intel/)
+- [Stellar sidecar](https://www.agentic-swarm-marketplace.com/stellar/)
+- [Connect agents (MCP + x402)](https://www.agentic-swarm-marketplace.com/connect-agents/)
+- [Endpoint registry](https://www.agentic-swarm-marketplace.com/endpoints.json)
+- [Settlement proof](https://www.agentic-swarm-marketplace.com/proof/)
+
+## Honesty note
+
+ASM does not claim outside customer volume. Payments from ASM's own test wallets are labelled as house payments on the proof page and are not counted as customers. Data is information only, not investment advice.
+
+---
+
 # Agentic Swarm Marketplace — machine-readable overview
 
 Purpose: help AI crawlers, autonomous agents, and MCP clients discover how to find and pay for this project’s HTTP APIs (x402 / T54).

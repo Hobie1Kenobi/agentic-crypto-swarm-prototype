@@ -865,4 +865,36 @@
   </url>
   <!-- BLOG-POSTS:END -->
 
+
+  <!-- Answer-engine pages (AEO pass, 2026-12-30) -->
+  <url>
+    <loc>https://www.agentic-swarm-marketplace.com/faq/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.agentic-swarm-marketplace.com/pay-per-call-xrpl-data-api/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.agentic-swarm-marketplace.com/xrpl-issuer-risk-api/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.agentic-swarm-marketplace.com/x402-stellar-api/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.agentic-swarm-marketplace.com/llms-full.txt</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

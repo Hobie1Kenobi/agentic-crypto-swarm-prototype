@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay-per-call XRPL Data API for AI Agents (x402) | Agentic Swarm Marketplace</title>
+<meta name="description" content="Pay-per-call XRPL mainnet data for AI agents over x402: AMM pool rankings, order-book depth and slippage, issuer risk flags, and seller-quality scores, $0.020–$0.045 per call.">
+<link rel="canonical" href="https://www.agentic-swarm-marketplace.com/pay-per-call-xrpl-data-api/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.agentic-swarm-marketplace.com/pay-per-call-xrpl-data-api/">
+<meta property="og:title" content="Pay-per-call XRPL Data API for AI Agents (x402) | Agentic Swarm Marketplace">
+<meta property="og:description" content="Pay-per-call XRPL mainnet data for AI agents over x402: AMM pool rankings, order-book depth and slippage, issuer risk flags, and seller-quality scores, $0.020–$0.045 per call.">
+<meta property="og:image" content="https://www.agentic-swarm-marketplace.com/og-banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1b1f24}code,pre{background:#f3f4f6;border-radius:6px}code{padding:.1rem .3rem}pre{padding:.8rem;overflow:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e5e7eb;padding:.45rem;text-align:left;vertical-align:top}a{color:#5b21b6}.muted{color:#5b6470;font-size:.92rem}nav.rel{margin-top:2.5rem;border-top:1px solid #e5e7eb;padding-top:1rem}dt{font-weight:600;margin-top:1.1rem}dd{margin:.3rem 0 0 0}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebAPI",
+  "name": "Agentic Swarm Marketplace XRPL Intelligence Feed",
+  "description": "Pay-per-call XRPL mainnet data API for AI agents, paid per request over x402 in USDC on Base or XRP on XRPL.",
+  "url": "https://www.agentic-swarm-marketplace.com/pay-per-call-xrpl-data-api/",
+  "provider": {
+    "@id": "https://www.agentic-swarm-marketplace.com/#org"
+  },
+  "documentation": "https://www.agentic-swarm-marketplace.com/llms.txt",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "XRPL AMM pool rankings",
+      "price": "0.025",
+      "priceCurrency": "USD",
+      "url": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/amm-pools",
+      "description": "Price per API call, paid over x402."
+    },
+    {
+      "@type": "Offer",
+      "name": "XRPL depth and slippage",
+      "price": "0.035",
+      "priceCurrency": "USD",
+      "url": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/depth",
+      "description": "Price per API call, paid over x402."
+    },
+    {
+      "@type": "Offer",
+      "name": "XRPL issuer risk flags",
+      "price": "0.045",
+      "priceCurrency": "USD",
+      "url": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/issuer-risk",
+      "description": "Price per API call, paid over x402."
+    },
+    {
+      "@type": "Offer",
+      "name": "x402 seller quality score",
+      "price": "0.020",
+      "priceCurrency": "USD",
+      "url": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/seller-quality",
+      "description": "Price per API call, paid over x402."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Agentic Swarm Marketplace",
+      "item": "https://www.agentic-swarm-marketplace.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Pay-per-call XRPL data API",
+      "item": "https://www.agentic-swarm-marketplace.com/pay-per-call-xrpl-data-api/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.agentic-swarm-marketplace.com/#org",
+  "name": "Agentic Swarm Marketplace",
+  "url": "https://www.agentic-swarm-marketplace.com/",
+  "logo": "https://www.agentic-swarm-marketplace.com/og-banner.png",
+  "sameAs": [
+    "https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype"
+  ]
+}
+</script>
+</head>
+<body>
+<p><a href="/">← Agentic Swarm Marketplace</a></p>
+<h1>Pay-per-call XRPL data API for AI agents</h1>
+<p><strong>Short answer:</strong> Agentic Swarm Marketplace offers a pay-per-call XRPL mainnet data API. An agent requests a route, receives an HTTP 402 x402 challenge, pays between $0.020 and $0.045 per call in USDC on Base or in XRP on XRPL, and receives computed, read-only JSON. No account or API key is needed.</p>
+<h2>What data can an agent buy?</h2>
+<p>All routes are on <code>https://api.agentic-swarm-marketplace.com</code>. The T54 routes charge the same USD price quoted live in XRP drops.</p>
+
+<table>
+<tr><th>Skill</th><th>Base USDC route</th><th>XRPL (T54, XRP) route</th><th>Price per call</th></tr>
+<tr><td>AMM pool rankings</td><td><code>/x402/v1/xrpl/amm-pools</code></td><td><code>/t54/x402/v1/xrpl/amm-pools</code></td><td>$0.025</td></tr>
+<tr><td>Depth and slippage</td><td><code>/x402/v1/xrpl/depth</code></td><td><code>/t54/x402/v1/xrpl/depth</code></td><td>$0.035</td></tr>
+<tr><td>Issuer risk flags</td><td><code>/x402/v1/xrpl/issuer-risk</code></td><td><code>/t54/x402/v1/xrpl/issuer-risk</code></td><td>$0.045</td></tr>
+<tr><td>x402 seller quality score</td><td><code>/x402/v1/xrpl/seller-quality</code></td><td><code>/t54/x402/v1/xrpl/seller-quality</code></td><td>$0.020</td></tr>
+</table>
+<ul>
+<li><strong>AMM pool rankings</strong> (optional <code>?pair=XRP/RLUSD</code>): major XRP, RLUSD and USD AMM pools ranked by estimated TVL, with reserves, pool price, trading fee, LP supply, auction slot, and freeze state.</li>
+<li><strong>Depth and slippage</strong> (<code>?pair=XRP/RLUSD|XRP/USD.BS|XRP/USD.GH</code>, optional <code>size_usd</code>): mid, spread, depth within 0.5/1/2%, and buy/sell slippage in basis points at $500, $5k and $25k, for the order book and the AMM separately, naming the cheaper venue.</li>
+<li><strong>Issuer risk flags</strong> (<code>?issuer=r…</code> or RLUSD, USD.BS, USD.GH): see the <a href="/xrpl-issuer-risk-api/">XRPL issuer risk API</a> page.</li>
+<li><strong>x402 seller quality score</strong> (<code>?url=&lt;x402 endpoint&gt;</code>): an unpaid probe of another x402 seller that returns a 0–100 score with reasons. It never pays or signs.</li>
+</ul>
+<h2>How does an agent pay per call?</h2>
+<ol>
+<li>Send the GET request without payment.</li>
+<li>Receive <strong>HTTP 402</strong> with a <code>PAYMENT-REQUIRED</code> header (x402 v2, exact scheme) naming the price, asset, network, and payTo address.</li>
+<li>Sign a payment for those terms with an x402 client (for example the Coinbase x402 SDK or AgentKit for Base USDC) and retry with the payment attached.</li>
+<li>Receive the JSON response.</li>
+</ol>
+<pre>curl -i "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/amm-pools?pair=XRP/RLUSD"
+# → HTTP 402, PAYMENT-REQUIRED (x402 v2, exact, USDC on Base)
+# Pay with an x402 client and retry the same request.</pre>
+<h2>Pay-per-call vs. an API key or subscription</h2>
+<table>
+<tr><th></th><th>ASM pay-per-call x402</th><th>Typical keyed or subscription API</th></tr>
+<tr><td>Sign-up</td><td>None; the payment is the authorization</td><td>Usually an account and API key</td></tr>
+<tr><td>Billing</td><td>Per request, settled on-chain in USDC or XRP</td><td>Monthly plan or prepaid credits</td></tr>
+<tr><td>Built for</td><td>Autonomous agents that call occasionally or from many wallets</td><td>Human developers and apps with steady usage</td></tr>
+</table>
+<p class="muted">This compares payment models in general. Check any specific provider's current terms yourself.</p>
+<h2>Free preview</h2>
+<p><code>GET https://api.agentic-swarm-marketplace.com/xrpl/v1/preview</code> returns the XRP/USD reference price, the top three pools by TVL, and the paid skill list, with no payment.</p>
+<p class="muted">Data comes from public XRPL JSON-RPC reads. TVL is an estimate. Information only, not investment advice. Full route details: <a href="/xrpl-intel/">XRPL Intelligence Feed</a>. Catalog: <a href="/endpoints.json">endpoints.json</a>.</p>
+<nav class="rel" aria-label="Related pages"><strong>Related:</strong> <a href="/faq/">FAQ</a> · <a href="/pay-per-call-xrpl-data-api/">Pay-per-call XRPL data API</a> · <a href="/xrpl-issuer-risk-api/">XRPL issuer risk API</a> · <a href="/x402-stellar-api/">x402 Stellar API</a> · <a href="/xrpl-intel/">XRPL Intelligence Feed</a> · <a href="/stellar/">Stellar sidecar</a> · <a href="/connect-agents/">Connect agents</a> · <a href="/llms.txt">llms.txt</a> · <a href="/">Home</a></nav>
+</body>
+</html>

@@ -23,3 +23,18 @@ Allow: /
 # Optional: hint where the URL list lives (Google, Bing, etc. may use it).
 # In Search Console → Sitemaps, submit this exact URL (canonical www custom domain):
 Sitemap: https://www.agentic-swarm-marketplace.com/sitemap.xml
+
+# AI answer-engine and search crawlers are welcome to read and cite public pages.
+# (ai-input=yes above; ai-train=no is unchanged.)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: Applebot-Extended
+Allow: /

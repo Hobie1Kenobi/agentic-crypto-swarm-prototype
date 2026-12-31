@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XRPL Issuer Risk API: Freeze, Clawback and Blackhole Checks | Agentic Swarm Marketplace</title>
+<meta name="description" content="Pay-per-call XRPL issuer risk API for AI agents: global freeze, clawback, transfer fee, domain check, blackhole status and a LOW/MEDIUM/HIGH score, $0.045 per x402 call.">
+<link rel="canonical" href="https://www.agentic-swarm-marketplace.com/xrpl-issuer-risk-api/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.agentic-swarm-marketplace.com/xrpl-issuer-risk-api/">
+<meta property="og:title" content="XRPL Issuer Risk API: Freeze, Clawback and Blackhole Checks | Agentic Swarm Marketplace">
+<meta property="og:description" content="Pay-per-call XRPL issuer risk API for AI agents: global freeze, clawback, transfer fee, domain check, blackhole status and a LOW/MEDIUM/HIGH score, $0.045 per x402 call.">
+<meta property="og:image" content="https://www.agentic-swarm-marketplace.com/og-banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1b1f24}code,pre{background:#f3f4f6;border-radius:6px}code{padding:.1rem .3rem}pre{padding:.8rem;overflow:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e5e7eb;padding:.45rem;text-align:left;vertical-align:top}a{color:#5b21b6}.muted{color:#5b6470;font-size:.92rem}nav.rel{margin-top:2.5rem;border-top:1px solid #e5e7eb;padding-top:1rem}dt{font-weight:600;margin-top:1.1rem}dd{margin:.3rem 0 0 0}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebAPI",
+  "name": "Agentic Swarm Marketplace XRPL Issuer Risk API",
+  "description": "Pay-per-call XRPL token issuer risk flags and heuristic score for AI agents, paid over x402.",
+  "url": "https://www.agentic-swarm-marketplace.com/xrpl-issuer-risk-api/",
+  "provider": {
+    "@id": "https://www.agentic-swarm-marketplace.com/#org"
+  },
+  "documentation": "https://www.agentic-swarm-marketplace.com/llms.txt",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "XRPL issuer risk flags",
+      "price": "0.045",
+      "priceCurrency": "USD",
+      "url": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/issuer-risk",
+      "description": "Price per API call, paid over x402."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Agentic Swarm Marketplace",
+      "item": "https://www.agentic-swarm-marketplace.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "XRPL issuer risk API",
+      "item": "https://www.agentic-swarm-marketplace.com/xrpl-issuer-risk-api/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.agentic-swarm-marketplace.com/#org",
+  "name": "Agentic Swarm Marketplace",
+  "url": "https://www.agentic-swarm-marketplace.com/",
+  "logo": "https://www.agentic-swarm-marketplace.com/og-banner.png",
+  "sameAs": [
+    "https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype"
+  ]
+}
+</script>
+</head>
+<body>
+<p><a href="/">← Agentic Swarm Marketplace</a></p>
+<h1>XRPL issuer risk API</h1>
+<p><strong>Short answer:</strong> The ASM XRPL issuer risk API checks an XRPL token issuer before an agent trusts or trades its token. One paid call returns the issuer's freeze, clawback, transfer-fee, domain, and blackhole settings with a LOW, MEDIUM, or HIGH heuristic score. It costs $0.045 per call over x402, in USDC on Base or in XRP on XRPL.</p>
+<h2>Endpoints</h2>
+<table>
+<tr><th>Rail</th><th>Endpoint</th><th>Price</th></tr>
+<tr><td>Base USDC (<code>eip155:8453</code>)</td><td><code>GET https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/issuer-risk?issuer=r…</code></td><td>$0.045 USDC</td></tr>
+<tr><td>XRPL XRP via T54 (<code>xrpl:0</code>)</td><td><code>GET https://api.agentic-swarm-marketplace.com/t54/x402/v1/xrpl/issuer-risk?issuer=r…</code></td><td>$0.045 in XRP drops, quoted live</td></tr>
+</table>
+<p>The <code>issuer</code> parameter accepts an XRPL r-address or a known alias: <code>RLUSD</code>, <code>USD.BS</code>, <code>USD.GH</code>.</p>
+<h2>What does it check?</h2>
+<ul>
+<li>Global freeze and per-trust-line freeze rights</li>
+<li>Clawback enabled</li>
+<li>Transfer fee (transfer rate)</li>
+<li>DefaultRipple setting</li>
+<li>Domain and xrp-ledger.toml check</li>
+<li>Blackhole status</li>
+<li>Outstanding obligations</li>
+<li>A LOW / MEDIUM / HIGH heuristic score summarizing the flags</li>
+</ul>
+<h2>Example</h2>
+<pre>curl -i "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/issuer-risk?issuer=RLUSD"
+# → HTTP 402 with PAYMENT-REQUIRED (x402 v2). Pay with an x402 client and retry.</pre>
+<h2>Related checks</h2>
+<ul>
+<li><a href="/pay-per-call-xrpl-data-api/">Pay-per-call XRPL data API</a>: AMM pools, depth and slippage.</li>
+<li>Stellar issuer risk: <code>GET https://st.agentic-swarm-marketplace.com/issuer-risk</code>, $0.005 USDC on Stellar. See the <a href="/x402-stellar-api/">x402 Stellar API</a> page.</li>
+<li>Agent pre-flight check: <code>GET https://api.agentic-swarm-marketplace.com/x402/v1/preflight?contractAddress=0x…</code> and/or <code>payTo=…</code>. The first 5 calls per caller per UTC day are free, then $0.01 USDC. Verdicts are SAFE, RISKY, or INCONCLUSIVE.</li>
+</ul>
+<p class="muted">The score is a heuristic based on public ledger settings, not a guarantee or investment advice. Bad input returns a free 400; a failed lookup returns 503 and is not charged.</p>
+<nav class="rel" aria-label="Related pages"><strong>Related:</strong> <a href="/faq/">FAQ</a> · <a href="/pay-per-call-xrpl-data-api/">Pay-per-call XRPL data API</a> · <a href="/xrpl-issuer-risk-api/">XRPL issuer risk API</a> · <a href="/x402-stellar-api/">x402 Stellar API</a> · <a href="/xrpl-intel/">XRPL Intelligence Feed</a> · <a href="/stellar/">Stellar sidecar</a> · <a href="/connect-agents/">Connect agents</a> · <a href="/llms.txt">llms.txt</a> · <a href="/">Home</a></nav>
+</body>
+</html>

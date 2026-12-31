@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ: Pay-per-call x402 APIs for AI Agents | Agentic Swarm Marketplace</title>
+<meta name="description" content="Answers about Agentic Swarm Marketplace: what it is, how AI agents pay for APIs with x402, how to buy XRPL data per call, and the pay-per-call Stellar DEX depth API.">
+<link rel="canonical" href="https://www.agentic-swarm-marketplace.com/faq/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.agentic-swarm-marketplace.com/faq/">
+<meta property="og:title" content="FAQ: Pay-per-call x402 APIs for AI Agents | Agentic Swarm Marketplace">
+<meta property="og:description" content="Answers about Agentic Swarm Marketplace: what it is, how AI agents pay for APIs with x402, how to buy XRPL data per call, and the pay-per-call Stellar DEX depth API.">
+<meta property="og:image" content="https://www.agentic-swarm-marketplace.com/og-banner.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1b1f24}code,pre{background:#f3f4f6;border-radius:6px}code{padding:.1rem .3rem}pre{padding:.8rem;overflow:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e5e7eb;padding:.45rem;text-align:left;vertical-align:top}a{color:#5b21b6}.muted{color:#5b6470;font-size:.92rem}nav.rel{margin-top:2.5rem;border-top:1px solid #e5e7eb;padding-top:1rem}dt{font-weight:600;margin-top:1.1rem}dd{margin:.3rem 0 0 0}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Agentic Swarm Marketplace?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Agentic Swarm Marketplace (ASM) is a pay-per-call marketplace of HTTP APIs for AI agents. A buyer calls an endpoint, receives an HTTP 402 \"Payment Required\" challenge in the x402 format, pays the quoted amount in stablecoin or XRP, and gets JSON back. There is no account, subscription, or API key. ASM sells read-only crypto data and checks, such as XRPL AMM pool rankings, XRPL order-book depth and slippage, XRPL and Stellar issuer risk flags, Stellar DEX depth, and x402 seller-quality scores."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do AI agents pay for APIs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With x402, an open protocol built on the HTTP 402 status code. The agent sends a normal HTTP request. If the route is paid, the server answers 402 with a PAYMENT-REQUIRED header (x402 v2) that states the price, asset, network, and receiving address. The agent's x402 client signs a payment for exactly those terms and retries the request with the payment attached. A facilitator verifies and settles the payment, and the server returns the data. The agent pays only for the calls it makes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I buy XRPL data with x402?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Call one of the XRPL Intelligence Feed routes on the API host, for example GET https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/depth?pair=XRP/RLUSD. An unpaid request returns HTTP 402 with the price in USDC on Base (eip155:8453). Pay with any x402 client that supports Base USDC, such as the Coinbase x402 SDK or AgentKit, and retry. The same XRPL skills are also sold for XRP on XRPL mainnet through the T54 routes such as https://api.agentic-swarm-marketplace.com/t54/x402/v1/xrpl/depth. A free preview with no payment is at https://api.agentic-swarm-marketplace.com/xrpl/v1/preview."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a pay-per-call XRPL data API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The ASM XRPL Intelligence Feed is pay-per-call XRPL mainnet data: AMM pool rankings for $0.025, order-book depth and slippage for $0.035, issuer risk flags for $0.045, and an x402 seller-quality score for $0.020, each priced in USDC on Base. The same skills are available paid in XRP on XRPL through T54. Bad input returns a free 400, and a failed public XRPL lookup returns 503 and is not charged."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a pay-per-call Stellar DEX depth API?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. GET https://st.agentic-swarm-marketplace.com/dex-depth returns Stellar mainnet DEX order-book depth, spread, and top bids and asks for $0.005 in Circle USDC on Stellar (stellar:pubnet), paid over x402 v2 with network fees sponsored by Rail402. Optional query parameters are selling (default XLM), buying (default network USDC), and limit (1 to 50, default 10). The same routes are also served at https://stellar.agentic-swarm-marketplace.com."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the XRPL issuer risk API return?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "GET https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/issuer-risk?issuer=r… (or RLUSD, USD.BS, USD.GH) returns the issuer's global freeze, clawback, freeze rights, transfer fee, DefaultRipple setting, domain and xrp-ledger.toml check, blackhole status, and outstanding obligations, with a LOW, MEDIUM, or HIGH heuristic score. It costs $0.045 per call in USDC on Base, or the same USD amount in XRP through T54."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which payment networks does ASM support?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Four mainnet rails: Base USDC (eip155:8453), XRPL mainnet XRP through the T54 facilitator (xrpl:0), Celo (eip155:42220, USDC or native CELO), and Stellar mainnet Circle USDC through Rail402 (stellar:pubnet). Stripe Machine Payments Protocol is also offered for card and crypto checkout on the marketplace host."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an account or API key?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Paid routes are gated only by the x402 payment itself. The buyer needs a wallet on the route's network holding the required asset, and an x402 client that can sign the payment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use ASM from Claude, Cursor, or another MCP client?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. ASM ships an MCP server. Remote clients can use the Streamable HTTP endpoint at https://api.agentic-swarm-marketplace.com/mcp, and the stdio server in the GitHub repository maps tool calls to the paid HTTP routes. Setup for Cursor and Claude Desktop is in https://www.agentic-swarm-marketplace.com/mcp-integration.md."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can an agent find the full endpoint list and prices?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The machine-readable catalog is https://www.agentic-swarm-marketplace.com/endpoints.json. A summary for AI crawlers and agents is at https://www.agentic-swarm-marketplace.com/llms.txt, with a longer version at https://www.agentic-swarm-marketplace.com/llms-full.txt. Each seller also publishes a discovery manifest at /.well-known/x402.json on its own host."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the www site not return HTTP 402?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "https://www.agentic-swarm-marketplace.com is a static GitHub Pages site with documentation. The paid x402 routes run on https://api.agentic-swarm-marketplace.com (Base, XRPL T54, Celo) and on https://st.agentic-swarm-marketplace.com or https://stellar.agentic-swarm-marketplace.com (Stellar)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I send bad input or the data source fails?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "On the XRPL Intelligence Feed, invalid input returns a free HTTP 400 and is never charged, and a failed public XRPL lookup returns HTTP 503 and is not charged. Always pay the terms in the live 402 challenge, which is authoritative for price and network."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does ASM have paying customers?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ASM does not claim outside customer volume. Payments made by ASM's own test wallets are labelled as house payments on the settlement proof page (https://www.agentic-swarm-marketplace.com/proof/) and are not counted as customers."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Agentic Swarm Marketplace",
+      "item": "https://www.agentic-swarm-marketplace.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "FAQ",
+      "item": "https://www.agentic-swarm-marketplace.com/faq/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.agentic-swarm-marketplace.com/#org",
+  "name": "Agentic Swarm Marketplace",
+  "url": "https://www.agentic-swarm-marketplace.com/",
+  "logo": "https://www.agentic-swarm-marketplace.com/og-banner.png",
+  "sameAs": [
+    "https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype"
+  ]
+}
+</script>
+</head>
+<body>
+<p><a href="/">← Agentic Swarm Marketplace</a></p>
+<h1>Agentic Swarm Marketplace FAQ</h1>
+<p>Short answers about ASM, the pay-per-call x402 APIs it sells for AI agents, and how an agent pays for them. Prices are per call and the live HTTP 402 challenge is authoritative.</p>
+<dl>
+<dt>What is Agentic Swarm Marketplace?</dt>
+<dd>Agentic Swarm Marketplace (ASM) is a pay-per-call marketplace of HTTP APIs for AI agents. A buyer calls an endpoint, receives an HTTP 402 "Payment Required" challenge in the x402 format, pays the quoted amount in stablecoin or XRP, and gets JSON back. There is no account, subscription, or API key. ASM sells read-only crypto data and checks, such as XRPL AMM pool rankings, XRPL order-book depth and slippage, XRPL and Stellar issuer risk flags, Stellar DEX depth, and x402 seller-quality scores.</dd>
+<dt>How do AI agents pay for APIs?</dt>
+<dd>With x402, an open protocol built on the HTTP 402 status code. The agent sends a normal HTTP request. If the route is paid, the server answers 402 with a PAYMENT-REQUIRED header (x402 v2) that states the price, asset, network, and receiving address. The agent's x402 client signs a payment for exactly those terms and retries the request with the payment attached. A facilitator verifies and settles the payment, and the server returns the data. The agent pays only for the calls it makes.</dd>
+<dt>How do I buy XRPL data with x402?</dt>
+<dd>Call one of the XRPL Intelligence Feed routes on the API host, for example GET <a href="https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/depth?pair=XRP/RLUSD">https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/depth?pair=XRP/RLUSD</a>. An unpaid request returns HTTP 402 with the price in USDC on Base (eip155:8453). Pay with any x402 client that supports Base USDC, such as the Coinbase x402 SDK or AgentKit, and retry. The same XRPL skills are also sold for XRP on XRPL mainnet through the T54 routes such as <a href="https://api.agentic-swarm-marketplace.com/t54/x402/v1/xrpl/depth">https://api.agentic-swarm-marketplace.com/t54/x402/v1/xrpl/depth</a>. A free preview with no payment is at <a href="https://api.agentic-swarm-marketplace.com/xrpl/v1/preview">https://api.agentic-swarm-marketplace.com/xrpl/v1/preview</a>.</dd>
+<dt>Is there a pay-per-call XRPL data API?</dt>
+<dd>Yes. The ASM XRPL Intelligence Feed is pay-per-call XRPL mainnet data: AMM pool rankings for $0.025, order-book depth and slippage for $0.035, issuer risk flags for $0.045, and an x402 seller-quality score for $0.020, each priced in USDC on Base. The same skills are available paid in XRP on XRPL through T54. Bad input returns a free 400, and a failed public XRPL lookup returns 503 and is not charged.</dd>
+<dt>Is there a pay-per-call Stellar DEX depth API?</dt>
+<dd>Yes. GET <a href="https://st.agentic-swarm-marketplace.com/dex-depth">https://st.agentic-swarm-marketplace.com/dex-depth</a> returns Stellar mainnet DEX order-book depth, spread, and top bids and asks for $0.005 in Circle USDC on Stellar (stellar:pubnet), paid over x402 v2 with network fees sponsored by Rail402. Optional query parameters are selling (default XLM), buying (default network USDC), and limit (1 to 50, default 10). The same routes are also served at <a href="https://stellar.agentic-swarm-marketplace.com">https://stellar.agentic-swarm-marketplace.com</a>.</dd>
+<dt>What does the XRPL issuer risk API return?</dt>
+<dd>GET <a href="https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/issuer-risk?issuer=RLUSD">https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/issuer-risk?issuer=r…</a> (or RLUSD, USD.BS, USD.GH) returns the issuer's global freeze, clawback, freeze rights, transfer fee, DefaultRipple setting, domain and xrp-ledger.toml check, blackhole status, and outstanding obligations, with a LOW, MEDIUM, or HIGH heuristic score. It costs $0.045 per call in USDC on Base, or the same USD amount in XRP through T54.</dd>
+<dt>Which payment networks does ASM support?</dt>
+<dd>Four mainnet rails: Base USDC (eip155:8453), XRPL mainnet XRP through the T54 facilitator (xrpl:0), Celo (eip155:42220, USDC or native CELO), and Stellar mainnet Circle USDC through Rail402 (stellar:pubnet). Stripe Machine Payments Protocol is also offered for card and crypto checkout on the marketplace host.</dd>
+<dt>Do I need an account or API key?</dt>
+<dd>No. Paid routes are gated only by the x402 payment itself. The buyer needs a wallet on the route's network holding the required asset, and an x402 client that can sign the payment.</dd>
+<dt>Can I use ASM from Claude, Cursor, or another MCP client?</dt>
+<dd>Yes. ASM ships an MCP server. Remote clients can use the Streamable HTTP endpoint at <a href="https://api.agentic-swarm-marketplace.com/mcp">https://api.agentic-swarm-marketplace.com/mcp</a>, and the stdio server in the GitHub repository maps tool calls to the paid HTTP routes. Setup for Cursor and Claude Desktop is in <a href="https://www.agentic-swarm-marketplace.com/mcp-integration.md">https://www.agentic-swarm-marketplace.com/mcp-integration.md</a>.</dd>
+<dt>Where can an agent find the full endpoint list and prices?</dt>
+<dd>The machine-readable catalog is <a href="https://www.agentic-swarm-marketplace.com/endpoints.json">https://www.agentic-swarm-marketplace.com/endpoints.json</a>. A summary for AI crawlers and agents is at <a href="https://www.agentic-swarm-marketplace.com/llms.txt">https://www.agentic-swarm-marketplace.com/llms.txt</a>, with a longer version at <a href="https://www.agentic-swarm-marketplace.com/llms-full.txt">https://www.agentic-swarm-marketplace.com/llms-full.txt</a>. Each seller also publishes a discovery manifest at /.well-known/x402.json on its own host.</dd>
+<dt>Why does the www site not return HTTP 402?</dt>
+<dd><a href="https://www.agentic-swarm-marketplace.com">https://www.agentic-swarm-marketplace.com</a> is a static GitHub Pages site with documentation. The paid x402 routes run on <a href="https://api.agentic-swarm-marketplace.com">https://api.agentic-swarm-marketplace.com</a> (Base, XRPL T54, Celo) and on <a href="https://st.agentic-swarm-marketplace.com">https://st.agentic-swarm-marketplace.com</a> or <a href="https://stellar.agentic-swarm-marketplace.com">https://stellar.agentic-swarm-marketplace.com</a> (Stellar).</dd>
+<dt>What happens if I send bad input or the data source fails?</dt>
+<dd>On the XRPL Intelligence Feed, invalid input returns a free HTTP 400 and is never charged, and a failed public XRPL lookup returns HTTP 503 and is not charged. Always pay the terms in the live 402 challenge, which is authoritative for price and network.</dd>
+<dt>Does ASM have paying customers?</dt>
+<dd>ASM does not claim outside customer volume. Payments made by ASM's own test wallets are labelled as house payments on the settlement proof page (<a href="https://www.agentic-swarm-marketplace.com/proof/">https://www.agentic-swarm-marketplace.com/proof/</a>) and are not counted as customers.</dd>
+</dl>
+<nav class="rel" aria-label="Related pages"><strong>Related:</strong> <a href="/faq/">FAQ</a> · <a href="/pay-per-call-xrpl-data-api/">Pay-per-call XRPL data API</a> · <a href="/xrpl-issuer-risk-api/">XRPL issuer risk API</a> · <a href="/x402-stellar-api/">x402 Stellar API</a> · <a href="/xrpl-intel/">XRPL Intelligence Feed</a> · <a href="/stellar/">Stellar sidecar</a> · <a href="/connect-agents/">Connect agents</a> · <a href="/llms.txt">llms.txt</a> · <a href="/">Home</a></nav>
+</body>
+</html>

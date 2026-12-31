@@ -7,6 +7,58 @@
 <meta name="description" content="Pay-per-call XRPL mainnet data for agents over x402 (Base USDC): AMM pool rankings, DEX depth and slippage, and issuer risk flags. Free preview, no account.">
 <link rel="canonical" href="https://www.agentic-swarm-marketplace.com/xrpl-intel/">
 <style>body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1b1f24}code,pre{background:#f3f4f6;border-radius:6px}code{padding:.1rem .3rem}pre{padding:.8rem;overflow:auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #e5e7eb;padding:.45rem;text-align:left;vertical-align:top}.muted{color:#5b6470;font-size:.92rem}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebAPI",
+  "name": "Agentic Swarm Marketplace XRPL Intelligence Feed",
+  "description": "Pay-per-call XRPL mainnet data for agents over x402 (Base USDC): AMM pool rankings, DEX depth and slippage, and issuer risk flags.",
+  "url": "https://www.agentic-swarm-marketplace.com/xrpl-intel/",
+  "provider": {
+    "@id": "https://www.agentic-swarm-marketplace.com/#org"
+  },
+  "documentation": "https://www.agentic-swarm-marketplace.com/llms.txt",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "XRPL AMM pool rankings",
+      "price": "0.025",
+      "priceCurrency": "USD",
+      "url": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/amm-pools",
+      "description": "Price per API call, paid over x402."
+    },
+    {
+      "@type": "Offer",
+      "name": "XRPL depth and slippage",
+      "price": "0.035",
+      "priceCurrency": "USD",
+      "url": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/depth",
+      "description": "Price per API call, paid over x402."
+    },
+    {
+      "@type": "Offer",
+      "name": "XRPL issuer risk flags",
+      "price": "0.045",
+      "priceCurrency": "USD",
+      "url": "https://api.agentic-swarm-marketplace.com/x402/v1/xrpl/issuer-risk",
+      "description": "Price per API call, paid over x402."
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://www.agentic-swarm-marketplace.com/#org",
+  "name": "Agentic Swarm Marketplace",
+  "url": "https://www.agentic-swarm-marketplace.com/",
+  "logo": "https://www.agentic-swarm-marketplace.com/og-banner.png",
+  "sameAs": [
+    "https://github.com/Hobie1Kenobi/agentic-crypto-swarm-prototype"
+  ]
+}
+</script>
 </head>
 <body>
 <p><a href="/">← Agentic Swarm Marketplace</a></p>
@@ -26,5 +78,6 @@
 # → HTTP 402 with a PAYMENT-REQUIRED header (x402 v2, exact, USDC on Base)
 # Pay with any x402 client (Coinbase x402 SDK, AgentKit, MCP x402 tools) and retry.</pre>
 <p class="muted">Data comes from public XRPL JSON-RPC reads (xrplcluster.com, with fallbacks). TVL treats USD-pegged IOUs as $1 and prices XRP from the XRP/RLUSD pool, so it is an estimate. Information only, not investment advice. Payments made by ASM's own test wallet are labelled as house on the <a href="/proof/">settlement proof page</a> and are never counted as customers.</p>
+<p>Guides: <a href="/pay-per-call-xrpl-data-api/">Pay-per-call XRPL data API</a> · <a href="/xrpl-issuer-risk-api/">XRPL issuer risk API</a> · <a href="/faq/">FAQ</a></p>
 </body>
 </html>
